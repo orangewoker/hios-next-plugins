@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-01T00:00:00Z",
+  "routes": [
+    {
+      "id": "65533",
+      "name": "65533",
+      "baseUrl": "https://task-api-1-cn.65535.space",
+      "protocolId": "system.apimart",
+      "description": "APIMart 协议推荐渠道"
+    },
+    {
+      "id": "change2proapi",
+      "name": "change2proapi",
+      "baseUrl": "https://api.forkc2p.com",
+      "protocolId": "system.auto",
+      "description": "默认协议推荐渠道"
+    },
+    {
+      "id": "apimart",
+      "name": "apimart",
+      "baseUrl": "https://api.apimart.ai",
+      "protocolId": "system.apimart",
+      "description": "APIMart 系统协议推荐渠道"
+    }
+  ]
+}
