@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "watermark-master",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "files": [
     {
       "path": "README.md",
@@ -31,12 +31,12 @@
     {
       "path": "plugin.json",
       "size": 1934,
-      "sha256": "9f8f3486dad7789cb8e8432dc00f77dcc9e99ac42cad51c62e95b05cd65b458d"
+      "sha256": "e5e470f0d9b46ec1dc22b73b10022fead1503a12b92973506148d27c5e287a49"
     },
     {
       "path": "runtime/index.html",
-      "size": 35307,
-      "sha256": "3c95151357720dc77e3e85fbc00fee32629f2bbab73bb1f16ad75ade974788e5"
+      "size": 37138,
+      "sha256": "d4ec5f9fce8d94e6f35153ee7a5c3314b3f66bdcf4142ed4cbe90f408be1550b"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -65,8 +65,8 @@
     },
     {
       "path": "versions.json",
-      "size": 4506,
-      "sha256": "9f1f9c36d7edd0ebf43bfbd61c0bead93bc889a6c18a17a30b1d5a0cc548b9f2"
+      "size": 4712,
+      "sha256": "f32ea28fc303b435ea2a0f0ce88d77c7d104306608dc995d9ed6b6691b3cdae0"
     }
   ]
 }
