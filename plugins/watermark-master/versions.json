@@ -3,6 +3,15 @@
   "pluginId": "watermark-master",
   "versions": [
     {
+      "ref": "watermark-master-v0.1.11",
+      "notes": [
+        "新增“轻奢写真 · Luxury Editorial”文字预设入口。",
+        "支持 Avenir Next / Montserrat 字体回退、全大写、横向缩放与轻微柔化效果。"
+      ],
+      "version": "0.1.11",
+      "releasedAt": "2026-12-03"
+    },
+    {
       "version": "0.1.10",
       "ref": "watermark-master-v0.1.10",
       "releasedAt": "2026-11-03",
