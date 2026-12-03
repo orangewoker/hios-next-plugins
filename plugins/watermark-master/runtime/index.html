@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>水印大师</title>
   <style>
+    @font-face{font-family:"WM Montserrat";src:url("../assets/Montserrat-VF.ttf") format("truetype");font-weight:100 900;font-style:normal}
     @font-face{font-family:"Anton";src:url("../assets/Anton-Regular.ttf") format("truetype");font-style:normal;font-weight:100 900;font-display:swap}
     :root{color-scheme:dark;--bg:#13181e;--surface:#1b222a;--muted:#222b35;--control:#27313c;--text:#edf2f7;--text2:#b8c2cd;--text3:#7f8b98;--border:#34404c;--accent:#2f91ff;--accentSoft:rgba(47,145,255,.16);--positive:#42b978;--negative:#ed6671;--shadow:0 12px 34px rgba(0,0,0,.24)}
     :root[data-theme="light"]{color-scheme:light;--bg:#eef3f7;--surface:#fbfcfd;--muted:#e6edf3;--control:#e2eaf1;--text:#263242;--text2:#5f6c7a;--text3:#8995a2;--border:#cbd5df;--shadow:0 10px 30px rgba(42,58,74,.14)}
@@ -33,7 +34,7 @@
     @media(max-width:360px){.panel{padding:8px}.fields{gap:6px}.brand small{max-width:160px}.status{max-width:100px;overflow:hidden;text-overflow:ellipsis}}
   </style>
 <!-- hios-ui:start --><link rel="stylesheet" href="../shared/hios-ui.css"><link rel="stylesheet" href="../shared/hios-adapter.css"><link rel="stylesheet" href="../shared/hios-glass.css"><script src="../shared/hios-ui.js" data-plugin-id="watermark-master"></script><script src="../shared/hios-glass.js" data-ranges=""></script><!-- hios-ui:end -->
-</head>
+<style>.app .panel{min-height:0;padding:10px!important}.app .fields{gap:7px!important}.panel .field>span,.panel summary,.panel h3{font-size:14px;color:var(--text);font-weight:600}.panel :is(input,textarea,button){font-size:14px}.panel h3{margin:8px 0 4px}.settings section{padding:0 10px 8px}.panel .footer-row{margin:4px 0 0;padding:4px 0}.panel .footer-row small{font-size:11px;color:var(--text2)}.panel .fields:empty{display:none}</style></head>
 <body>
 <main class="app">
   <header class="topbar"><div class="brand"><i>W</i><span><strong>水印大师</strong><small>本地全分辨率渲染 · 不覆盖原图</small></span></div><span id="status" class="status">等待图片</span></header>
@@ -43,7 +44,7 @@
     <div id="textFields" class="fields">
       <label class="field wide"><span>水印文字</span><textarea id="text" maxlength="500" spellcheck="false"></textarea></label>
       <label class="field wide"><span>文字预设</span><select id="textPreset"><option value="custom">自定义</option><option value="luxury-editorial">轻奢写真 · Luxury Editorial</option></select></label>
-      <label class="field span2"><span>字体</span><select id="fontFamily"><option value="Anton" style="font-family:Anton,sans-serif">Anton</option><option>Microsoft YaHei UI</option><option>PingFang SC</option><option>SimHei</option><option>Arial</option><option>Georgia</option><option>Impact</option><option>monospace</option></select></label>
+      <label class="field span2"><span>字体</span><select id="fontFamily"><option value="Anton" style="font-family:Anton,sans-serif">Anton</option><option value="WM Montserrat">Montserrat（内置 · 可变字重）</option><option>Microsoft YaHei UI</option><option>PingFang SC</option><option>SimHei</option><option>Arial</option><option>Georgia</option><option>Impact</option><option>monospace</option></select></label>
       <div class="field span2"><span>字形</span><div class="toggle-row"><button id="bold" class="toggle" type="button">B</button><button id="italic" class="toggle" type="button"><em>I</em></button><button id="horizontal" class="toggle" type="button">水平</button><button id="vertical" class="toggle" type="button">垂直</button></div></div>
       <label class="field"><span>字号</span><input id="fontSize" type="number" min="4" max="1000" step="1"></label><label class="field"><span>字号单位</span><select id="fontUnit"><option value="px">像素</option><option value="percent">% 宽度</option></select></label>
       <label class="field"><span>行高</span><input id="lineHeight" type="number" min="0.5" max="5" step="0.05"></label><label class="field"><span>字间距</span><input id="letterSpacing" type="number" min="-50" max="300" step="0.5"></label>
@@ -78,14 +79,15 @@ function emitState(){post('state',{state:{...state}})}
 function schedule(save=true){clearTimeout(runtime.renderTimer);runtime.renderTimer=setTimeout(()=>void renderPreview(),55);syncControls();if(save)emitState()}
 function loadImage(image,source){return new Promise((resolve,reject)=>{image.onload=()=>resolve(image);image.onerror=()=>reject(new Error('图片加载失败'));image.crossOrigin='anonymous';image.src=source})}
 function readAsset(source){if(!/^hios-asset:/i.test(source))return Promise.resolve(source);const requestId=crypto.randomUUID();return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{runtime.assetRequests.delete(requestId);reject(new Error('读取画布原图超时'))},30000);runtime.assetRequests.set(requestId,{resolve,reject,timer});post('asset-read',{requestId,source})})}
-async function ensureFont(){if(state.mode!=='text'||!document.fonts?.load)return;try{await document.fonts.load(`32px "${state.fontFamily}"`)}catch{}}
+function weight(){return state.bold?700:state.fontFamily==='WM Montserrat'?200:400}
+async function ensureFont(){if(state.mode!=='text'||!document.fonts?.load)return;try{const faces=await document.fonts.load(`${weight()} 32px "${state.fontFamily}"`);if(state.fontFamily==='WM Montserrat'&&!faces.length)throw Error()}catch{if(state.fontFamily==='WM Montserrat')throw Error('内置 Montserrat 字体加载失败，请重新安装插件')}}
 async function loadInput(source){runtime.source=source;runtime.inputReady=false;empty.hidden=false;if(!source){resizePreview();setStatus('等待图片');return}setStatus('正在读取原图…');try{let readable=source;try{readable=await readAsset(source)}catch{}await loadImage(runtime.inputImage,readable);runtime.inputReady=true;runtime.lastWidth=runtime.inputImage.naturalWidth;runtime.lastHeight=runtime.inputImage.naturalHeight;empty.hidden=true;requestImageSize();resizePreview();setStatus(`${runtime.lastWidth} × ${runtime.lastHeight}`,'ok');await renderPreview();post('loaded',{ready:true})}catch{setStatus('原图读取失败','error');post('error',{message:'无法读取连接的原始图片'})}}
 async function loadWatermark(source,name=''){state.watermarkSource=source;state.watermarkName=name;runtime.watermarkReady=false;$('watermarkName').textContent=name||'尚未选择，可使用 PNG / JPG / WebP / SVG';$('watermarkThumb').removeAttribute('src');if(!source){schedule();return}try{await loadImage(runtime.watermarkImage,source);runtime.watermarkReady=true;$('watermarkThumb').src=source;schedule()}catch{setStatus('水印图片读取失败','error')}}
 function measureSpaced(ctx,text,spacing){return [...text].reduce((n,ch,i)=>n+ctx.measureText(ch).width+(i?spacing:0),0)}
 function drawSpaced(ctx,text,x,y,spacing,align){const width=measureSpaced(ctx,text,spacing);let cursor=align==='center'?x-width/2:align==='right'?x-width:x;for(const ch of [...text]){ctx.fillText(ch,cursor,y);cursor+=ctx.measureText(ch).width+spacing}}
 function watermarkMetrics(ctx,w,h,scale){
   if(state.mode==='image'){if(!runtime.watermarkReady)return null;const width=state.imageUnit==='percent'?w*Number(state.imageWidth)/100:Number(state.imageWidth)*scale;return{kind:'image',width:Math.max(1,width),height:Math.max(1,width*runtime.watermarkImage.naturalHeight/runtime.watermarkImage.naturalWidth)}}
-  const size=state.fontUnit==='percent'?w*Number(state.fontSize)/100:Number(state.fontSize)*scale;ctx.font=`${state.italic?'italic ':''}${state.bold?'700 ':'400 '}${Math.max(4,size)}px "${state.fontFamily}", "Avenir Next", "Montserrat", sans-serif`;ctx.textBaseline='alphabetic';const lines=String(state.text||'').split(/\r?\n/).map(v=>state.uppercase?v.toUpperCase():v);const spacing=Number(state.letterSpacing)*scale,line=Number(state.lineHeight)*size;
+  const size=state.fontUnit==='percent'?w*Number(state.fontSize)/100:Number(state.fontSize)*scale;ctx.font=`${state.italic?'italic ':''}${weight()} ${Math.max(4,size)}px "${state.fontFamily}", "Avenir Next", "Montserrat", sans-serif`;ctx.textBaseline='alphabetic';const lines=String(state.text||'').split(/\r?\n/).map(v=>state.uppercase?v.toUpperCase():v);const spacing=Number(state.letterSpacing)*scale,line=Number(state.lineHeight)*size;
   if(state.direction==='vertical'){const columns=lines.map(v=>[...v]);return{kind:'vertical',columns,size,spacing,line,width:columns.length*line,height:Math.max(1,...columns.map(v=>v.length))*(size+spacing)-spacing}}
   const widths=lines.map(v=>measureSpaced(ctx,v,spacing));return{kind:'text',lines,size,spacing,line,width:Math.max(1,...widths),height:Math.max(size,lines.length*line)}
 }
@@ -98,16 +100,11 @@ function fitPreview(){const box=preview.parentElement;if(!box||!preview.width||!
 function resizePreview(){
   const app=document.querySelector('.app');
   const ratio=runtime.inputReady?runtime.lastWidth/runtime.lastHeight:16/10;
-  const height=Math.max(120,Math.min(1600,(app.clientWidth-20)/ratio+20));
+  const height=!runtime.inputReady?150:Math.max(120,Math.min(1600,(app.clientWidth-20)/ratio+20));
   app.style.setProperty('--preview-height',Math.round(height)+'px');
   fitPreview();
 }
-function requestImageSize(){
-  const ratio=runtime.lastWidth/runtime.lastHeight;
-  const width=ratio<1?540:ratio>1.3?800:620;
-  const previewHeight=Math.max(120,Math.min(1600,(width-20)/ratio+20));
-  // Includes plugin header, compact controls and the host node title/run bars.
-  post('resize-request',{width,height:Math.ceil(previewHeight+490)});
+function requestImageSize(){lastSize='';requestAnimationFrame(fitNode);
 }
 function setToggle(id,on){$(id).classList.toggle('active',Boolean(on))}
 function syncControls(){
@@ -118,11 +115,11 @@ function syncControls(){
 function bindValue(id,key,convert=v=>v){$(id).addEventListener('input',()=>{state[key]=convert($(id).value);schedule()})}
 const anchorValues=['top-left','top-center','top-right','center-left','center-center','center-right','bottom-left','bottom-center','bottom-right'];anchorValues.forEach(v=>{const b=document.createElement('button');b.type='button';b.dataset.value=v;b.title=v;b.addEventListener('click',()=>{state.anchor=v;schedule()});$('anchors').appendChild(b)});
 $('tabText').onclick=()=>{state.mode='text';schedule()};$('tabImage').onclick=()=>{state.mode='image';schedule()};$('bold').onclick=()=>{state.bold=!state.bold;schedule()};$('italic').onclick=()=>{state.italic=!state.italic;schedule()};$('horizontal').onclick=()=>{state.direction='horizontal';schedule()};$('vertical').onclick=()=>{state.direction='vertical';schedule()};$('backgroundEnabled').onclick=()=>{state.backgroundEnabled=!state.backgroundEnabled;schedule()};$('tile').onclick=()=>{state.tile=!state.tile;schedule()};document.querySelectorAll('.align').forEach(b=>b.onclick=()=>{state.align=b.dataset.value;schedule()});
-bindValue('text','text');bindValue('textPreset','textPreset');bindValue('fontFamily','fontFamily');bindValue('fontSize','fontSize',Number);bindValue('fontUnit','fontUnit');bindValue('lineHeight','lineHeight',Number);bindValue('letterSpacing','letterSpacing',Number);bindValue('color','color');bindValue('colorText','color',v=>/^#[0-9a-f]{6,8}$/i.test(v)?v:state.color);bindValue('background','background');bindValue('imageWidth','imageWidth',Number);bindValue('imageUnit','imageUnit');bindValue('opacity','opacity',v=>Number(v)/100);bindValue('rotation','rotation',Number);bindValue('marginX','marginX',Number);bindValue('marginY','marginY',Number);bindValue('outputFormat','outputFormat');bindValue('quality','quality',v=>Number(v)/100);
+bindValue('text','text');$('textPreset').oninput=()=>{state.textPreset=$('textPreset').value;if(state.textPreset==='luxury-editorial')Object.assign(state,{fontFamily:'WM Montserrat',bold:false,italic:false,fontSize:32,fontUnit:'px',color:'#f5f0e8',opacity:.85,letterSpacing:11.2,direction:'horizontal',uppercase:true});else state.uppercase=false;schedule()};bindValue('fontFamily','fontFamily');bindValue('fontSize','fontSize',Number);bindValue('fontUnit','fontUnit');bindValue('lineHeight','lineHeight',Number);bindValue('letterSpacing','letterSpacing',Number);bindValue('color','color');bindValue('colorText','color',v=>/^#[0-9a-f]{6,8}$/i.test(v)?v:state.color);bindValue('background','background');bindValue('imageWidth','imageWidth',Number);bindValue('imageUnit','imageUnit');bindValue('opacity','opacity',v=>Number(v)/100);bindValue('rotation','rotation',Number);bindValue('marginX','marginX',Number);bindValue('marginY','marginY',Number);bindValue('outputFormat','outputFormat');bindValue('quality','quality',v=>Number(v)/100);
 $('chooseWatermark').onclick=()=>{runtime.fileRequest=crypto.randomUUID();post('request-file',{requestId:runtime.fileRequest,accept:'image/png,image/jpeg,image/webp,image/svg+xml,.png,.jpg,.jpeg,.webp,.svg',multiple:false})};
 $('reset').onclick=()=>{const keep={mode:state.mode,watermarkSource:state.watermarkSource,watermarkName:state.watermarkName};Object.assign(state,defaults,keep);schedule()};
 async function output(){if(!runtime.inputReady)throw new Error('请先连接原始图片');if(state.mode==='image'&&!runtime.watermarkReady)throw new Error('请先选择水印图片');await ensureFont();const canvas=document.createElement('canvas'),size=renderTo(canvas,0),mime=state.outputFormat==='jpeg'?'image/jpeg':state.outputFormat==='webp'?'image/webp':'image/png',source=canvas.toDataURL(mime,state.quality);post('output',{output:{kind:'image',portId:'image',source,dataUrl:source,name:`水印图片.${state.outputFormat==='jpeg'?'jpg':state.outputFormat}`,mime,width:size.width,height:size.height,metadata:{watermarkMode:state.mode,addToCanvas:true}}});setStatus('输出已生成','ok')}
-async function hydrate(payload){runtime.nodeId=String(payload.nodeId||runtime.nodeId);runtime.pluginId=String(payload.pluginId||runtime.pluginId||PLUGIN);applyTheme(payload.theme);Object.assign(state,defaults,payload.state||{});syncControls();if(state.watermarkSource&&state.watermarkSource!==runtime.watermarkImage.src)void loadWatermark(state.watermarkSource,state.watermarkName);const source=sourceFrom((payload.inputs||{}).image);if(source!==runtime.source)await loadInput(source);else if(runtime.inputReady)post('loaded',{ready:true})}
+async function hydrate(payload){runtime.nodeId=String(payload.nodeId||runtime.nodeId);runtime.pluginId=String(payload.pluginId||runtime.pluginId||PLUGIN);applyTheme(payload.theme);Object.assign(state,defaults,payload.state||{});syncControls();requestAnimationFrame(fitNode);if(state.watermarkSource&&state.watermarkSource!==runtime.watermarkImage.src)void loadWatermark(state.watermarkSource,state.watermarkName);const source=sourceFrom((payload.inputs||{}).image);if(source!==runtime.source)await loadInput(source);else if(runtime.inputReady)post('loaded',{ready:true})}
 window.addEventListener('message',event=>{const m=event.data;if(!m||m.protocol!==PROTOCOL)return;if(m.type==='asset-result'){const pending=runtime.assetRequests.get(m.payload?.requestId);if(!pending)return;clearTimeout(pending.timer);runtime.assetRequests.delete(m.payload.requestId);if(m.payload.error)pending.reject(new Error(m.payload.error));else if(m.payload.dataUrl)pending.resolve(m.payload.dataUrl);else pending.reject(new Error('原图数据为空'));return}if(m.type==='init')void hydrate(m.payload||{});if(m.type==='run')void hydrate(m.payload||{}).then(output).catch(e=>{setStatus(e.message||String(e),'error');post('error',{message:e.message||String(e)})});if(m.type==='file-result'&&m.payload?.requestId===runtime.fileRequest){const f=m.payload.files?.[0];if(f)void loadWatermark(sourceFrom(f),f.name||'水印图片').then(emitState)}});
 
 // Move existing controls instead of duplicating them: state and rendering stay unchanged.
@@ -138,6 +135,9 @@ group('textSettings','字体与样式 · 字体、颜色、排版',['fontFamily'
 $('textSettings').lastElementChild.append(document.querySelector('.align').closest('.field'));
 group('layoutSettings','位置与分布 · 定位、边距、旋转',['anchors','marginX','marginY','rotation','tile']);
 group('exportSettings','导出设置 · 格式、质量',['outputFormat','quality']);
+const advanced=document.createElement('details');advanced.className='settings';advanced.innerHTML='<summary>高级设置</summary>';const panel=document.querySelector('.panel');panel.insertBefore(advanced,$('textSettings'));for(const id of ['textSettings','layoutSettings','exportSettings']){const old=$(id),section=document.createElement('section');section.id=id;const title=document.createElement('h3');title.textContent=old.firstElementChild.textContent.split(' · ')[0];section.append(title,old.lastElementChild);advanced.append(section);old.remove()}
+$('textFields').append($('fontFamily').closest('.field'));
+let lastSize='';const fitNode=()=>{const width=document.documentElement.clientWidth,height=Math.ceil(panel.offsetHeight+preview.parentElement.offsetHeight+document.querySelector('.topbar').offsetHeight+82);if(width>0&&lastSize!==`${width}/${height}`){lastSize=`${width}/${height}`;post('resize-request',{width,height})}};new ResizeObserver(fitNode).observe(panel);new ResizeObserver(fitNode).observe(preview.parentElement);
 $('opacity').closest('.fields').prepend($('fontSize').closest('.field'));
 $('fontSize').closest('.field').classList.add('span2');
 $('opacity').closest('.field').classList.add('span2');
@@ -171,7 +171,7 @@ document.querySelectorAll('select').forEach(select=>{
 document.addEventListener('pointerdown',event=>document.querySelectorAll('.select-control').forEach(c=>{if(!c.contains(event.target))c.close()}));
 new ResizeObserver(resizePreview).observe(document.querySelector('.app'));
 
-new ResizeObserver(fitPreview).observe(preview.parentElement);preview.addEventListener('load',fitPreview);const previewObserver=new MutationObserver(fitPreview);previewObserver.observe(preview,{attributes:true,attributeFilter:['width','height']});syncControls();post('ready',{version:'0.1.5'});
+new ResizeObserver(fitPreview).observe(preview.parentElement);preview.addEventListener('load',fitPreview);const previewObserver=new MutationObserver(fitPreview);previewObserver.observe(preview,{attributes:true,attributeFilter:['width','height']});syncControls();post('ready',{version:'0.1.12'});
 })();
 </script>
 </body>

@@ -3,6 +3,12 @@
   "pluginId": "watermark-master",
   "versions": [
     {
+      "version": "0.1.12",
+      "ref": "watermark-master-v0.1.12",
+      "releasedAt": "2026-12-03",
+      "notes": ["内置 Montserrat 可变字体，轻奢写真默认使用 ExtraLight。", "高级设置合并折叠，改善文字可读性并减少底部留白。"]
+    },
+    {
       "ref": "watermark-master-v0.1.11",
       "notes": [
         "新增“轻奢写真 · Luxury Editorial”文字预设入口。",
