@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "pluginId": "watermark-master",
   "versions": [
+    {"version":"0.1.13","ref":"watermark-master-v0.1.13","releasedAt":"2026-12-03","notes":["修复画布缩放导致水印节点持续变宽，折叠设置时保留节点宽度。"]},
     {
       "version": "0.1.12",
       "ref": "watermark-master-v0.1.12",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "watermark-master",
-  "version": "0.1.10",
+  "version": "0.1.13",
   "files": [
     {
       "path": "README.md",
@@ -14,6 +14,16 @@
       "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab"
     },
     {
+      "path": "assets/Montserrat-OFL.txt",
+      "size": 4400,
+      "sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e"
+    },
+    {
+      "path": "assets/Montserrat-VF.ttf",
+      "size": 744936,
+      "sha256": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7"
+    },
+    {
       "path": "assets/OFL.txt",
       "size": 4391,
       "sha256": "eee1d24ff8f553eb732237c7dd9b945a78313ed49ad6de02872a47277741b44a"
@@ -21,12 +31,12 @@
     {
       "path": "plugin.json",
       "size": 1934,
-      "sha256": "4e0e0422b40fe2ce3cb8b68ddb064832afd789151d77cbffa28722ec9e3171fc"
+      "sha256": "234d102844600e990cd20ea8a8aa54ae63b04f2e2bfb8d5820c2732d24f3ca5e"
     },
     {
       "path": "runtime/index.html",
-      "size": 32276,
-      "sha256": "2d8f1bbac223376807710e34719ae681635e983001a78300e3d474edd1fc6a05"
+      "size": 35106,
+      "sha256": "c40f25d423980b3e296a044421b91f5156cdf590e9a4e2f53056b7a6bcce7825"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -55,8 +65,8 @@
     },
     {
       "path": "versions.json",
-      "size": 3531,
-      "sha256": "65d23f4dca9012d00204d6cd46017935f04a39449b467d9beb2f4daf2bc6436d"
+      "size": 4321,
+      "sha256": "0fec2091d11d0d285893623e587c1afdfc1f2051e88d2fad9511ac494afd630c"
     }
   ]
 }
