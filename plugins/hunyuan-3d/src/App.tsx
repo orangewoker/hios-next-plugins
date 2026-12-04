@@ -42,6 +42,7 @@ export default function App() {
   const [notice, setNotice] = useState<{ text: string; error?: boolean } | null>(null);
   const [connectionState, setConnectionState] = useState<'idle' | 'testing' | 'ready' | 'error'>('idle');
   const [viewer, setViewer] = useState<ViewerOptions>({ wireframe: false, grid: true, axes: false, whiteModel: false, metalness: .15, roughness: .48, background: '#0d1118' });
+  const customBackground = useRef(false);
   const [viewerSource, setViewerSource] = useState('');
   const [viewerType, setViewerType] = useState('');
   const [viewerResources, setViewerResources] = useState<Record<string, string> | undefined>(undefined);
@@ -52,6 +53,7 @@ export default function App() {
   const cachePending = useRef(new Set<string>());
   const pollers = useRef(new Map<string, number>());
 
+  useEffect(() => { setParams(p => config.provider === 'tokenhub' ? {...p, model:'3.6', engine:'pro', inputMode:'image'} : p.model === '3.6' ? {...p, model:'3.0'} : p); }, [config.provider]);
   const selectedJob = jobs.find((job) => job.id === selectedJobId) || null;
   const activeCount = jobs.filter((job) => !terminal.has(job.status)).length;
 
@@ -89,6 +91,7 @@ export default function App() {
   const poll = useCallback(async (localId: string) => {
     const job = jobsRef.current.find((item) => item.id === localId);
     if (!job || terminal.has(job.status)) return;
+    if (job.provider !== configRef.current.provider) { pollers.current.set(localId, window.setTimeout(() => void poll(localId), 5000)); return; }
     try {
       const result = await queryJob(configRef.current, job.jobId, job.params.engine);
       updateJobs((current) => current.map((item) => item.id === localId ? { ...item, ...result, updatedAt: Date.now() } : item));
@@ -106,8 +109,8 @@ export default function App() {
 
   useEffect(() => {
     const adaptViewerBackground = (theme?: HostTheme) => {
-      const background = theme?.mode === 'light' ? '#edf2f7' : '#0d1118';
-      setViewer((current) => ['#0d1118', '#edf2f7'].includes(current.background) ? { ...current, background } : current);
+      const background = /^#[0-9a-f]{6}$/i.test(theme?.tokens?.background || '') ? theme!.tokens!.background : theme?.mode === 'light' ? '#edf2f7' : '#0d1118';
+      setViewer((current) => !customBackground.current ? { ...current, background } : current);
     };
     const onTheme = (event: Event) => adaptViewerBackground((event as CustomEvent<HostTheme>).detail);
     window.addEventListener('hios:plugin-theme', onTheme);
@@ -185,13 +188,14 @@ export default function App() {
     } catch (error) { message(error instanceof Error ? error.message : String(error), true); }
   };
 
+  const hub = config.provider === 'tokenhub';
   const outputOptions = params.engine === 'rapid' ? ['', 'OBJ', 'GLB', 'STL', 'USDZ', 'FBX', 'MP4'] : ['', 'STL', 'USDZ', 'FBX'];
   const showPrompt = params.inputMode === 'text' || (params.engine === 'pro' && params.generateType === 'Sketch');
 
   return <div className="app-shell">
     <header className="topbar">
       <div className="brand"><span className="brand-mark"><Box size={19}/></span><div><strong>混元3D</strong><small>AI MODEL STUDIO</small></div></div>
-      <div className="topbar-center"><span className={`connection ${connectionState}`}><i />{config.provider === 'openai' ? 'OpenAI 兼容接口' : '腾讯云 API 3.0'}</span>{activeCount > 0 && <span className="running-pill"><LoaderCircle size={13}/>{activeCount} 个任务运行中</span>}</div>
+      <div className="topbar-center"><span className={`connection ${connectionState}`}><i />{hub ? 'TokenHub · 3.6' : config.provider === 'openai' ? 'OpenAI 兼容接口' : '腾讯云 API 3.0'}</span>{activeCount > 0 && <span className="running-pill"><LoaderCircle size={13}/>{activeCount} 个任务运行中</span>}</div>
       <div className="topbar-actions"><button className="icon-button" title="显示历史" onClick={() => setHistoryOpen((value) => !value)}><Clock3 size={17}/></button><button className="settings-button" onClick={() => setSettingsOpen(true)}><Settings size={16}/><span>API 设置</span></button></div>
     </header>
 
@@ -199,7 +203,7 @@ export default function App() {
       <aside className="generation-panel panel-scroll">
         <section className="panel-heading"><div><span className="eyebrow"><Sparkles size={13}/>新建任务</span><h2>生成 3D 模型</h2></div></section>
 
-        <div className="segmented three">{([['text', '文字'], ['image', '单图'], ['multiview', '多视图']] as const).map(([value, label]) => <button key={value} className={params.inputMode === value ? 'active' : ''} onClick={() => setParams((current) => ({ ...current, inputMode: value }))}>{label}</button>)}</div>
+        <div className="segmented three">{([['text', '文字'], ['image', '单图'], ['multiview', '多视图']] as const).map(([value, label]) => <button disabled={hub && value !== 'image'} key={value} className={params.inputMode === value ? 'active' : ''} onClick={() => setParams((current) => ({ ...current, inputMode: value }))}>{label}</button>)}</div>
 
         {params.inputMode !== 'text' && <div className="input-card">
           {params.inputMode === 'image' ? <label className={`upload-zone ${params.image ? 'has-image' : ''}`}>
@@ -213,7 +217,7 @@ export default function App() {
 
         {showPrompt && <label className="field prompt-field"><span>{params.inputMode === 'text' ? '提示词' : '草图补充描述'}<em>{params.prompt.length}/1024</em></span><textarea value={params.prompt} maxLength={1024} placeholder={params.inputMode === 'text' ? '例如：一只穿着宇航服的柯基，卡通风格，完整全身…' : '可选：补充草图的形状、材质或风格要求'} onChange={(event) => setParams((current) => ({ ...current, prompt: event.target.value }))}/></label>}
 
-        <div className="field-row"><label className="field"><span>服务模式</span><select value={params.engine} onChange={(event) => setParams((current) => ({ ...current, engine: event.target.value as GenerateParams['engine'] }))}><option value="pro">专业版</option><option value="rapid">极速版</option></select></label><label className="field"><span>模型版本</span><select value={params.model} onChange={(event) => setParams((current) => ({ ...current, model: event.target.value as GenerateParams['model'], multiViewImages: event.target.value === '3.0' ? current.multiViewImages.filter((item) => ['front','left','right','back'].includes(item.viewType)) : current.multiViewImages, generateType: event.target.value === '3.1' && ['LowPoly','Sketch'].includes(current.generateType) ? 'Normal' : current.generateType }))}><option value="3.0">Hunyuan 3.0</option><option value="3.1">Hunyuan 3.1</option></select></label></div>
+        {hub ? <p>TokenHub · Hunyuan 3.6 · 单图生成</p> : <><div className="field-row"><label className="field"><span>服务模式</span><select value={params.engine} onChange={(event) => setParams((current) => ({ ...current, engine: event.target.value as GenerateParams['engine'] }))}><option value="pro">专业版</option><option value="rapid">极速版</option></select></label><label className="field"><span>模型版本</span><select value={params.model} onChange={(event) => { if (event.target.value === "tokenhub") { setConfig(v => ({...v,provider:"tokenhub",baseUrl:"https://tokenhub.tencentmaas.com",apiKey:""})); setSettingsOpen(true); return; } setParams((current) => ({ ...current, model: event.target.value as GenerateParams['model'], multiViewImages: event.target.value === '3.0' ? current.multiViewImages.filter((item) => ['front','left','right','back'].includes(item.viewType)) : current.multiViewImages, generateType: event.target.value === '3.1' && ['LowPoly','Sketch'].includes(current.generateType) ? 'Normal' : current.generateType })); }}><option value="3.0">Hunyuan 3.0</option><option value="3.1">Hunyuan 3.1</option><option value="tokenhub">3.6 · 配置 TokenHub…</option></select></label></div>
 
         <button className="section-toggle" onClick={() => setAdvancedOpen((value) => !value)}><span><SlidersHorizontal size={15}/>生成参数</span><ChevronDown size={15} className={advancedOpen ? 'rotated' : ''}/></button>
         {advancedOpen && <div className="advanced-fields">
@@ -223,6 +227,7 @@ export default function App() {
           <div className="field-row"><label className="field toggle-field"><span>PBR 材质</span><button className={`switch ${params.enablePBR ? 'on' : ''}`} onClick={() => setParams((current) => ({ ...current, enablePBR: !current.enablePBR }))}><i/></button></label><label className="field"><span>附加格式</span><select value={params.resultFormat} onChange={(event) => setParams((current) => ({ ...current, resultFormat: event.target.value as GenerateParams['resultFormat'] }))}>{outputOptions.map((value) => <option key={value} value={value}>{value || (params.engine === 'pro' ? '默认 OBJ + GLB' : '使用默认格式')}</option>)}</select></label></div>
         </div>}
 
+        </>}
         <button className="generate-button" disabled={busy} onClick={() => void submit()}>{busy ? <LoaderCircle className="spin" size={18}/> : <WandSparkles size={18}/>}<span>{busy ? '正在提交…' : '开始生成'}</span></button>
       </aside>
 
@@ -231,7 +236,7 @@ export default function App() {
         <ModelViewer source={viewerSource} type={viewerType} resources={viewerResources} materialText={viewerMaterialText} options={viewer} onStats={setViewerStats}/>
         {loadingModel && <div className="model-loading"><LoaderCircle className="spin"/><span>正在下载模型…</span></div>}
         <div className="viewer-footer"><span>{viewerSource ? `${viewerType} 模型` : '无模型'}</span>{viewerStats.triangles > 0 && <><i/><span>{formatNumber(viewerStats.triangles)} 三角面</span><i/><span>{viewerStats.objects} 个网格</span></>}</div>
-        <div className="display-card"><strong>显示设置</strong><label><span>背景</span><input type="color" value={viewer.background} onChange={(event) => setViewer((value) => ({ ...value, background: event.target.value }))}/></label><label><span>金属度 <em>{viewer.metalness.toFixed(2)}</em></span><input type="range" min="0" max="1" step="0.01" value={viewer.metalness} onChange={(event) => setViewer((value) => ({ ...value, metalness: Number(event.target.value) }))}/></label><label><span>粗糙度 <em>{viewer.roughness.toFixed(2)}</em></span><input type="range" min="0" max="1" step="0.01" value={viewer.roughness} onChange={(event) => setViewer((value) => ({ ...value, roughness: Number(event.target.value) }))}/></label></div>
+        <div className="display-card"><strong>显示设置</strong><label><span>背景</span><input type="color" value={viewer.background} onChange={(event) => { customBackground.current = true; setViewer((value) => ({ ...value, background: event.target.value })); }}/></label><label><span>金属度 <em>{viewer.metalness.toFixed(2)}</em></span><input type="range" min="0" max="1" step="0.01" value={viewer.metalness} onChange={(event) => setViewer((value) => ({ ...value, metalness: Number(event.target.value) }))}/></label><label><span>粗糙度 <em>{viewer.roughness.toFixed(2)}</em></span><input type="range" min="0" max="1" step="0.01" value={viewer.roughness} onChange={(event) => setViewer((value) => ({ ...value, roughness: Number(event.target.value) }))}/></label></div>
       </section>
 
       {historyOpen && <aside className="history-panel panel-scroll"><div className="history-heading"><div><span className="eyebrow"><Clock3 size={13}/>任务中心</span><h2>历史记录 <b>{jobs.length}</b></h2></div><button className="icon-button" onClick={() => setHistoryOpen(false)}><X size={16}/></button></div>
@@ -246,9 +251,9 @@ export default function App() {
     </main>
 
     {settingsOpen && <div className="modal-backdrop" onMouseDown={(event) => event.target === event.currentTarget && setSettingsOpen(false)}><section className="settings-modal"><header><div><span className="eyebrow"><Settings size={13}/>API 连接</span><h2>配置混元3D 服务</h2></div><button className="icon-button" onClick={() => setSettingsOpen(false)}><X size={18}/></button></header>
-      <div className="provider-tabs"><button className={config.provider === 'openai' ? 'active' : ''} onClick={() => setConfig((value) => ({ ...value, provider: 'openai', baseUrl: value.provider === 'tencent' ? 'https://api.ai3d.cloud.tencent.com' : value.baseUrl }))}>OpenAI 兼容</button><button className={config.provider === 'tencent' ? 'active' : ''} onClick={() => setConfig((value) => ({ ...value, provider: 'tencent', baseUrl: value.provider === 'openai' ? 'https://ai3d.tencentcloudapi.com' : value.baseUrl }))}>腾讯云 API 3.0</button></div>
+      <div className="provider-tabs"><button className={hub ? 'active' : ''} onClick={() => { if (!hub) { setConfig(v=>({...v,provider:'tokenhub',baseUrl:'https://tokenhub.tencentmaas.com',apiKey:''})); setParams({...cloneParams(),model:'3.6',prompt:params.prompt}); } }}>TokenHub 3.6</button><button className={config.provider === 'openai' ? 'active' : ''} onClick={() => setConfig((value) => ({ ...value, provider: 'openai', apiKey: hub ? '' : value.apiKey, baseUrl: value.provider !== 'openai' ? 'https://api.ai3d.cloud.tencent.com' : value.baseUrl }))}>OpenAI 兼容</button><button className={config.provider === 'tencent' ? 'active' : ''} onClick={() => setConfig((value) => ({ ...value, provider: 'tencent', baseUrl: value.provider !== 'tencent' ? 'https://ai3d.tencentcloudapi.com' : value.baseUrl }))}>腾讯云 API 3.0</button></div>
       <div className="settings-form"><label className="field wide"><span>Base URL / Endpoint</span><input value={config.baseUrl} onChange={(event) => setConfig((value) => ({ ...value, baseUrl: event.target.value }))}/></label>
-        {config.provider === 'openai' ? <label className="field wide"><span>API Key</span><input type="password" value={config.apiKey} placeholder="sk-..." onChange={(event) => setConfig((value) => ({ ...value, apiKey: event.target.value }))}/></label> : <><label className="field"><span>SecretId</span><input type="password" value={config.secretId} onChange={(event) => setConfig((value) => ({ ...value, secretId: event.target.value }))}/></label><label className="field"><span>SecretKey</span><input type="password" value={config.secretKey} onChange={(event) => setConfig((value) => ({ ...value, secretKey: event.target.value }))}/></label><label className="field"><span>Region</span><input value={config.region} onChange={(event) => setConfig((value) => ({ ...value, region: event.target.value }))}/></label><label className="field"><span>API Version</span><input value={config.version} onChange={(event) => setConfig((value) => ({ ...value, version: event.target.value }))}/></label></>}
+        {config.provider !== 'tencent' ? <label className="field wide"><span>API Key</span><input type="password" value={config.apiKey} placeholder="sk-..." onChange={(event) => setConfig((value) => ({ ...value, apiKey: event.target.value }))}/></label> : <><label className="field"><span>SecretId</span><input type="password" value={config.secretId} onChange={(event) => setConfig((value) => ({ ...value, secretId: event.target.value }))}/></label><label className="field"><span>SecretKey</span><input type="password" value={config.secretKey} onChange={(event) => setConfig((value) => ({ ...value, secretKey: event.target.value }))}/></label><label className="field"><span>Region</span><input value={config.region} onChange={(event) => setConfig((value) => ({ ...value, region: event.target.value }))}/></label><label className="field"><span>API Version</span><input value={config.version} onChange={(event) => setConfig((value) => ({ ...value, version: event.target.value }))}/></label></>}
         <label className="field"><span>代理（可选）</span><input value={config.proxy} placeholder="http://127.0.0.1:7890" onChange={(event) => setConfig((value) => ({ ...value, proxy: event.target.value }))}/></label><label className="field"><span>轮询间隔</span><div className="input-suffix"><input type="number" min="2" max="30" value={config.pollSeconds} onChange={(event) => setConfig((value) => ({ ...value, pollSeconds: Math.max(2, Number(event.target.value) || 4) }))}/><i>秒</i></div></label>
         <label className="remember-row wide"><input type="checkbox" checked={config.rememberSecret} onChange={(event) => setConfig((value) => ({ ...value, rememberSecret: event.target.checked }))}/><span>在本机记住密钥</span></label>
       </div>

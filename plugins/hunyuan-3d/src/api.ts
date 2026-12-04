@@ -108,7 +108,7 @@ async function compatibleCall(config: ApiConfig, path: string, value: Json) {
 
 export function validateConfiguration(config: ApiConfig) {
   if (!/^https?:\/\//i.test(config.baseUrl.trim())) throw new Error('请输入有效的 Base URL');
-  if (config.provider === 'openai' && !config.apiKey.trim()) throw new Error('请输入 API Key');
+  if (config.provider !== 'tencent' && !config.apiKey.trim()) throw new Error('请输入 API Key');
   if (config.provider === 'tencent' && (!config.secretId.trim() || !config.secretKey.trim())) throw new Error('请输入 SecretId 和 SecretKey');
 }
 
@@ -124,6 +124,22 @@ export function validateParams(params: GenerateParams) {
 
 export async function submitJob(config: ApiConfig, params: GenerateParams) {
   validateConfiguration(config); validateParams(params);
+  if (config.provider === 'tokenhub') {
+    const body: Json = { model: 'hy-3d-3.6' };
+    if (params.inputMode === 'text') throw new Error('请为 3.6 提供参考图');
+    if (params.inputMode === 'image') {
+      const image = params.image!;
+      if (isUrl(image)) body.image_url = image; else body.image_base64 = rawBase64(image);
+    } else {
+      if (params.multiViewImages.length < 2 || params.multiViewImages.some(v => !isUrl(v.data))) throw new Error('3.6 多视图需要正面和至少一个其他视角的 HTTP(S) 图片链接');
+      body.image_url = params.multiViewImages.find(v => v.viewType === 'front')!.data;
+      body.multi_view_images = params.multiViewImages.filter(v => v.viewType !== 'front').map(v => ({view_type:v.viewType, view_image_url:v.data}));
+    }
+    const result = await requestJson(config, `${trimSlash(config.baseUrl)}/v1/api/3d/submit`, {Authorization: `Bearer ${config.apiKey.trim()}`, 'Content-Type':'application/json'}, JSON.stringify(body));
+    if (!result.id) throw new Error('TokenHub 未返回任务 ID');
+    return String(result.id);
+  }
+  if (params.model === '3.6') throw new Error('3.6 需要 TokenHub 接口');
   if (config.provider === 'openai' && params.engine === 'rapid') throw new Error('OpenAI 兼容接口仅支持专业版，请切换服务模式或使用腾讯云 API 3.0');
   const payload = config.provider === 'openai'
     ? await compatibleCall(config, '/v1/ai3d/submit', compatibleInput(params))
@@ -145,6 +161,12 @@ function normalizeFiles(response: Json): ResultFile[] {
 
 export async function queryJob(config: ApiConfig, jobId: string, engine: 'pro' | 'rapid' = 'pro') {
   validateConfiguration(config);
+  if (config.provider === 'tokenhub') {
+    const data = await requestJson(config, `${trimSlash(config.baseUrl)}/v1/api/3d/query`, {Authorization:`Bearer ${config.apiKey.trim()}`, 'Content-Type':'application/json'}, JSON.stringify({model:'hy-3d-3.6', id:jobId}));
+    const status = ({queued:'WAIT',in_progress:'RUN',completed:'DONE',failed:'FAIL'} as Record<string,JobStatus>)[data.status];
+    if (!status) throw new Error('未知任务状态：'+data.status);
+    return {status, files: normalizeFiles({Files:data.data}), errorMessage:data.error?.message || ''};
+  }
   const payload = config.provider === 'openai'
     ? await compatibleCall(config, '/v1/ai3d/query', { JobId: jobId })
     : await nativeCall(config, engine === 'rapid' ? 'QueryHunyuanTo3DRapidJob' : 'QueryHunyuanTo3DProJob', { JobId: jobId });

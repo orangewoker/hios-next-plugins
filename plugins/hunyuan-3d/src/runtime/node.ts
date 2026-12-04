@@ -31,6 +31,14 @@ function saveState() {
 }
 function updateProvider() {
   const native = field('provider').value === 'tencent';
+  const hub = field('provider').value === 'tokenhub';
+  const model = field('model') as HTMLSelectElement;
+  for (const option of model.options) option.hidden = hub !== (option.value === '3.6');
+  if (hub) model.value = '3.6'; else if (model.value === '3.6') model.value = DEFAULT_PARAMS.model;
+  model.disabled = hub;
+  field('generateType').closest<HTMLElement>('.row')!.hidden = hub;
+  field('enablePBR').parentElement!.hidden = hub;
+  document.querySelector<HTMLElement>('p.hint')!.hidden = hub;
   $('apiKeyRow').hidden = native;
   $('secretIdRow').hidden = !native;
   $('secretKeyRow').hidden = !native;
@@ -48,7 +56,7 @@ function applyState() {
   field('generateType').value = asString(state.generateType) || DEFAULT_PARAMS.generateType;
   field('resultFormat').value = asString(state.resultFormat);
   (field('enablePBR') as HTMLInputElement).checked = typeof state.enablePBR === 'boolean' ? state.enablePBR : true;
-  secretFields.forEach((key) => { field(key).value ||= key === 'apiKey' ? config.apiKey : key === 'secretId' ? config.secretId : config.secretKey; });
+  secretFields.forEach((key) => { field(key).value ||= key === 'apiKey' ? (config.provider === field('provider').value ? config.apiKey : '') : key === 'secretId' ? config.secretId : config.secretKey; });
   updateProvider(); showInputs();
 }
 function configFromForm(): ApiConfig {
@@ -125,7 +133,8 @@ async function run() {
 values.forEach((key) => field(key).addEventListener('change', () => {
   if (key === 'provider') {
     const current = field('baseUrl').value.trim();
-    if (!current || ['https://api.ai3d.cloud.tencent.com', 'https://ai3d.tencentcloudapi.com'].includes(current)) field('baseUrl').value = field('provider').value === 'tencent' ? 'https://ai3d.tencentcloudapi.com' : 'https://api.ai3d.cloud.tencent.com';
+    if (!current || ['https://tokenhub.tencentmaas.com','https://api.ai3d.cloud.tencent.com', 'https://ai3d.tencentcloudapi.com'].includes(current)) field('baseUrl').value = field('provider').value === 'tokenhub' ? 'https://tokenhub.tencentmaas.com' : field('provider').value === 'tencent' ? 'https://ai3d.tencentcloudapi.com' : 'https://api.ai3d.cloud.tencent.com';
+    field('apiKey').value = '';
     updateProvider();
   }
   saveState();

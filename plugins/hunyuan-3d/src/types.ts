@@ -1,4 +1,4 @@
-export type ProviderMode = 'openai' | 'tencent';
+export type ProviderMode = 'openai' | 'tencent' | 'tokenhub';
 export type InputMode = 'text' | 'image' | 'multiview';
 export type JobStatus = 'WAIT' | 'RUN' | 'DONE' | 'FAIL';
 
@@ -21,7 +21,7 @@ export type GenerateParams = {
   image?: string;
   imageName?: string;
   multiViewImages: Array<{ viewType: string; data: string; name: string }>;
-  model: '3.0' | '3.1';
+  model: '3.0' | '3.1' | '3.6';
   engine: 'pro' | 'rapid';
   generateType: 'Normal' | 'LowPoly' | 'Geometry' | 'Sketch';
   enablePBR: boolean;

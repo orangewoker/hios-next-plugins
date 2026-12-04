@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "hunyuan-3d",
-  "version": "0.2.6",
+  "version": "0.3.0",
   "files": [
     {
       "path": "README.md",
@@ -14,14 +14,14 @@
       "sha256": "9d86895120e5dbdd5eabfb40733f7d44d92f9b781bd86be9601e0badd1317245"
     },
     {
-      "path": "app/assets/index-DA-qNytk.js",
-      "size": 979666,
-      "sha256": "fd8565ac3909ed6f59686cffa649d029c1c2e20b4ba4a2b3d48551600f0ac40b"
+      "path": "app/assets/index-TKJHUjct.js",
+      "size": 981866,
+      "sha256": "50e5d8e95cd6dfa65394ba1cbc43b274bcd33ddff96f5f0b61543e2ff2d7efd0"
     },
     {
       "path": "app/index.html",
       "size": 810,
-      "sha256": "f369b629058d17abc1a7af2c2f8df4526fde0713d148b80a3587ceeb7c607e1d"
+      "sha256": "746bba5c40074531911b362be427054983374b36074e6ac5cc76e9dcadab5683"
     },
     {
       "path": "assets/icon.svg",
@@ -31,17 +31,12 @@
     {
       "path": "package.json",
       "size": 627,
-      "sha256": "bb148cf96f79012332c2d20ed365ddfe3ba929177c6465e567ffe25ca5f19798"
+      "sha256": "f0ac33d50f35323deeaec2552a2cc852f2955160c3b0025f526bc6a5254288af"
     },
     {
       "path": "plugin.json",
       "size": 1521,
-      "sha256": "5e9e85f3e76961ebbe414b24e443d20e53a657236dc9e9629277a27728b66abe"
-    },
-    {
-      "path": "runtime/assets/index-CXskUVvc.js",
-      "size": 14292,
-      "sha256": "63057afd7ec8d3bfebe0d2c523916c38b5b3498730ddca091ec451edfd33468b"
+      "sha256": "a1f481a6c30d3b3c02c2e90312f87b0817e53cce06c794e5cac5ae8d5b8c2a05"
     },
     {
       "path": "runtime/assets/index-ColKBH9K.css",
@@ -49,14 +44,24 @@
       "sha256": "f0348b1ca22763e210dd35b8b68c627e0013c0039e4989f6ddf53555568fcdae"
     },
     {
+      "path": "runtime/assets/index-Djl4oIvy.js",
+      "size": 16010,
+      "sha256": "d780227589c4b104c5ca396f46f0831d69272389f7a71af21d57e8f3c87bed14"
+    },
+    {
       "path": "runtime/index.html",
-      "size": 2831,
-      "sha256": "9ff894f2983148667f3f0334cf363020f1a8045f96014d8eb76a24b0fa26d62e"
+      "size": 2920,
+      "sha256": "83422ffe9cd9ab40a6060b32ba87d877aa76df34fc251b5d292f27390f7668b0"
+    },
+    {
+      "path": "shared-ui-build.ts",
+      "size": 570,
+      "sha256": "c7e0b185e48e2a3612b71703a5c1d664fd64aef215984428060239d45e9c853d"
     },
     {
       "path": "shared/hios-adapter.css",
-      "size": 2152,
-      "sha256": "654c24ee5a4d7bc2983bfa24d590106a5d9b12b3ad98ea9784264d8d9a71abab"
+      "size": 3404,
+      "sha256": "8c4530deaa4eea5c11076f71afff0e2cf49f77c6cdd2168e0b871507f3e9bc88"
     },
     {
       "path": "shared/hios-glass.css",
@@ -80,8 +85,8 @@
     },
     {
       "path": "src/App.tsx",
-      "size": 27227,
-      "sha256": "0aa3940705cd0a9982cb21b5f86f5f6d7fa97cf9eeadff9316f2d616363021a2"
+      "size": 28411,
+      "sha256": "12296e71670c19e57805f19d5fb004354e5a6acdffc026a47f169d903dcb5b3b"
     },
     {
       "path": "src/ModelViewer.tsx",
@@ -90,8 +95,8 @@
     },
     {
       "path": "src/api.ts",
-      "size": 10664,
-      "sha256": "9f16cf2bfad45c45d588221f76d3b44abf8c7ab010bd7f7f9b01d5b687813b7a"
+      "size": 12403,
+      "sha256": "f9f63981448a1ff7094057b86334fb4bfd484239bb10918ccda20c8bbee0d3a4"
     },
     {
       "path": "src/bridge.ts",
@@ -120,8 +125,8 @@
     },
     {
       "path": "src/runtime/index.html",
-      "size": 2323,
-      "sha256": "e085767b9ae6f8de5b38ec6fc23cc7e693cce9c42bdb5ba76034ccecc720a9e7"
+      "size": 2412,
+      "sha256": "d4dfa2d209d6b34a0531500dc5f0170e9411604da67385ee9766d38f044bad78"
     },
     {
       "path": "src/runtime/node.css",
@@ -130,8 +135,8 @@
     },
     {
       "path": "src/runtime/node.ts",
-      "size": 9948,
-      "sha256": "08648a6755c55d3c39ad4bbe3b232c4c8cb6407a24f27cdbb2b46059a95d7c57"
+      "size": 10646,
+      "sha256": "272c3443a531ec2bfb57181b32e59c0ca0815728742b35636346f0856eae7e31"
     },
     {
       "path": "src/storage.ts",
@@ -150,8 +155,8 @@
     },
     {
       "path": "src/types.ts",
-      "size": 1779,
-      "sha256": "47cbf19085970a88e3a5b4d6148fb8f3e7878bdaf42298408d1facebd006fc60"
+      "size": 1800,
+      "sha256": "9a0f00d63c11cfb7fdfd852b9821097e8db38cad358fbce6ecb0a64f501ba33f"
     },
     {
       "path": "tsconfig.json",
@@ -160,18 +165,18 @@
     },
     {
       "path": "versions.json",
-      "size": 2837,
-      "sha256": "7dcc9b6988d119830d81bdf9775267a05f537483af2d22f898d36f98997b2d8c"
+      "size": 2979,
+      "sha256": "9389222959da41bc110e68926a0f8a0e0e8fb5e1832c0f4fecda49206c432d69"
     },
     {
       "path": "vite.config.ts",
-      "size": 344,
-      "sha256": "12772a9910996187072b50dd81b1209d1a186a8d8f58026ab9608d113863f8e3"
+      "size": 400,
+      "sha256": "8b1639b9f74479cc2c53abbb8d32e5fc4209fc1c083b5ffded41969d44ab563f"
     },
     {
       "path": "vite.node.config.ts",
-      "size": 255,
-      "sha256": "475ef06b7006aa243b10d89ef29688b47558c70f5c2b50e2f9b9558bfa43ac94"
+      "size": 324,
+      "sha256": "1c1c9c89a3971f451a5078db04df82289e34633a5b09a0aa66f26e506edfd39d"
     }
   ]
 }

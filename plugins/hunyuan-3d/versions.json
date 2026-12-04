@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "pluginId": "hunyuan-3d",
   "versions": [
+    {"version":"0.3.0","ref":"hunyuan-3d-v0.3.0","releasedAt":"2026-12-04","notes":["新增 TokenHub 3.6；适配应用与画布主题。"]},
     {
       "version": "0.2.6",
       "ref": "hunyuan-3d-v0.2.6",
