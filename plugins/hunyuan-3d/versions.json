@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "pluginId": "hunyuan-3d",
   "versions": [
+    {"version":"0.3.1","ref":"hunyuan-3d-v0.3.1","releasedAt":"2026-12-04","notes":["修复默认与夏日主题下生成按钮、开关、下拉框和提示文字未跟随主题色的问题。"]},
     {"version":"0.3.0","ref":"hunyuan-3d-v0.3.0","releasedAt":"2026-12-04","notes":["新增 TokenHub 3.6；适配应用与画布主题。"]},
     {
       "version": "0.2.6",

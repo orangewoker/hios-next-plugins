@@ -1,5 +1,5 @@
 /* Opt-in adapter: hunyuan-3d. Never targets canvas, SVG, media or positioning handles. */
-:root body :is(.actions button, main textarea, main select, main input:not([type=checkbox]):not([type=range]):not([type=color])) { border-radius:var(--hios-radius-control); box-shadow:var(--hios-shadow-button); }
+:root body :is(.actions button, main :is(textarea,select), main input:not(:where([type=checkbox],[type=range],[type=color]))) { border-radius:var(--hios-radius-control); box-shadow:var(--hios-shadow-button); }
 .actions{gap:12px;flex-wrap:wrap}main textarea,main select{min-height:36px} :root[data-theme]{--plugin-accent:var(--hios-accent);--accent:var(--hios-accent)}
 :root[data-theme] :is(body,.app-shell){color:var(--hios-text);background:var(--hios-background)}
 :root[data-theme] :is(.topbar,.generation-panel,.history-panel,.settings-modal){color:var(--hios-text);background:var(--hios-surface);border-color:var(--hios-border)}
@@ -13,9 +13,11 @@
 :root[data-theme] body :is(select, select option, .display-card input[type=color], .history-heading h2 b, .job-cover) { background-color:var(--hios-control); color:var(--hios-text); border-color:var(--hios-border) }
 :root[data-theme] body :is(select option:checked, .switch.on, .generate-button, .primary-button) { background:var(--hios-accent); color:var(--hios-accent-contrast); border-color:var(--hios-accent) }
 :root[data-theme] body :is(input,textarea)::placeholder, :root[data-theme] body :is(.viewer-empty,.viewer-empty small,.range-field>div,.display-card em,.input-suffix i,.connection-result:not(.ready):not(.error),.job-delete) {color:var(--hios-text-secondary)}
+:root[data-theme] body .range-field>div {font-size:10px}
 :root[data-theme] body .viewer-cube {border-color:var(--hios-border);background:var(--hios-muted);box-shadow:none}
 :root[data-theme] body .provider-tabs {grid-template-columns:repeat(3,1fr)}
 :root[data-theme] body .switch:not(.on) {background:var(--hios-muted)}
 :root[data-theme] body :is(input,select,textarea,button):focus-visible {outline:2px solid var(--hios-accent);outline-offset:1px}
 :root[data-theme] body :is(input[type=checkbox],input[type=range]) {accent-color:var(--hios-accent)}
 :root[data-theme] body .panel-scroll {scrollbar-color:var(--hios-border) transparent}
+:root[data-theme] body :is(.generate-button,.primary-button):hover:not(:disabled):not([aria-disabled=true]) {background:color-mix(in srgb,var(--hios-accent) 90%,var(--hios-text) 10%);border-color:var(--hios-accent);color:var(--hios-accent-contrast)}

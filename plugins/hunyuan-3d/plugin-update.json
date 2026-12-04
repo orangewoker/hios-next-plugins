@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "hunyuan-3d",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "files": [
     {
       "path": "README.md",
@@ -31,12 +31,12 @@
     {
       "path": "package.json",
       "size": 627,
-      "sha256": "f0ac33d50f35323deeaec2552a2cc852f2955160c3b0025f526bc6a5254288af"
+      "sha256": "9a6713d1cf2907ea146eb0b224d27f068d947b20df63d825155dd5a957347dd0"
     },
     {
       "path": "plugin.json",
       "size": 1521,
-      "sha256": "a1f481a6c30d3b3c02c2e90312f87b0817e53cce06c794e5cac5ae8d5b8c2a05"
+      "sha256": "e200c9244bbe48475e1abbeaa2f73fae42b25ffb618405f61b019f85706f8e4b"
     },
     {
       "path": "runtime/assets/index-ColKBH9K.css",
@@ -60,13 +60,13 @@
     },
     {
       "path": "shared/hios-adapter.css",
-      "size": 3404,
-      "sha256": "8c4530deaa4eea5c11076f71afff0e2cf49f77c6cdd2168e0b871507f3e9bc88"
+      "size": 3708,
+      "sha256": "87b856f9605a3e2cd0b405e4aa8bebcc81170f648683414537a8f135fc61b664"
     },
     {
       "path": "shared/hios-glass.css",
-      "size": 9567,
-      "sha256": "73085ced6afc7aa9b1de0306dd33be3a53ebd9b92ead8538901a03c6d960cb38"
+      "size": 9528,
+      "sha256": "d59a5bbd10c092118a95fe9dbdd89ecd4e3ac3d8d865f4f796fa602908db2413"
     },
     {
       "path": "shared/hios-glass.js",
@@ -165,8 +165,8 @@
     },
     {
       "path": "versions.json",
-      "size": 2979,
-      "sha256": "9389222959da41bc110e68926a0f8a0e0e8fb5e1832c0f4fecda49206c432d69"
+      "size": 3177,
+      "sha256": "057329f6adb9f1099a2a4e8e8fd60b8801c3c4027601ddad146fa9690e27e26b"
     },
     {
       "path": "vite.config.ts",
