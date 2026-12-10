@@ -1,4 +1,5 @@
 import type { ScultaEngine, ScultaLintReport, ScultaObservation, ScultaSession } from 'sculta-3d/edge';
+import type { DshLiveProgress } from './dsh-client';
 
 export interface AiModelChoice {
   routeId: string;
@@ -16,6 +17,7 @@ export interface ChatTurn {
   meta?: string;
   error?: boolean;
   createdAt: number;
+  dshProcess?: DshLiveProgress;
 }
 
 export interface ModelVersion {

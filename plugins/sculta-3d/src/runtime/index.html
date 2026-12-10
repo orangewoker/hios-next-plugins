@@ -73,15 +73,12 @@
       </div>
     </section>
 
-    <!-- Compact Inline AI Conversation Panel -->
-    <section class="node-chat" aria-label="AI 建模对话">
+    <!-- Inline DSH Conversation & Live Thinking Panel -->
+    <section class="node-chat" aria-label="DSH 建模对话与思考过程">
       <div id="chatLog" class="node-chat-log" hidden></div>
-      <div id="chatProgress" class="node-progress" hidden>
-        <span class="progress-dot"></span>
-        <span id="chatProgressText">AI 正在建模…</span>
-      </div>
+      <div id="liveProcessHost" class="node-process-host" hidden></div>
       <div class="node-composer">
-        <textarea id="chatInput" rows="1" placeholder="描述想要的 3D 模型或修改要求（如：高度加到 50mm、四角倒圆角）…"></textarea>
+        <textarea id="chatInput" rows="1" placeholder="描述想要的 3D 模型或修改要求（如：长度 30cm、四角倒圆角）…"></textarea>
         <button id="stopBtn" type="button" class="sc-btn" hidden>停止</button>
         <button id="sendBtn" type="button" class="sc-btn primary">发送</button>
       </div>
@@ -91,6 +88,8 @@
     <footer class="node-footer">
       <div class="node-footer-left">
         <div id="modelSelectMount"></div>
+        <div id="effortSelectMount" hidden></div>
+        <button id="refreshModelsBtn" type="button" class="sc-btn icon-btn" title="刷新 DSH 模型列表" aria-label="刷新 DSH 模型列表">↻</button>
         <span id="upstreamHint" class="sc-badge" hidden>已连上游</span>
       </div>
       <div class="node-footer-right">

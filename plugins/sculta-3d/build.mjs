@@ -18,10 +18,20 @@ await mkdir(join(root, 'shared'), { recursive: true });
 await copyFile(join(scultaPkg, 'wasm/sculta.wasm'), join(root, 'assets/sculta.wasm'));
 await copyFile(join(scultaPkg, 'LICENSE'), join(root, 'LICENSE'));
 
-// 2. Bundle isolated Node CLI engine worker (zero runtime node_modules needed)
+// 2. Bundle isolated Node CLI & MCP engine workers (zero runtime node_modules needed)
 await build({
   entryPoints: [join(root, 'src/engine-cli.mjs')],
   outfile: join(root, 'engine/cli.mjs'),
+  bundle: true,
+  platform: 'node',
+  target: 'node20',
+  format: 'esm',
+  minify: true,
+  legalComments: 'eof',
+});
+await build({
+  entryPoints: [join(root, 'src/mcp-server.mjs')],
+  outfile: join(root, 'engine/mcp-server.mjs'),
   bundle: true,
   platform: 'node',
   target: 'node20',

@@ -15,7 +15,7 @@
           <img src="../assets/icon.svg" alt="" class="brand-icon">
           <div class="brand-text">
             <strong>Sculta 3D</strong>
-            <small>AI 对话建模</small>
+            <small>DSH 智能体对话建模</small>
           </div>
         </div>
         <div class="chat-header-tools">
@@ -25,20 +25,17 @@
 
       <div class="chat-model-row">
         <div id="modelSelectMount" class="model-select-mount"></div>
-        <button id="refreshModelsBtn" type="button" class="sc-btn icon-only" title="刷新可用模型" aria-label="刷新可用模型">↻</button>
+        <div id="effortSelectMount" class="effort-select-mount" hidden></div>
+        <button id="refreshModelsBtn" type="button" class="sc-btn icon-only" title="刷新 DSH 模型列表" aria-label="刷新 DSH 模型列表">↻</button>
       </div>
 
       <div id="chatMessages" class="chat-messages">
         <div id="chatWelcome" class="chat-welcome">
           <h3>告诉我你想建什么模型</h3>
-          <p>用自然语言描述形状、尺寸、开孔或材质，也可以附上参考图。AI 会自动生成 3D 模型、四视图与带尺寸的工程图纸，随时可继续对话修改。</p>
+          <p>用自然语言描述形状、尺寸、开孔或材质，也可以附上参考图。DSH 会实时展示思考过程并调用 Sculta 引擎构建、目视检查并持续优化 3D 模型与工程图纸。</p>
           <div id="inspirationList" class="inspiration-list"></div>
         </div>
-      </div>
-
-      <div id="chatProgress" class="chat-progress" hidden>
-        <span class="progress-dot"></span>
-        <span id="chatProgressText">AI 正在思考…</span>
+        <div id="liveProcessMount" class="live-process-mount" hidden></div>
       </div>
 
       <footer class="chat-composer">

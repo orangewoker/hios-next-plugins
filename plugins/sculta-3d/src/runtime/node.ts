@@ -1,5 +1,19 @@
 import type { ScultaEngine, ScultaInvariants, ScultaObservation, ScultaSession } from 'sculta-3d/edge';
-import { fetchAiModels, runAiModeling, type AiModelChoice, type ChatTurn } from '../ai-modeler';
+import type { ChatTurn } from '../ai-modeler';
+import {
+  buildDshModelingPrompt,
+  buildDshTraceNode,
+  buildNativeModelPayload,
+  encodeDshModelKey,
+  fetchDshCatalog,
+  findCatalogModel,
+  formatElapsed,
+  prepareDshReferenceImages,
+  runDshModelingTurn,
+  type DshLiveProgress,
+  type DshModelCatalog,
+  type ScultaWorkspaceVersion,
+} from '../dsh-client';
 import { highlightSculta } from '../highlight';
 import { buildRunOutputs, buildSingleTargetOutput, exportPayloadForTarget } from '../output-plan';
 import { presetById } from '../presets';
@@ -22,24 +36,36 @@ const PROTOCOL = 'hios-plugin-node/v1';
 const PLUGIN_ID = 'sculta-3d';
 
 type NodeState = {
+  sessionId?: string;
+  ownerNodeId?: string;
   title?: string;
   code?: string;
   view?: ScultaView;
   mode?: ScultaStageMode;
   cyanotype?: boolean;
   outputFormat?: ScultaOutputTarget;
-  selectedModelKey?: string;
+  selectedDshModelKey?: string;
+  selectedDshEffort?: string;
   messages?: ChatTurn[];
 };
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 let nodeId = '';
-let state: NodeState = { mode: '3d', view: 'quad', cyanotype: false, outputFormat: 'glb', messages: [] };
+let state: NodeState = {
+  sessionId: '',
+  mode: '3d',
+  view: 'quad',
+  cyanotype: false,
+  outputFormat: 'glb',
+  selectedDshModelKey: '',
+  selectedDshEffort: '',
+  messages: [],
+};
 let inputs: Record<string, unknown> = {};
 let supportsOutputBatch = false;
 let hydrated = false;
-let modelsLoaded = false;
+let catalogLoaded = false;
 let lastUpstreamSig = '';
 let engine: ScultaEngine | null = null;
 let session: ScultaSession | null = null;
@@ -49,11 +75,13 @@ let pngBlobUrl: string | null = null;
 let lastObservation: ScultaObservation | null = null;
 let lastGlbBytes: Uint8Array | null = null;
 let lastSvgText: string | null = null;
-let models: AiModelChoice[] = [];
+let dshCatalog: DshModelCatalog | null = null;
 let busy = false;
+let stopping = false;
 let exporting = false;
-let activeClientId: string | null = null;
 let suppressStateEmit = false;
+let liveElapsedTimer: number | null = null;
+let currentLiveProgress: DshLiveProgress | null = null;
 
 const pendingHost = new Map<string, { resolve: (val: any) => void; reject: (err: Error) => void; timer: number }>();
 
@@ -65,7 +93,7 @@ function hostRequest(type: string, payload: Record<string, unknown>, timeoutMs =
   return new Promise((resolve, reject) => {
     const requestId = crypto.randomUUID();
     const timer = window.setTimeout(() => {
-      if (pendingHost.delete(requestId)) reject(new Error('请求超时，请检查模型配置后重试'));
+      if (pendingHost.delete(requestId)) reject(new Error('宿主响应超时，请检查 DSH 是否正常运行后重试'));
     }, timeoutMs);
     pendingHost.set(requestId, { resolve, reject, timer });
     post(type, { ...payload, requestId });
@@ -73,6 +101,13 @@ function hostRequest(type: string, payload: Record<string, unknown>, timeoutMs =
 }
 
 const aiRequest = (payload: Record<string, unknown>) => hostRequest('ai-request', payload);
+
+function ensureSessionId(): string {
+  if (!state.sessionId || !/^[a-f0-9-]{36}$/i.test(state.sessionId)) {
+    state.sessionId = crypto.randomUUID();
+  }
+  return state.sessionId;
+}
 
 function storeBinary(name: string, mime: string, bytes: Uint8Array): Promise<{ url: string; name: string; size: number }> {
   const key = `sc-${crypto.randomUUID().replace(/-/g, '').slice(0, 20)}`;
@@ -84,25 +119,51 @@ function emitState() {
   post('state', { state });
 }
 
-function modelKey(c: AiModelChoice): string {
-  return `${c.routeId}::${c.model}`;
-}
-
-function selectedModel(): AiModelChoice | undefined {
-  return models.find((m) => modelKey(m) === state.selectedModelKey) || models[0];
-}
-
 function upstreamPromptText(): string {
   const raw = inputs.prompt ?? inputs.script;
-  if (typeof raw === 'string' && raw.trim()) return raw.trim();
-  if (Array.isArray(raw)) return raw.map((v) => (typeof v === 'string' ? v.trim() : '')).filter(Boolean).join('\n');
-  return '';
+  const extract = (value: unknown): string => {
+    if (typeof value === 'string') return value.trim();
+    if (value && typeof value === 'object') {
+      const obj = value as Record<string, unknown>;
+      return String(obj.text || obj.value || '').trim();
+    }
+    return '';
+  };
+  if (Array.isArray(raw)) return raw.map(extract).filter(Boolean).join('\n');
+  return extract(raw);
 }
 
-function upstreamReferenceImages(): string[] {
-  const raw = inputs.reference;
-  const list = Array.isArray(raw) ? raw : raw ? [raw] : [];
-  return list.map((v) => (typeof v === 'string' ? v.trim() : '')).filter((u) => /^hios-asset:\/\//i.test(u)).slice(0, 4);
+function upstreamReferenceImages(): Array<{ source: string; name: string }> {
+  const collected: Array<{ source: string; name: string }> = [];
+  const visit = (value: unknown, depth = 0) => {
+    if (!value || depth > 4) return;
+    if (Array.isArray(value)) {
+      for (const item of value) visit(item, depth + 1);
+      return;
+    }
+    if (typeof value === 'string') {
+      const trimmed = value.trim();
+      if (/^(?:hios-asset:\/\/|https?:\/\/hios-asset\.localhost\/|data:image\/)/i.test(trimmed)) {
+        collected.push({ source: trimmed, name: `画布参考图 ${collected.length + 1}` });
+      }
+      return;
+    }
+    if (typeof value === 'object') {
+      const obj = value as Record<string, unknown>;
+      const src = String(obj.source || obj.url || obj.dataUrl || obj.assetUrl || obj.mediaUrl || '').trim();
+      if (/^(?:hios-asset:\/\/|https?:\/\/hios-asset\.localhost\/|data:image\/)/i.test(src)) {
+        collected.push({ source: src, name: String(obj.name || `画布参考图 ${collected.length + 1}`) });
+        return;
+      }
+      for (const key of ['value', 'images', 'files', 'outputs', 'items']) {
+        if (key in obj) visit(obj[key], depth + 1);
+      }
+    }
+  };
+  visit(inputs.reference);
+  return collected
+    .filter((item, idx) => collected.findIndex((other) => other.source === item.source) === idx)
+    .slice(0, 4);
 }
 
 function currentMode(): ScultaStageMode {
@@ -122,7 +183,7 @@ function currentOutputFormat(): ScultaOutputTarget {
 }
 
 function upstreamSignature(): string {
-  return JSON.stringify({ p: upstreamPromptText(), r: upstreamReferenceImages() });
+  return JSON.stringify({ p: upstreamPromptText(), r: upstreamReferenceImages().map((i) => i.source) });
 }
 
 function syncCodeOverlay() {
@@ -175,8 +236,26 @@ function updateUi() {
     badge.textContent = allWt ? '水密 OK' : '非流形';
   }
 
-  const hasUpstream = Boolean(upstreamPromptText() || upstreamReferenceImages().length);
-  $('upstreamHint').hidden = !hasUpstream;
+  const refCount = upstreamReferenceImages().length;
+  const hasText = Boolean(upstreamPromptText());
+  const hint = $('upstreamHint');
+  hint.hidden = !hasText && !refCount;
+  if (refCount && hasText) hint.textContent = `已连文本+${refCount}图`;
+  else if (refCount) hint.textContent = `已连 ${refCount} 张图`;
+  else if (hasText) hint.textContent = '已连文本';
+}
+
+function renderLiveProcess(progress: DshLiveProgress | null) {
+  currentLiveProgress = progress;
+  const host = $('liveProcessHost');
+  if (!progress) {
+    host.hidden = true;
+    host.replaceChildren();
+    return;
+  }
+  host.hidden = false;
+  host.replaceChildren(buildDshTraceNode(progress, { compact: true }));
+  host.scrollTop = host.scrollHeight;
 }
 
 function renderChatLog() {
@@ -184,21 +263,40 @@ function renderChatLog() {
   const msgs = state.messages || [];
   log.hidden = msgs.length === 0;
   log.replaceChildren();
-  for (const m of msgs.slice(-6)) {
+  for (const m of msgs.slice(-8)) {
     const item = document.createElement('div');
     item.className = `node-msg ${m.role}${m.error ? ' error' : ''}`;
-    item.textContent = m.meta ? `${m.text}（${m.meta}）` : m.text;
+
+    if (m.role === 'assistant' && m.dshProcess && (m.dshProcess.trace.length || m.dshProcess.processText)) {
+      const details = document.createElement('details');
+      details.className = 'dsh-turn-details';
+      const stepCount = m.dshProcess.trace.length;
+      const summary = document.createElement('summary');
+      summary.textContent = `查看 DSH 思考与构建过程（${stepCount} 步 · ${formatElapsed(m.dshProcess.elapsedMs)}）`;
+      details.append(summary, buildDshTraceNode({ ...m.dshProcess, running: false }, { compact: true, collapsed: true }));
+      item.append(details);
+    }
+
+    const body = document.createElement('div');
+    body.textContent = m.meta ? `${m.text}（${m.meta}）` : m.text;
+    item.append(body);
     log.append(item);
   }
   log.scrollTop = log.scrollHeight;
 }
 
-function setBusy(next: boolean, text = '') {
+function setBusy(next: boolean) {
   busy = next;
   ($<HTMLButtonElement>('sendBtn')).disabled = next;
+  ($<HTMLButtonElement>('refreshModelsBtn')).disabled = next;
   $('stopBtn').hidden = !next;
-  $('chatProgress').hidden = !next;
-  if (text) $('chatProgressText').textContent = text;
+  if (!next) {
+    if (liveElapsedTimer !== null) {
+      window.clearInterval(liveElapsedTimer);
+      liveElapsedTimer = null;
+    }
+    renderLiveProcess(null);
+  }
 }
 
 async function ensureViewer(): Promise<Sculta3DViewer> {
@@ -302,81 +400,147 @@ async function sendSelectedTargetToCanvas() {
   }
 }
 
-async function runAiPrompt(rawPrompt?: string): Promise<boolean> {
+async function applyLiveVersion(version: ScultaWorkspaceVersion) {
+  state.title = version.title;
+  state.code = version.code;
+  emitState();
+  await renderModel();
+}
+
+async function runDshPrompt(rawPrompt?: string): Promise<boolean> {
   if (busy) return false;
   const input = $<HTMLTextAreaElement>('chatInput');
   const prompt = (rawPrompt ?? input.value).trim() || upstreamPromptText();
-  const refImages = upstreamReferenceImages();
-  if (!prompt && !refImages.length) return false;
-
+  const refItems = upstreamReferenceImages();
+  if (!prompt && !refItems.length) return false;
   if (!engine || !session) return false;
-  let choice = selectedModel();
-  if (!choice) {
-    await refreshModels();
-    choice = selectedModel();
-  }
-  if (!choice) {
-    state.messages = [...(state.messages || []), { id: crypto.randomUUID(), role: 'assistant', text: '未检测到可用 AI 模型，请先在设置中启用一个对话模型。', error: true, createdAt: Date.now() }];
-    renderChatLog();
-    return false;
+
+  if (!dshCatalog) {
+    await refreshDshModels();
   }
 
   if (rawPrompt === undefined) input.value = '';
-  const userText = prompt || '根据参考图生成 3D 模型与工程图纸';
+  const userText = prompt || '根据参考图构建 3D 模型，还原轮廓、比例、结构细节与合理材质。';
   state.messages = [...(state.messages || []), { id: crypto.randomUUID(), role: 'user', text: userText, createdAt: Date.now() }];
   emitState();
   renderChatLog();
 
-  setBusy(true, 'AI 正在设计三维结构…');
+  stopping = false;
+  setBusy(true);
+  const startedAt = Date.now();
+  const sessionId = ensureSessionId();
+  const nativeModel = buildNativeModelPayload(dshCatalog, state.selectedDshModelKey, state.selectedDshEffort);
+  let lastSnapshot: DshLiveProgress | null = null;
+
+  renderLiveProcess({
+    running: true,
+    elapsedMs: 0,
+    modelLabel: nativeModel?.model || dshCatalog?.default?.model || 'DSH 默认模型',
+    effortLabel: nativeModel?.reasoningEffort || dshCatalog?.default?.reasoningEffort,
+    modelRequests: 0,
+    statusText: refItems.length ? `正在预处理 ${refItems.length} 张参考图并启动 DSH…` : '正在连接 DSH 并启动深度思考…',
+    trace: [],
+    processText: '',
+    streamingText: '',
+  });
+
+  liveElapsedTimer = window.setInterval(() => {
+    if (!busy || !currentLiveProgress) return;
+    renderLiveProcess({ ...currentLiveProgress, elapsedMs: Math.max(0, Date.now() - startedAt) });
+  }, 1000);
+
   try {
-    const result = await runAiModeling({
-      aiRequest,
-      engine,
-      session,
-      choice,
+    const preparedImages = await prepareDshReferenceImages(refItems);
+    if (stopping) throw new Error('已停止当前建模任务');
+
+    const outboundPrompt = buildDshModelingPrompt({
       userPrompt: userText,
-      images: refImages,
-      history: (state.messages || []).slice(0, -1),
       currentTitle: currentTitle(),
       currentCode: state.code || '',
-      onProgress: (stage) => { $('chatProgressText').textContent = stage; },
-      onClientId: (cid) => { activeClientId = cid; },
+      hasImages: preparedImages.length > 0,
     });
 
-    if (result.kind === 'reply') {
-      state.messages = [...(state.messages || []), { id: crypto.randomUUID(), role: 'assistant', text: result.text, createdAt: Date.now() }];
-      emitState();
-      renderChatLog();
-      return false;
+    const result = await runDshModelingTurn({
+      aiRequest,
+      sessionId,
+      prompt: outboundPrompt,
+      nativeModel,
+      images: preparedImages,
+      startedAt,
+      shouldStop: () => stopping,
+      onProgress: (progress) => {
+        lastSnapshot = progress;
+        renderLiveProcess(progress);
+      },
+      onVersion: (version) => {
+        void applyLiveVersion(version);
+      },
+    });
+
+    if (result.error && !result.latestVersion) {
+      throw new Error(result.error);
     }
 
-    state.title = result.title;
-    state.code = result.code;
-    lastUpstreamSig = upstreamSignature();
-    const partCount = Object.keys(result.observation.parts || {}).length;
+    const savedProcess: DshLiveProgress | undefined = lastSnapshot
+      ? { ...lastSnapshot, running: false, elapsedMs: result.elapsedMs }
+      : undefined;
+
+    if (result.latestVersion) {
+      state.title = result.latestVersion.title;
+      state.code = result.latestVersion.code;
+      lastUpstreamSig = upstreamSignature();
+      const ok = await renderModel();
+      const replyText = result.text || result.latestVersion.explanation || `已完成「${result.latestVersion.title}」建模。`;
+      state.messages = [
+        ...(state.messages || []),
+        {
+          id: crypto.randomUUID(),
+          role: 'assistant',
+          text: replyText,
+          meta: `${result.latestVersion.partCount} 零件 · ${result.latestVersion.watertight ? '水密 OK' : '非流形'} · ${result.latestVersion.dimsMm}`,
+          dshProcess: savedProcess,
+          createdAt: Date.now(),
+        },
+      ];
+      emitState();
+      renderChatLog();
+      return ok;
+    }
+
     state.messages = [
       ...(state.messages || []),
       {
         id: crypto.randomUUID(),
         role: 'assistant',
-        text: result.explanation,
-        meta: `${partCount} 零件 · 水密 OK`,
+        text: result.text || 'DSH 未产出新模型，请展开思考过程查看详情。',
+        dshProcess: savedProcess,
         createdAt: Date.now(),
       },
     ];
     emitState();
     renderChatLog();
-    return await renderModel();
+    return Boolean(lastObservation?.ok);
   } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    const savedProcess: DshLiveProgress | undefined = lastSnapshot
+      ? { ...lastSnapshot, running: false, error: message }
+      : undefined;
     state.messages = [
       ...(state.messages || []),
-      { id: crypto.randomUUID(), role: 'assistant', text: error instanceof Error ? error.message : String(error), error: true, createdAt: Date.now() },
+      {
+        id: crypto.randomUUID(),
+        role: 'assistant',
+        text: message,
+        error: true,
+        dshProcess: savedProcess,
+        createdAt: Date.now(),
+      },
     ];
     emitState();
     renderChatLog();
     return false;
   } finally {
-    activeClientId = null;
+    stopping = false;
     setBusy(false);
   }
 }
@@ -390,9 +554,9 @@ async function handleGraphRun(runId: string) {
     const sig = upstreamSignature();
     let ok = false;
     if (typedPrompt) {
-      ok = await runAiPrompt(typedPrompt);
+      ok = await runDshPrompt(typedPrompt);
     } else if (hasUpstream && (!state.code?.trim() || sig !== lastUpstreamSig)) {
-      ok = await runAiPrompt(upstreamPrompt || undefined);
+      ok = await runDshPrompt(upstreamPrompt || undefined);
     } else if (lastObservation?.ok && state.code?.trim()) {
       ok = true;
     } else {
@@ -418,16 +582,49 @@ async function handleGraphRun(runId: string) {
 
 // Mount themed controls
 const modelSelect = createThemedSelect({
-  ariaLabel: 'AI 模型',
+  ariaLabel: 'DSH 模型',
   compact: true,
   value: '',
-  options: [{ value: '', label: '加载模型…' }],
+  options: [{ value: '', label: '加载 DSH 模型…' }],
   onChange(value) {
-    state.selectedModelKey = value;
+    state.selectedDshModelKey = value;
+    syncEffortSelect();
     emitState();
   },
 });
 $('modelSelectMount').append(modelSelect.root);
+
+const effortSelect = createThemedSelect({
+  ariaLabel: '推理深度',
+  compact: true,
+  value: '',
+  options: [{ value: '', label: '默认' }],
+  onChange(value) {
+    state.selectedDshEffort = value;
+    emitState();
+  },
+});
+$('effortSelectMount').append(effortSelect.root);
+
+function syncEffortSelect() {
+  const matched = findCatalogModel(dshCatalog, state.selectedDshModelKey);
+  const efforts = matched?.model.reasoning?.efforts || [];
+  const mount = $('effortSelectMount');
+  if (!efforts.length) {
+    mount.hidden = true;
+    state.selectedDshEffort = '';
+    return;
+  }
+  mount.hidden = false;
+  const fallback = matched?.model.reasoning?.defaultEffort || dshCatalog?.default?.reasoningEffort || efforts[0].id;
+  if (!efforts.some((e) => e.id === state.selectedDshEffort)) {
+    state.selectedDshEffort = fallback;
+  }
+  effortSelect.setOptions(
+    efforts.map((e) => ({ value: e.id, label: e.name, description: e.description })),
+    state.selectedDshEffort,
+  );
+}
 
 const viewSelect = createThemedSelect({
   ariaLabel: '视角',
@@ -459,22 +656,32 @@ const outputFormatSelect = createThemedSelect({
 });
 $('outputFormatMount').append(outputFormatSelect.root);
 
-async function refreshModels() {
+async function refreshDshModels() {
   try {
-    models = await fetchAiModels(aiRequest);
-    if (!models.length) {
-      modelSelect.setOptions([{ value: '', label: '未配置对话模型' }], '');
-      return;
+    const sid = ensureSessionId();
+    dshCatalog = await fetchDshCatalog(aiRequest, sid);
+    const defaultLabel = dshCatalog.default?.model ? `DSH 默认 · ${dshCatalog.default.model}` : 'DSH 默认模型';
+    const options: Array<{ value: string; label: string; description?: string }> = [
+      { value: '', label: defaultLabel, description: '跟随智能体 DSH 默认设置' },
+    ];
+    for (const group of dshCatalog.groups || []) {
+      for (const m of group.models || []) {
+        options.push({
+          value: encodeDshModelKey(group.id, m.id),
+          label: m.name || m.id,
+          description: group.name,
+        });
+      }
     }
-    if (!models.some((m) => modelKey(m) === state.selectedModelKey)) {
-      state.selectedModelKey = modelKey(models[0]);
+    if (state.selectedDshModelKey && !options.some((o) => o.value === state.selectedDshModelKey)) {
+      state.selectedDshModelKey = '';
     }
-    modelSelect.setOptions(
-      models.map((m) => ({ value: modelKey(m), label: m.model, description: m.routeName })),
-      state.selectedModelKey,
-    );
-  } catch {
-    modelSelect.setOptions([{ value: '', label: '模型列表不可用' }], '');
+    modelSelect.setOptions(options, state.selectedDshModelKey || '');
+    syncEffortSelect();
+  } catch (error) {
+    const msg = error instanceof Error ? error.message : String(error);
+    modelSelect.setOptions([{ value: '', label: 'DSH 模型未就绪（点 ↻ 重试）', description: msg.slice(0, 80) }], '');
+    $('effortSelectMount').hidden = true;
   }
 }
 
@@ -511,21 +718,25 @@ $('stageEmpty').addEventListener('click', (event) => {
   state.code = preset.code;
   state.messages = [
     ...(state.messages || []),
-    { id: crypto.randomUUID(), role: 'assistant', text: `已载入示例「${preset.title}」，可直接旋转预览或在下方继续对话修改。`, createdAt: Date.now() },
+    { id: crypto.randomUUID(), role: 'assistant', text: `已载入示例「${preset.title}」，可直接旋转预览或在下方继续让 DSH 对话修改。`, createdAt: Date.now() },
   ];
   emitState();
   renderChatLog();
   void renderModel();
 });
 
-$('sendBtn').addEventListener('click', () => { void runAiPrompt(); });
+$('sendBtn').addEventListener('click', () => { void runDshPrompt(); });
 $('stopBtn').addEventListener('click', () => {
-  if (activeClientId) void aiRequest({ action: 'cancel-decision', clientId: activeClientId }).catch(() => undefined);
+  stopping = true;
+  if (state.sessionId) {
+    void aiRequest({ action: 'extension-stop', sessionId: state.sessionId }).catch(() => undefined);
+  }
 });
+$('refreshModelsBtn').addEventListener('click', () => { void refreshDshModels(); });
 $('chatInput').addEventListener('keydown', (event) => {
   if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
     event.preventDefault();
-    void runAiPrompt();
+    void runDshPrompt();
   }
 });
 
@@ -551,6 +762,8 @@ $('openAppBtn').addEventListener('click', () => {
         view: currentView(),
         mode: currentMode(),
         cyanotype: state.cyanotype === true,
+        selectedDshModelKey: state.selectedDshModelKey || '',
+        selectedDshEffort: state.selectedDshEffort || '',
         messages: state.messages || [],
       },
     },
@@ -578,13 +791,20 @@ codeInput.addEventListener('scroll', () => {
   $('gutter').scrollTop = codeInput.scrollTop;
 });
 
-function applyIncomingState(nextState: NodeState, nextInputs: Record<string, unknown>) {
+function applyIncomingState(nextState: NodeState, nextInputs: Record<string, unknown>, incomingNodeId: string) {
   const prevCode = state.code || '';
   const prevMode = currentMode();
   const prevView = currentView();
   suppressStateEmit = true;
   inputs = nextInputs || {};
+
+  // Cloned canvas nodes must get a fresh DSH sessionId so they don't collide.
+  const cloned = Boolean(nextState.ownerNodeId && incomingNodeId && nextState.ownerNodeId !== incomingNodeId);
   state = {
+    sessionId: !cloned && typeof nextState.sessionId === 'string' && /^[a-f0-9-]{36}$/i.test(nextState.sessionId)
+      ? nextState.sessionId
+      : state.sessionId || crypto.randomUUID(),
+    ownerNodeId: incomingNodeId || state.ownerNodeId || '',
     title: typeof nextState.title === 'string' ? nextState.title : state.title || '',
     code: typeof nextState.code === 'string' ? nextState.code : state.code || '',
     view: (nextState.view as ScultaView) || state.view || 'quad',
@@ -593,11 +813,20 @@ function applyIncomingState(nextState: NodeState, nextInputs: Record<string, unk
     outputFormat: nextState.outputFormat !== undefined
       ? normalizeOutputTarget(nextState.outputFormat)
       : currentOutputFormat(),
-    selectedModelKey: typeof nextState.selectedModelKey === 'string' ? nextState.selectedModelKey : state.selectedModelKey || '',
+    selectedDshModelKey: typeof nextState.selectedDshModelKey === 'string'
+      ? nextState.selectedDshModelKey
+      : state.selectedDshModelKey || '',
+    selectedDshEffort: typeof nextState.selectedDshEffort === 'string'
+      ? nextState.selectedDshEffort
+      : state.selectedDshEffort || '',
     messages: Array.isArray(nextState.messages) ? nextState.messages : state.messages || [],
   };
   viewSelect.setValue(currentView());
   outputFormatSelect.setValue(currentOutputFormat());
+  if (dshCatalog) {
+    modelSelect.setValue(state.selectedDshModelKey || '');
+    syncEffortSelect();
+  }
   syncCodeOverlay();
   renderChatLog();
   updateUi();
@@ -628,16 +857,16 @@ window.addEventListener('message', (event: MessageEvent) => {
   if (message.type === 'init') {
     nodeId = String(payload.nodeId || message.nodeId || '');
     supportsOutputBatch = Boolean((payload.features as Record<string, unknown> | undefined)?.outputBatch);
-    applyIncomingState((payload.state || {}) as NodeState, (payload.inputs || {}) as Record<string, unknown>);
+    applyIncomingState((payload.state || {}) as NodeState, (payload.inputs || {}) as Record<string, unknown>, nodeId);
     post('loaded');
-    if (!modelsLoaded) {
-      modelsLoaded = true;
-      void refreshModels();
+    if (!catalogLoaded) {
+      catalogLoaded = true;
+      void refreshDshModels();
     }
   } else if (message.type === 'run') {
     inputs = (payload.inputs as Record<string, unknown>) || inputs;
     if (!hydrated && payload.state && typeof payload.state === 'object') {
-      applyIncomingState(payload.state as NodeState, inputs);
+      applyIncomingState(payload.state as NodeState, inputs, nodeId);
     } else if (payload.state && typeof payload.state === 'object') {
       const incoming = payload.state as NodeState;
       if (!state.code?.trim() && typeof incoming.code === 'string' && incoming.code.trim()) {

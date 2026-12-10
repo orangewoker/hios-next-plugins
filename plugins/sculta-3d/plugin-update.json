@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "sculta-3d",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "files": [
     {
       "path": ".gitignore",
@@ -25,18 +25,18 @@
     },
     {
       "path": "app/app.css",
-      "size": 16662,
-      "sha256": "baf83253dbac478c678f966986cf2b3a5617202d1bfb483726db1a67511d86b6"
+      "size": 20674,
+      "sha256": "55f7c2123b4d349e653759e706ae6502eced58f0e6c73dde2f4d6910eec1dd57"
     },
     {
       "path": "app/app.js",
-      "size": 675128,
-      "sha256": "84b01272a959dab5c4de4f37ecc08a81bf252fb3f3ceb5bd806fe5227a9a1981"
+      "size": 679770,
+      "sha256": "466fcb5a32ebaafe4e11ed0afe9a20c5e68d3611a1d78c6a61badf76ab74d526"
     },
     {
       "path": "app/index.html",
-      "size": 8148,
-      "sha256": "d28b7a59c3cf23bbc6134b0813eca46e4a6c5eb15a3d3a9fcb023166cfdc652c"
+      "size": 8162,
+      "sha256": "c89dbc30c03d6da63edfc1d7e6aac678a0e63895b8bfc834dec231130fcc53d3"
     },
     {
       "path": "assets/icon.svg",
@@ -50,13 +50,18 @@
     },
     {
       "path": "build.mjs",
-      "size": 3258,
-      "sha256": "6b2dff71780b153971586d9913c0e871ac05b026c75fd04f96f779ec558f97a2"
+      "size": 3495,
+      "sha256": "2ea0a1cca4686f8e0ca7be2bbf21e379bad52a821b861316c62de88c03f75552"
     },
     {
       "path": "engine/cli.mjs",
       "size": 12636,
       "sha256": "91057d67ebbded552b67493106a9bb6ddb2581e1b54e14f13592753da4bff44a"
+    },
+    {
+      "path": "engine/mcp-server.mjs",
+      "size": 18550,
+      "sha256": "8bea96ee24ca381c06bff68fa91bc535dc934e7865276fdf52de17acc4199485"
     },
     {
       "path": "package-lock.json",
@@ -66,27 +71,27 @@
     {
       "path": "package.json",
       "size": 279,
-      "sha256": "3b1d5b0c5df06b0d1d2d49d710036f842219784761fafd3eb200cfd4c6f35c6a"
+      "sha256": "c28c47356d388f0e8dede2c2c0ee6e7649c318b7426a696c988b8b10b1f07de7"
     },
     {
       "path": "plugin.json",
-      "size": 2872,
-      "sha256": "1eda3410410096fae0c6b4e12f8d30cba8afcdbeee3ed870fb2355f422f15993"
+      "size": 3088,
+      "sha256": "32bae2039e4995ac32e77076fae8013a14c4e87368308488afe05362c64edcf1"
     },
     {
       "path": "runtime/index.html",
-      "size": 5513,
-      "sha256": "375c9f6ac817c41d59ccb2f9e094253468b0dc17b6cad8e88048e19479776105"
+      "size": 5635,
+      "sha256": "1e99c0e1f9bf622dfc686a109d9d7d8e73f9f681f62045547df22c7cc6dbfb13"
     },
     {
       "path": "runtime/node.css",
-      "size": 11640,
-      "sha256": "d57c96bfc41e5b5789a0ddc5d2409b3f560387c99de01f36866bf5394b65e7dc"
+      "size": 15743,
+      "sha256": "aead3d310c1091ffa2aa244b8e6acf9befc668c9bda735b2a54930b46599299a"
     },
     {
       "path": "runtime/node.js",
-      "size": 670186,
-      "sha256": "f7d32c170609ecb304938e2be484be234434d812b2ae58f43b576e7517116be9"
+      "size": 676065,
+      "sha256": "d232dfaf0f4fc5279f30aefaf0dcf4a2cf2031069c3085e53c82872c12358d40"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -105,38 +110,43 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1566,
-      "sha256": "02cf5c72c5cbc6790f6311abd0c1c722fda7e9e43bdb81ec0b76fde57e7abc96"
+      "size": 1955,
+      "sha256": "b7da30027621e59ad492c0041bbafe868c845b6edcb320d9735aa30f2a70743f"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2097,
-      "sha256": "2c05c2fdd187a931216caef345cabacf370585bc60442599fdaf6fd4077072a8"
+      "size": 2256,
+      "sha256": "f81779e54b954ed8676022f3e13dd5dafda386db7fae08879b3985f3f08787ba"
     },
     {
       "path": "skills/sculta-3d/SKILL.md",
-      "size": 7791,
-      "sha256": "cab1cade226ce2fdbac9535a9e86c2e9b642887f86f850cce93b06817581bf31"
+      "size": 9169,
+      "sha256": "c48d96361e150f223e4fbced67592edfa0dee86969f36bdb53e5609b92b5c83a"
     },
     {
       "path": "src/ai-modeler.ts",
-      "size": 11001,
-      "sha256": "a879ea94373256832ccb4879c2ae311429e67c0e35610c128a1125c34eedf982"
+      "size": 11086,
+      "sha256": "8cfc9aa413074bf05e817b8e222fd217905da9fb38b027e15418c6d90fa805ab"
     },
     {
       "path": "src/app/app.css",
-      "size": 11105,
-      "sha256": "db762d2b5a11b93b571022b3315f50b820f56b1893edaa5cf064bbe08c8fc8a9"
+      "size": 11244,
+      "sha256": "3ddfd2f76d2c4f5a56027a56e3a77bf8babda02d620a1a6ffc147300e2ed4c39"
     },
     {
       "path": "src/app/app.ts",
-      "size": 30660,
-      "sha256": "162788b02a0d9d02cf242308391a02e97afe171c4178b7fe1ea1feaa8526698c"
+      "size": 36315,
+      "sha256": "3d1640c3470f4f21a5ab895347e43aa4b4e1b9ffae3fe9cf36974b2ba317edd6"
     },
     {
       "path": "src/app/index.html",
-      "size": 7808,
-      "sha256": "5be9e7164d514818f8644dcf0209921a1e6df3958b6077b893ebda47c6e74ed7"
+      "size": 7822,
+      "sha256": "f7236065550fd62dcd31de5f5bdccdb182744c0f9d496abd6bf54ce15be4b992"
+    },
+    {
+      "path": "src/dsh-client.ts",
+      "size": 18648,
+      "sha256": "f1db8e753a91142bac700cf3970c9056ca8dc2d0eea746a99497bb1f0ae97826"
     },
     {
       "path": "src/engine-cli.mjs",
@@ -147,6 +157,11 @@
       "path": "src/highlight.ts",
       "size": 2787,
       "sha256": "27d90b7bbe795b7a85cfc8b39dee04f4bb9e699b13432cee28ce7011ac28dbc0"
+    },
+    {
+      "path": "src/mcp-server.mjs",
+      "size": 12190,
+      "sha256": "5deba65475b6e45249f02c1792eaee68212db8e76a1fb1df41aa50bb19eb54d4"
     },
     {
       "path": "src/output-plan.ts",
@@ -160,18 +175,18 @@
     },
     {
       "path": "src/runtime/index.html",
-      "size": 5173,
-      "sha256": "4d857618d18bd51a0cb0e9d5c5b125b6912638cef27d2489ce3f6f3da68f8467"
+      "size": 5295,
+      "sha256": "0f8f50a1aec4118ede0a38c84419526c23c39eac0160e8da7a08be2983a18713"
     },
     {
       "path": "src/runtime/node.css",
-      "size": 4952,
-      "sha256": "f109e42fd7f0ce95cd9c8ce1aa5ff42e89ef1da5f21e0735d7b4fbee59d0cbb0"
+      "size": 5191,
+      "sha256": "2b1b684cab98db52a6da850db25637ce726c193bf02c0e6bd3107bfd3a558df4"
     },
     {
       "path": "src/runtime/node.ts",
-      "size": 23401,
-      "sha256": "7bf5b40f6b1e38dc00d892d826dae68d0b99471f5a30fd4715d32545082e6752"
+      "size": 31313,
+      "sha256": "68407211a3087b606aceaba44dd3fe6f2bfe3e68f3542a566dc7f9a8e5676cb5"
     },
     {
       "path": "src/sculta-client.ts",
@@ -185,8 +200,8 @@
     },
     {
       "path": "src/styles-shared.css",
-      "size": 9256,
-      "sha256": "636988b222d02198023ab16d63c4924237dfc13a38e8f1f91952ed542bce7614"
+      "size": 13976,
+      "sha256": "ee0b8ebdba70e84cc0c97e407ce3c18d60361590b9eb797e9c11c46491ee967f"
     },
     {
       "path": "src/viewer.ts",
@@ -199,14 +214,19 @@
       "sha256": "8495e67c4860ca10e86bc4240af80eaefadbceb1f05a4d7c0ba570a020696bd1"
     },
     {
+      "path": "tests/mcp-server.test.mjs",
+      "size": 5278,
+      "sha256": "a70b50d69e7abc7cf163a1408f22107dc06c8ab660cf2a5bf1008cff27611174"
+    },
+    {
       "path": "tests/output-plan.test.mjs",
       "size": 4777,
       "sha256": "e29d2aa18173fcd716e9231dce2300e8c2181afeaf49a9a415807f0bbb1d0bff"
     },
     {
       "path": "versions.json",
-      "size": 856,
-      "sha256": "8cf1546aa5023a0225f4d4b6d2e93cfc5d77ecc23b98c02bcc04b92ca77c636c"
+      "size": 1621,
+      "sha256": "e9d33b0f4789ac4fa29060de18a1c920763a4f15ac850eee81fe27447cd0b5ab"
     }
   ]
 }

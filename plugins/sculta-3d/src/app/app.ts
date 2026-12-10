@@ -1,12 +1,23 @@
 import type { ScultaEngine, ScultaInvariants, ScultaLintReport, ScultaObservation, ScultaSession } from 'sculta-3d/edge';
 import {
-  fetchAiModels,
-  runAiModeling,
   SCULTA_INSPIRATION_PROMPTS,
-  type AiModelChoice,
   type ChatTurn,
   type ModelVersion,
 } from '../ai-modeler';
+import {
+  buildDshModelingPrompt,
+  buildDshTraceNode,
+  buildNativeModelPayload,
+  encodeDshModelKey,
+  fetchDshCatalog,
+  findCatalogModel,
+  formatElapsed,
+  prepareDshReferenceImages,
+  runDshModelingTurn,
+  type DshLiveProgress,
+  type DshModelCatalog,
+  type ScultaWorkspaceVersion,
+} from '../dsh-client';
 import { highlightSculta } from '../highlight';
 import { presetById } from '../presets';
 import {
@@ -28,12 +39,14 @@ const PLUGIN_ID = 'sculta-3d';
 const APP_ID = 'sculta-3d';
 
 type PersistedState = {
+  sessionId: string;
   title: string;
   code: string;
   view: ScultaView;
   mode: ScultaStageMode;
   cyanotype: boolean;
-  selectedModelKey: string;
+  selectedDshModelKey: string;
+  selectedDshEffort: string;
   messages: ChatTurn[];
   versions: ModelVersion[];
   activeVersionId: string;
@@ -42,12 +55,14 @@ type PersistedState = {
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 let state: PersistedState = {
+  sessionId: crypto.randomUUID(),
   title: '',
   code: '',
   view: 'quad',
   mode: '3d',
   cyanotype: false,
-  selectedModelKey: '',
+  selectedDshModelKey: '',
+  selectedDshEffort: '',
   messages: [],
   versions: [],
   activeVersionId: '',
@@ -61,11 +76,13 @@ let pngBlobUrl: string | null = null;
 let lastObservation: ScultaObservation | null = null;
 let lastLint: ScultaLintReport | null = null;
 let lastSvg: string | null = null;
-let models: AiModelChoice[] = [];
+let dshCatalog: DshModelCatalog | null = null;
 let pendingRefs: Array<{ name: string; url: string; previewUrl: string }> = [];
 let busy = false;
-let activeClientId: string | null = null;
+let stopping = false;
 let suppressPersist = false;
+let liveElapsedTimer: number | null = null;
+let currentLiveProgress: DshLiveProgress | null = null;
 
 const pendingHost = new Map<string, { resolve: (val: any) => void; reject: (err: Error) => void; timer: number }>();
 
@@ -77,7 +94,7 @@ function hostRequest(type: string, payload: Record<string, unknown>, timeoutMs =
   return new Promise((resolve, reject) => {
     const requestId = crypto.randomUUID();
     const timer = window.setTimeout(() => {
-      if (pendingHost.delete(requestId)) reject(new Error('请求超时，请检查模型线路后重试'));
+      if (pendingHost.delete(requestId)) reject(new Error('宿主响应超时，请检查 DSH 运行状态后重试'));
     }, timeoutMs);
     pendingHost.set(requestId, { resolve, reject, timer });
     post(type, { ...payload, requestId });
@@ -85,6 +102,13 @@ function hostRequest(type: string, payload: Record<string, unknown>, timeoutMs =
 }
 
 const aiRequest = (payload: Record<string, unknown>) => hostRequest('ai-request', payload);
+
+function ensureSessionId(): string {
+  if (!state.sessionId || !/^[a-f0-9-]{36}$/i.test(state.sessionId)) {
+    state.sessionId = crypto.randomUUID();
+  }
+  return state.sessionId;
+}
 
 function resolveAssetPreviewUrl(url: string): string {
   return window.location.hostname === 'hios-plugin.localhost'
@@ -95,14 +119,6 @@ function resolveAssetPreviewUrl(url: string): string {
 function persistState() {
   if (suppressPersist) return;
   post('state', { state });
-}
-
-function modelKey(c: AiModelChoice): string {
-  return `${c.routeId}::${c.model}`;
-}
-
-function selectedModel(): AiModelChoice | undefined {
-  return models.find((m) => modelKey(m) === state.selectedModelKey) || models[0];
 }
 
 function syncCodeDrawer() {
@@ -143,7 +159,7 @@ function updateShowcaseControls() {
     btn.classList.toggle('active', btn.dataset.mode === state.mode);
   }
 
-  $('modelTitle').textContent = state.title || (hasModel ? 'AI 3D 模型' : '等待生成模型');
+  $('modelTitle').textContent = state.title || (hasModel ? 'Sculta 3D 模型' : '等待生成模型');
   ($<HTMLButtonElement>('quickGlbBtn')).disabled = !hasModel;
   ($<HTMLButtonElement>('quickStepBtn')).disabled = !hasModel;
   ($<HTMLButtonElement>('quickSvgBtn')).disabled = !hasModel;
@@ -156,7 +172,7 @@ function renderInfoDrawer() {
 
   if (!lastObservation || !lastObservation.ok) {
     statusPill.hidden = true;
-    metricSummary.textContent = engine ? '离线 WASM 引擎就绪 · 在左侧描述即可生成 3D 模型与工程图纸' : 'WASM 离线引擎准备中…';
+    metricSummary.textContent = engine ? '离线 WASM 引擎就绪 · 在左侧与 DSH 对话即可生成 3D 模型与工程图纸' : 'WASM 离线引擎准备中…';
     body.innerHTML = '<div style="color:var(--sc-text-2);font-size:12px;">暂无模型几何信息。</div>';
     return;
   }
@@ -265,14 +281,30 @@ async function renderCurrentModel(keepCodeDrawerSynced = true): Promise<boolean>
   }
 }
 
+function renderLiveProcess(progress: DshLiveProgress | null) {
+  currentLiveProgress = progress;
+  const mount = $('liveProcessMount');
+  const container = $('chatMessages');
+  if (!progress) {
+    mount.hidden = true;
+    mount.replaceChildren();
+    return;
+  }
+  mount.hidden = false;
+  mount.replaceChildren(buildDshTraceNode(progress));
+  container.append(mount);
+  container.scrollTop = container.scrollHeight;
+}
+
 function renderChat() {
   const container = $('chatMessages');
   const welcome = $('chatWelcome');
+  const liveMount = $('liveProcessMount');
   const hasMessages = state.messages.length > 0;
   welcome.hidden = hasMessages;
 
   for (const child of [...container.children]) {
-    if (child !== welcome) child.remove();
+    if (child !== welcome && child !== liveMount) child.remove();
   }
 
   for (const msg of state.messages) {
@@ -289,6 +321,16 @@ function renderChat() {
         thumbs.append(el);
       }
       bubble.append(thumbs);
+    }
+
+    if (msg.role === 'assistant' && msg.dshProcess && (msg.dshProcess.trace.length || msg.dshProcess.processText)) {
+      const details = document.createElement('details');
+      details.className = 'dsh-turn-details';
+      const stepCount = msg.dshProcess.trace.length;
+      const summary = document.createElement('summary');
+      summary.textContent = `查看 DSH 思考与构建过程（${stepCount} 步 · ${formatElapsed(msg.dshProcess.elapsedMs)}）`;
+      details.append(summary, buildDshTraceNode({ ...msg.dshProcess, running: false }, { collapsed: true }));
+      bubble.append(details);
     }
 
     const text = document.createElement('div');
@@ -322,7 +364,7 @@ function renderChat() {
       bubble.append(footer);
     }
 
-    container.append(bubble);
+    container.insertBefore(bubble, liveMount);
   }
   container.scrollTop = container.scrollHeight;
 }
@@ -350,26 +392,65 @@ function renderPendingRefs() {
   });
 }
 
-function setBusy(next: boolean, progressText = '') {
+function setBusy(next: boolean) {
   busy = next;
   ($<HTMLButtonElement>('sendBtn')).disabled = next;
+  ($<HTMLButtonElement>('refreshModelsBtn')).disabled = next;
   $('stopBtn').hidden = !next;
-  $('chatProgress').hidden = !next;
-  if (progressText) $('chatProgressText').textContent = progressText;
+  if (!next) {
+    if (liveElapsedTimer !== null) {
+      window.clearInterval(liveElapsedTimer);
+      liveElapsedTimer = null;
+    }
+    renderLiveProcess(null);
+  }
 }
 
 // Mount themed dropdowns
 const modelSelect = createThemedSelect({
-  ariaLabel: '选择 AI 模型',
+  ariaLabel: '选择 DSH 模型',
   compact: true,
   value: '',
-  options: [{ value: '', label: '正在读取已配置模型…' }],
+  options: [{ value: '', label: '正在读取 DSH 模型…' }],
   onChange(value) {
-    state.selectedModelKey = value;
+    state.selectedDshModelKey = value;
+    syncEffortSelect();
     persistState();
   },
 });
 $('modelSelectMount').append(modelSelect.root);
+
+const effortSelect = createThemedSelect({
+  ariaLabel: '推理深度',
+  compact: true,
+  value: '',
+  options: [{ value: '', label: '默认' }],
+  onChange(value) {
+    state.selectedDshEffort = value;
+    persistState();
+  },
+});
+$('effortSelectMount').append(effortSelect.root);
+
+function syncEffortSelect() {
+  const matched = findCatalogModel(dshCatalog, state.selectedDshModelKey);
+  const efforts = matched?.model.reasoning?.efforts || [];
+  const mount = $('effortSelectMount');
+  if (!efforts.length) {
+    mount.hidden = true;
+    state.selectedDshEffort = '';
+    return;
+  }
+  mount.hidden = false;
+  const fallback = matched?.model.reasoning?.defaultEffort || dshCatalog?.default?.reasoningEffort || efforts[0].id;
+  if (!efforts.some((e) => e.id === state.selectedDshEffort)) {
+    state.selectedDshEffort = fallback;
+  }
+  effortSelect.setOptions(
+    efforts.map((e) => ({ value: e.id, label: e.name, description: e.description })),
+    state.selectedDshEffort,
+  );
+}
 
 const versionSelect = createThemedSelect({
   ariaLabel: '版本切换',
@@ -451,22 +532,32 @@ const exportSelect = createThemedSelect({
 });
 $('exportSelectMount').append(exportSelect.root);
 
-async function refreshModels() {
+async function refreshDshModels() {
   try {
-    models = await fetchAiModels(aiRequest);
-    if (!models.length) {
-      modelSelect.setOptions([{ value: '', label: '未检测到可用对话模型（请在设置中启用）' }], '');
-      return;
+    const sid = ensureSessionId();
+    dshCatalog = await fetchDshCatalog(aiRequest, sid);
+    const defaultLabel = dshCatalog.default?.model ? `DSH 默认 · ${dshCatalog.default.model}` : 'DSH 默认模型';
+    const options: Array<{ value: string; label: string; description?: string }> = [
+      { value: '', label: defaultLabel, description: '跟随智能体 DSH 默认设置' },
+    ];
+    for (const group of dshCatalog.groups || []) {
+      for (const m of group.models || []) {
+        options.push({
+          value: encodeDshModelKey(group.id, m.id),
+          label: m.name || m.id,
+          description: group.name,
+        });
+      }
     }
-    if (!models.some((m) => modelKey(m) === state.selectedModelKey)) {
-      state.selectedModelKey = modelKey(models[0]);
+    if (state.selectedDshModelKey && !options.some((o) => o.value === state.selectedDshModelKey)) {
+      state.selectedDshModelKey = '';
     }
-    modelSelect.setOptions(
-      models.map((m) => ({ value: modelKey(m), label: m.model, description: m.routeName })),
-      state.selectedModelKey,
-    );
+    modelSelect.setOptions(options, state.selectedDshModelKey || '');
+    syncEffortSelect();
   } catch (error) {
-    modelSelect.setOptions([{ value: '', label: '模型列表读取失败，点击右侧刷新' }], '');
+    const msg = error instanceof Error ? error.message : String(error);
+    modelSelect.setOptions([{ value: '', label: 'DSH 未就绪（点右侧 ↻ 重试）', description: msg.slice(0, 80) }], '');
+    $('effortSelectMount').hidden = true;
   }
 }
 
@@ -492,6 +583,25 @@ async function addReferenceFiles(files: FileList | File[]) {
   renderPendingRefs();
 }
 
+function recordVersionFromWorkspace(v: ScultaWorkspaceVersion, userPrompt: string): ModelVersion {
+  const existing = state.versions.find((item) => item.id === v.id);
+  if (existing) return existing;
+  const created: ModelVersion = {
+    id: v.id,
+    title: v.title,
+    code: v.code,
+    prompt: userPrompt,
+    summary: `${v.partCount} 零件 · ${v.dimsMm}`,
+    createdAt: v.createdAt,
+  };
+  state.versions = [created, ...state.versions].slice(0, 20);
+  state.activeVersionId = created.id;
+  state.title = v.title;
+  state.code = v.code;
+  syncVersionSelect();
+  return created;
+}
+
 async function submitChat(customPrompt?: string) {
   if (busy) return;
   const textarea = $<HTMLTextAreaElement>('chatInput');
@@ -504,15 +614,8 @@ async function submitChat(customPrompt?: string) {
     return;
   }
 
-  let choice = selectedModel();
-  if (!choice) {
-    await refreshModels();
-    choice = selectedModel();
-  }
-  if (!choice) {
-    state.messages.push({ id: crypto.randomUUID(), role: 'assistant', text: '当前没有可用的 AI 对话模型，请先在 HIOS「设置 → 模型路由」中启用至少一个对话模型。', error: true, createdAt: Date.now() });
-    renderChat();
-    return;
+  if (!dshCatalog) {
+    await refreshDshModels();
   }
 
   if (customPrompt === undefined) textarea.value = '';
@@ -532,71 +635,108 @@ async function submitChat(customPrompt?: string) {
   persistState();
   renderChat();
 
-  setBusy(true, 'AI 正在构思三维结构与尺寸…');
+  stopping = false;
+  setBusy(true);
+  const startedAt = Date.now();
+  const sessionId = ensureSessionId();
+  const nativeModel = buildNativeModelPayload(dshCatalog, state.selectedDshModelKey, state.selectedDshEffort);
+  let lastSnapshot: DshLiveProgress | null = null;
+
+  renderLiveProcess({
+    running: true,
+    elapsedMs: 0,
+    modelLabel: nativeModel?.model || dshCatalog?.default?.model || 'DSH 默认模型',
+    effortLabel: nativeModel?.reasoningEffort || dshCatalog?.default?.reasoningEffort,
+    modelRequests: 0,
+    statusText: attached.length ? `正在预处理 ${attached.length} 张参考图并启动 DSH…` : '正在连接 DSH 并启动深度思考…',
+    trace: [],
+    processText: '',
+    streamingText: '',
+  });
+
+  liveElapsedTimer = window.setInterval(() => {
+    if (!busy || !currentLiveProgress) return;
+    renderLiveProcess({ ...currentLiveProgress, elapsedMs: Math.max(0, Date.now() - startedAt) });
+  }, 1000);
+
   try {
-    const result = await runAiModeling({
-      aiRequest,
-      engine,
-      session,
-      choice,
+    const preparedImages = await prepareDshReferenceImages(attached.map((a) => ({ source: a.url, name: a.name })));
+    if (stopping) throw new Error('已停止当前建模任务');
+
+    const outboundPrompt = buildDshModelingPrompt({
       userPrompt: userText,
-      images: attached.map((a) => a.url),
-      history: state.messages.slice(0, -1),
       currentTitle: state.title,
       currentCode: state.code,
-      onProgress: (stage) => { $('chatProgressText').textContent = stage; },
-      onClientId: (cid) => { activeClientId = cid; },
+      hasImages: preparedImages.length > 0,
     });
 
-    if (result.kind === 'reply') {
+    const result = await runDshModelingTurn({
+      aiRequest,
+      sessionId,
+      prompt: outboundPrompt,
+      nativeModel,
+      images: preparedImages,
+      startedAt,
+      shouldStop: () => stopping,
+      onProgress: (progress) => {
+        lastSnapshot = progress;
+        renderLiveProcess(progress);
+      },
+      onVersion: (v) => {
+        recordVersionFromWorkspace(v, userText);
+        persistState();
+        void renderCurrentModel();
+      },
+    });
+
+    if (result.error && !result.latestVersion) {
+      throw new Error(result.error);
+    }
+
+    const savedProcess: DshLiveProgress | undefined = lastSnapshot
+      ? { ...lastSnapshot, running: false, elapsedMs: result.elapsedMs }
+      : undefined;
+
+    if (result.latestVersion) {
+      const ver = recordVersionFromWorkspace(result.latestVersion, userText);
+      await renderCurrentModel();
       state.messages.push({
         id: crypto.randomUUID(),
         role: 'assistant',
-        text: result.text,
+        text: result.text || result.latestVersion.explanation || `已完成「${result.latestVersion.title}」建模。`,
+        versionId: ver.id,
+        meta: `已生成 · ${ver.summary} · ${result.latestVersion.watertight ? '水密 OK' : '非流形'}`,
+        dshProcess: savedProcess,
         createdAt: Date.now(),
       });
     } else {
-      const partEntries = Object.entries(result.observation.parts || {});
-      const first = partEntries[0]?.[1];
-      const dims = first ? first.size.map((n) => formatNum(n, 1)).join(' × ') : '';
-      const version: ModelVersion = {
-        id: crypto.randomUUID(),
-        title: result.title,
-        code: result.code,
-        prompt: userText,
-        summary: `${partEntries.length} 零件${dims ? ` · ${dims}` : ''}`,
-        createdAt: Date.now(),
-      };
-      state.versions = [version, ...state.versions].slice(0, 20);
-      state.activeVersionId = version.id;
-      state.title = result.title;
-      state.code = result.code;
-      syncVersionSelect();
-      await renderCurrentModel();
-
       state.messages.push({
         id: crypto.randomUUID(),
         role: 'assistant',
-        text: result.explanation,
-        versionId: version.id,
-        meta: `已生成 · ${version.summary} · 水密 OK`,
+        text: result.text || 'DSH 未产出新模型，请展开思考过程查看详情。',
+        dshProcess: savedProcess,
         createdAt: Date.now(),
       });
     }
     persistState();
     renderChat();
   } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    const savedProcess: DshLiveProgress | undefined = lastSnapshot
+      ? { ...lastSnapshot, running: false, error: message }
+      : undefined;
     state.messages.push({
       id: crypto.randomUUID(),
       role: 'assistant',
-      text: error instanceof Error ? error.message : String(error),
+      text: message,
       error: true,
+      dshProcess: savedProcess,
       createdAt: Date.now(),
     });
     persistState();
     renderChat();
   } finally {
-    activeClientId = null;
+    stopping = false;
     setBusy(false);
   }
 }
@@ -618,7 +758,7 @@ function loadSample(sampleId: string) {
   state.messages.push({
     id: crypto.randomUUID(),
     role: 'assistant',
-    text: `已载入示例「${preset.title}」（${preset.summary}）。你可以直接旋转查看 3D 模型、切换到「四视图」或「工程图纸」，也可以直接在下方告诉我怎么改尺寸、加孔或换材质。`,
+    text: `已载入示例「${preset.title}」（${preset.summary}）。你可以直接旋转查看 3D 模型、切换到「四视图」或「工程图纸」，也可以直接在下方让 DSH 对话修改尺寸、加孔或换材质。`,
     versionId: version.id,
     meta: '示例模型',
     createdAt: Date.now(),
@@ -643,13 +783,15 @@ for (const item of SCULTA_INSPIRATION_PROMPTS) {
 // Wire events
 $('sendBtn').addEventListener('click', () => { void submitChat(); });
 $('stopBtn').addEventListener('click', () => {
-  if (activeClientId) {
-    void aiRequest({ action: 'cancel-decision', clientId: activeClientId }).catch(() => undefined);
+  stopping = true;
+  if (state.sessionId) {
+    void aiRequest({ action: 'extension-stop', sessionId: state.sessionId }).catch(() => undefined);
   }
 });
-$('refreshModelsBtn').addEventListener('click', () => { void refreshModels(); });
+$('refreshModelsBtn').addEventListener('click', () => { void refreshDshModels(); });
 $('newChatBtn').addEventListener('click', () => {
   if (busy) return;
+  state.sessionId = crypto.randomUUID();
   state.messages = [];
   state.versions = [];
   state.activeVersionId = '';
@@ -787,17 +929,25 @@ $('closeLightboxBtn').addEventListener('click', () => { $<HTMLDialogElement>('li
 function applyLoadedState(raw: Partial<PersistedState>) {
   suppressPersist = true;
   state = {
+    sessionId: typeof raw.sessionId === 'string' && /^[a-f0-9-]{36}$/i.test(raw.sessionId)
+      ? raw.sessionId
+      : state.sessionId || crypto.randomUUID(),
     title: typeof raw.title === 'string' ? raw.title : '',
     code: typeof raw.code === 'string' ? raw.code : '',
     view: (raw.view as ScultaView) || 'quad',
     mode: (raw.mode as ScultaStageMode) || '3d',
     cyanotype: raw.cyanotype === true,
-    selectedModelKey: typeof raw.selectedModelKey === 'string' ? raw.selectedModelKey : '',
+    selectedDshModelKey: typeof raw.selectedDshModelKey === 'string' ? raw.selectedDshModelKey : '',
+    selectedDshEffort: typeof raw.selectedDshEffort === 'string' ? raw.selectedDshEffort : '',
     messages: Array.isArray(raw.messages) ? raw.messages : [],
     versions: Array.isArray(raw.versions) ? raw.versions : [],
     activeVersionId: typeof raw.activeVersionId === 'string' ? raw.activeVersionId : '',
   };
   viewSelect.setValue(state.view);
+  if (dshCatalog) {
+    modelSelect.setValue(state.selectedDshModelKey || '');
+    syncEffortSelect();
+  }
   syncVersionSelect();
   renderChat();
   syncCodeDrawer();
@@ -834,12 +984,14 @@ window.addEventListener('message', (event: MessageEvent) => {
         view: (command.view as ScultaView) || 'quad',
         mode: (command.mode as ScultaStageMode) || '3d',
         cyanotype: command.cyanotype === true,
+        selectedDshModelKey: typeof command.selectedDshModelKey === 'string' ? command.selectedDshModelKey : saved.selectedDshModelKey || '',
+        selectedDshEffort: typeof command.selectedDshEffort === 'string' ? command.selectedDshEffort : saved.selectedDshEffort || '',
         messages: Array.isArray(command.messages) ? (command.messages as ChatTurn[]) : saved.messages || [],
       });
-    } else if (saved.code || saved.messages?.length) {
+    } else if (saved.code || saved.messages?.length || saved.selectedDshModelKey) {
       applyLoadedState(saved);
     }
-    void refreshModels();
+    void refreshDshModels();
   } else if (message.type === 'command') {
     const command = (payload.command || payload) as Record<string, unknown>;
     if (command?.type === 'load-script' && typeof command.code === 'string') {
