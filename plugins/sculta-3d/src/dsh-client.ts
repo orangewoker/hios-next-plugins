@@ -234,10 +234,16 @@ export function buildDshModelingPrompt(params: {
     parts.push('当前尚无模型，请根据用户需求从零构建高质量、严格水密的 Sculta-Pipe 3D 模型。');
   }
   if (params.hasImages) {
-    parts.push('已附参考图：请先在思考与说明中拆解可见外形轮廓、关键比例与分件结构（刀刃/主体/装饰/材质），再编写脚本并调用 sculta_eval 生成 4 视图核验，对照参考图做至少一次视觉检查与修正。');
+    parts.push('已附参考图：请先在思考与说明中拆解可见外形轮廓、关键比例与分件结构，再编写脚本并调用 sculta_eval 生成 4 视图核验，对照参考图做 1–2 次视觉检查与精修。注意 Sculta 是参数化 CAD 实体引擎（纯色 PBR，无雕刻贴图），尽量还原清晰几何轮廓与精确比例即可。');
   }
   parts.push(
-    '执行要求：不确定语法时先调用 sculta_spec；必须调用 sculta_eval 提交最终脚本并确认 watertight=true 与 4 视图效果满意后再向用户做简短中文汇报（切勿把大段代码原样粘贴在最终回复里）。',
+    [
+      '执行要求：',
+      '1. 若在 DSH 的 run_code 沙箱内调用，工具名固定为 tools.mcp__hios_canvas__sculta_spec({}) 与 tools.mcp__hios_canvas__sculta_eval({ title, code, explanation })（切勿写 tools.sculta_spec）。',
+      '2. Sculta-Pipe 语法红线：管道只用单竖线 |（禁止 |> / ->），注释只用 #（严禁 // 或 /* */），不支持 > / < / == / if / else / 多行 def；基本体默认居中，贴地用 z0=。',
+      '3. 若需在 run_code 内目视检查 sculta_eval 生成的 4 视图，直接把返回 JSON 中的 previewFilePath 传给 tools.read_image({ file_path: parsed.previewFilePath })，不要手动复制文件。',
+      '4. 必须调用 sculta_eval 提交最终脚本并确认 watertight=true 后，再用简短清晰的中文分点汇报结果（不要贴代码，也不要画宽 Markdown 表格）。',
+    ].join('\n'),
   );
   parts.push(`用户需求：\n${params.userPrompt.trim()}`);
   return parts.join('\n\n');
@@ -396,6 +402,73 @@ export function formatElapsed(ms: number): string {
   return `${m}m ${s}s`;
 }
 
+export function cleanDshTraceDetail(raw?: string): string {
+  if (!raw) return '';
+  let text = String(raw).replace(/\r\n/g, '\n').trim();
+  if (!text) return '';
+
+  // Remove Node/DSH PTC stack frames & sandbox footer noise
+  text = text
+    .replace(/\n\s+at\s+[^\n]+/g, '')
+    .replace(/\n?File sandbox:[^\n]*/gi, '')
+    .replace(/^Error:\s*code run failed\s*\(exception\):\s*/i, '')
+    .replace(/^ToolCallError:\s*/i, '')
+    .trim();
+
+  // If the inner payload is a Sculta JSON envelope, surface its clean traceSummary or error
+  const jsonStart = text.indexOf('{');
+  const jsonEnd = text.lastIndexOf('}');
+  if (jsonStart >= 0 && jsonEnd > jsonStart) {
+    try {
+      const parsed = JSON.parse(text.slice(jsonStart, jsonEnd + 1));
+      if (parsed && typeof parsed === 'object') {
+        const summary = typeof parsed.traceSummary === 'string' && parsed.traceSummary.trim()
+          ? parsed.traceSummary.trim()
+          : typeof parsed.error === 'string' && parsed.error.trim()
+            ? parsed.error.trim()
+            : '';
+        if (summary) text = summary;
+      }
+    } catch {
+      // keep cleaned plain text
+    }
+  }
+
+  // Friendlier Chinese messages for common PTC / Sculta self-healing errors
+  if (/tools\.\w+\s+is not a function/i.test(text)) {
+    return '工具名不匹配，正在自动切换为 MCP 完整工具名重试';
+  }
+  if (/missing required property\s+["']?file_path["']?/i.test(text)) {
+    return '预览图读取参数校正中（切换为 file_path）';
+  }
+  if (/arguments\.title:\s*缺少必要参数/i.test(text)) {
+    return '补齐模型名称参数后重新求值';
+  }
+  if (/unexpected character\s*':'/i.test(text)) {
+    return '检测到非法字符 ":"（多为 // 注释），正在改用合法语法重试';
+  }
+  if (/unexpected character\s*'>'/i.test(text)) {
+    return '检测到不支持的运算符 ">"，正在改用单竖线 | 重试';
+  }
+  if (/self-intersecting surface/i.test(text)) {
+    return text.replace(/invariant violation on\s*/i, '几何自交校验回滚：').slice(0, 180);
+  }
+
+  return text.replace(/\n{2,}/g, '\n').trim().slice(0, 220);
+}
+
+export function refineDshTraceTitle(item: DshTraceItem): string {
+  const title = item.title || '执行步骤';
+  if (title !== '脚本执行') return title;
+  const raw = item.detail || '';
+  if (/sculta_spec|语法规范/i.test(raw)) return '查阅 Sculta 语法规范';
+  if (/sculta_eval|水密|零件|invariant violation|unexpected character|求值报错|执行异常|arguments\.title/i.test(raw)) {
+    return '构建并校验 3D 模型';
+  }
+  if (/read_image|file_path|preview/i.test(raw)) return '检查四视图渲染图';
+  return title;
+}
+
 /**
  * Renders a spacious, readable DSH thinking & tool trace block for either the
  * live running state (expanded) or a completed chat turn (collapsible details).
@@ -479,20 +552,21 @@ export function buildDshTraceNode(
         left.className = 'dsh-trace-tool-name';
         left.innerHTML = `<span class="dsh-trace-glyph">⚙</span>`;
         const nameSpan = document.createElement('span');
-        nameSpan.textContent = item.title;
+        nameSpan.textContent = refineDshTraceTitle(item);
         left.append(nameSpan);
 
         const badge = document.createElement('span');
         badge.className = `dsh-trace-badge is-${item.status}`;
-        badge.textContent = item.status === 'running' ? '执行中…' : item.status === 'failed' ? '报错修正中' : '已完成';
+        badge.textContent = item.status === 'running' ? '执行中…' : item.status === 'failed' ? (snapshot.running ? '报错修正中' : '已自动修正') : '已完成';
 
         top.append(left, badge);
         row.append(top);
 
-        if (item.detail) {
+        const cleanedDetail = cleanDshTraceDetail(item.detail);
+        if (cleanedDetail) {
           const detailEl = document.createElement('div');
           detailEl.className = 'dsh-trace-tool-detail';
-          detailEl.textContent = item.detail;
+          detailEl.textContent = cleanedDetail;
           row.append(detailEl);
         }
         body.append(row);

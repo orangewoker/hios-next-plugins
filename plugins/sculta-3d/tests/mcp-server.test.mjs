@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -67,6 +67,8 @@ test('Sculta MCP server supports spec, syntax error hints, lofted dagger eval wi
     const specPayload = JSON.parse(specRes.content[0].text);
     assert.equal(specPayload.ok, true);
     assert.match(specPayload.spec, /严禁使用 `\|>`/);
+    assert.match(specPayload.spec, /严禁使用 `\/\/`/);
+    assert.match(specPayload.spec, /mcp__hios_canvas__sculta_eval/);
 
     // Invalid operator '|>' produces actionable error + traceSummary for DSH self-healing
     const badRes = await mcp.call('tools/call', {
@@ -82,6 +84,19 @@ test('Sculta MCP server supports spec, syntax error hints, lofted dagger eval wi
     assert.equal(badPayload.ok, false);
     assert.match(badPayload.error, />/);
     assert.ok(badPayload.traceSummary);
+
+    // JS-style '//' comments produce explicit '#' comment hint
+    const commentErrRes = await mcp.call('tools/call', {
+      name: 'sculta_eval',
+      arguments: {
+        title: '注释报错测试',
+        code: '// blade: test\nb = box(10, 10, 10)',
+        _context: { root: workspaceRoot },
+      },
+    });
+    assert.equal(commentErrRes.isError, true);
+    const commentErrPayload = JSON.parse(commentErrRes.content[0].text);
+    assert.match(commentErrPayload.error, /# 单行注释/);
 
     // Valid 300mm dagger model produces watertight geometry + inline 4-view PNG + workspace history
     const daggerCode = `units("mm")
@@ -109,14 +124,39 @@ pommel = sphere(13) | scale(0.95, 1.1, 1.25) | move(0, 0, 11) | mat("bronze", co
     assert.equal(evalRes.content.length, 2, 'should return both JSON text and inline 4-view PNG image');
     const evalPayload = JSON.parse(evalRes.content[0].text);
     assert.equal(evalPayload.ok, true);
+    assert.equal(evalPayload.unit, 'mm');
     assert.equal(evalPayload.watertight, true);
     assert.equal(evalPayload.partCount, 4);
+    assert.ok(evalPayload.totalTriangles > 100, `expected >100 triangles, got ${evalPayload.totalTriangles}`);
+    assert.ok(evalPayload.parts.every((p) => p.vertices > 0 && p.triangles > 0), 'each part should report vertices & triangles');
+    assert.match(evalPayload.dimsMm, /^[\d.]+×56×30\d(?:\.\d+)? mm$/, `expected ~300mm height without 1000x inflation, got ${evalPayload.dimsMm}`);
+    assert.ok(evalPayload.previewFilePath && evalPayload.previewFilePath.endsWith('.png'), 'should return direct .png previewFilePath');
+    assert.equal(existsSync(evalPayload.previewFilePath), true, 'previewFilePath should exist on disk');
+    const diskPng = readFileSync(evalPayload.previewFilePath);
+    assert.equal(diskPng[0], 0x89);
+    assert.equal(diskPng[1], 0x50);
     assert.match(evalPayload.traceSummary, /暗影匕首/);
+    assert.doesNotMatch(evalPayload.traceSummary, /0 面/);
     assert.equal(evalRes.content[1].type, 'image');
     assert.equal(evalRes.content[1].mimeType, 'image/png');
     const pngBytes = Buffer.from(evalRes.content[1].data, 'base64');
     assert.equal(pngBytes[0], 0x89);
     assert.equal(pngBytes[1], 0x50);
+
+    // Subsequent default-meter script should reset units cleanly (no mm leakage)
+    const meterRes = await mcp.call('tools/call', {
+      name: 'sculta_eval',
+      arguments: {
+        title: '默认米单位方块',
+        code: '# valid hash comment\npart = box(1, 2, 3)',
+        _context: { root: workspaceRoot },
+      },
+    });
+    assert.notEqual(meterRes.isError, true);
+    const meterPayload = JSON.parse(meterRes.content[0].text);
+    assert.equal(meterPayload.unit, 'm');
+    assert.equal(meterPayload.dimsMm, '1×2×3 m');
+    assert.equal(meterPayload.totalTriangles, 12);
 
     const histRes = await mcp.call('tools/call', {
       name: 'sculta_history',
@@ -124,7 +164,7 @@ pommel = sphere(13) | scale(0.95, 1.1, 1.25) | move(0, 0, 11) | mat("bronze", co
     });
     const histPayload = JSON.parse(histRes.content[0].text);
     assert.equal(histPayload.ok, true);
-    assert.equal(histPayload.versions.length, 1);
+    assert.equal(histPayload.versions.length, 2);
     assert.equal(histPayload.versions[0].title, '暗影匕首');
     assert.equal(histPayload.versions[0].watertight, true);
   } finally {

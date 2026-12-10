@@ -319,6 +319,7 @@ async function renderModel(): Promise<boolean> {
   }
   try {
     session.tx('reset');
+    if (typeof (session as any).setUnit === 'function') (session as any).setUnit('m');
     const obs = session.eval(code, { strict: true });
     if (!obs.ok || !Object.keys(obs.parts || {}).length) {
       $('codeErrorBanner').textContent = obs.text || '未产出有效命名零件';

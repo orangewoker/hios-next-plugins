@@ -32,8 +32,8 @@
 
       <div id="chatMessages" class="chat-messages">
         <div id="chatWelcome" class="chat-welcome">
-          <h3>告诉我你想建什么模型</h3>
-          <p>用自然语言描述形状、尺寸、开孔或材质，也可以附上参考图。DSH 会实时展示思考过程并调用 Sculta 引擎构建、目视检查并持续优化 3D 模型与工程图纸。</p>
+          <h3>离线参数化 CAD / 3D 建模</h3>
+          <p>适合精确尺寸（mm 级）的机械零件、外壳、齿轮、支架、参数化家具与工程蓝图；写实/奇幻雕塑或概念图转高模建议使用「混元 3D」。</p>
           <div id="inspirationList" class="inspiration-list"></div>
         </div>
         <div id="liveProcessMount" class="live-process-mount" hidden></div>
@@ -93,7 +93,7 @@
         <div id="stageEmpty" class="stage-empty">
           <div class="empty-cube" aria-hidden="true">◇</div>
           <h4>模型与工程图纸将展示在这里</h4>
-          <p>在左侧与 AI 对话生成模型，或先点开一个示例快速预览交互效果</p>
+          <p>离线纯 Rust WASM 参数化建模 · 推荐用于精密结构件与工程蓝图，概念图雕塑建模推荐使用「混元 3D」</p>
           <div class="empty-actions">
             <button type="button" class="sc-btn" data-sample="flange">示例：五孔法兰盘</button>
             <button type="button" class="sc-btn" data-sample="gear-pair">示例：啮合双齿轮</button>

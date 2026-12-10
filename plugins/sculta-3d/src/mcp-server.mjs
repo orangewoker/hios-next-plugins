@@ -56,7 +56,26 @@ function round(value, digits = 3) {
   return Number.isFinite(value) ? Number(value.toFixed(digits)) : 0;
 }
 
-function computeDimsMm(parts) {
+const UNIT_TO_MM = {
+  mm: 1,
+  cm: 10,
+  m: 1000,
+  um: 0.001,
+  in: 25.4,
+  ft: 304.8,
+};
+
+function detectScriptUnit(code) {
+  let detected = 'm';
+  for (const rawLine of String(code || '').split(/\r?\n/)) {
+    const line = rawLine.replace(/#.*$/, '');
+    const match = line.match(/\bunits\s*\(\s*["'](mm|cm|m|um|in|ft)["']\s*\)/);
+    if (match) detected = match[1];
+  }
+  return detected;
+}
+
+function computeDimsLabel(parts, unit = 'm') {
   let minX = Infinity;
   let minY = Infinity;
   let minZ = Infinity;
@@ -74,9 +93,17 @@ function computeDimsMm(parts) {
     maxZ = Math.max(maxZ, z1);
   }
   if (!Number.isFinite(minX)) return '0×0×0 mm';
-  const dx = Math.round((maxX - minX) * 1000 * 10) / 10;
-  const dy = Math.round((maxY - minY) * 1000 * 10) / 10;
-  const dz = Math.round((maxZ - minZ) * 1000 * 10) / 10;
+  const rawDx = maxX - minX;
+  const rawDy = maxY - minY;
+  const rawDz = maxZ - minZ;
+  if (unit === 'm') {
+    return `${round(rawDx, 2)}×${round(rawDy, 2)}×${round(rawDz, 2)} m`;
+  }
+  const factor = UNIT_TO_MM[unit] ?? 1;
+  const digits = unit === 'um' ? 3 : 1;
+  const dx = round(rawDx * factor, digits);
+  const dy = round(rawDy * factor, digits);
+  const dz = round(rawDz * factor, digits);
   return `${dx}×${dy}×${dz} mm`;
 }
 
@@ -85,10 +112,12 @@ const SYNTAX_PITFALLS = [
   '---',
   'Sculta-Pipe 常见语法避坑指南（务必遵守）：',
   '1. 管道操作符必须是单竖线 `|`，严禁使用 `|>`、`->` 或 `=>`（否则报 unexpected character \'>\'）。',
-  '2. 严禁使用 `>`、`<`、`==`、`!=`、`if/else`、三元表达式、`for` 语句块或 `return`；仅支持纯数学表达式 `+ - * / sqrt sin cos tan asin acos atan atan2 abs pi` 与列表推导 `[expr for i in range(n)]`。',
-  '3. `def f(a=1) = expr` 只允许单行表达式，禁止多行缩进函数体。',
-  '4. 坐标与单位：Z 轴向上；首行写 `units("mm")` 后所有尺寸按毫米计算。至少保留一个不以 `_` 开头的命名零件作为最终输出（所有命名零件自动组成完整装配体）。',
-  '5. 复杂渐变外形（刀刃、把手、流线外壳、瓶颈、武器）优先使用 `loft([[z, [(x,y), ...]], ...])` 沿轴向放样多个截面（每个截面点数相同、按逆时针顺序排列），再用 `add`/`cut`/`bevel`/`radial`/`array` 细化护手、凹槽与缠绕纹理。',
+  '2. 注释仅支持 `#` 单行注释，严禁使用 `//` 或 `/* */` 注释（否则报 unexpected character \':\' 或语法错误）。',
+  '3. 严禁使用 `>`、`<`、`==`、`!=`、`if/else`、三元表达式、`for` 语句块或 `return`；仅支持纯数学表达式 `+ - * / sqrt sin cos tan asin acos atan atan2 abs pi` 与列表推导 `[expr for i in range(n)]`。',
+  '4. `def f(a=1) = expr` 只允许单行表达式，禁止多行缩进函数体。',
+  '5. 坐标与单位：Z 轴向上；首行写 `units("mm")` 后所有尺寸按毫米计算。基本体默认以原点为中心，需要贴地定位请使用 `z0=...` 或 `align_z0(...)`。至少保留一个不以 `_` 开头的命名零件作为最终输出。',
+  '6. DSH 沙箱调用提示：若通过 `run_code` 调用，工具名为 `tools.mcp__hios_canvas__sculta_spec({})` 与 `tools.mcp__hios_canvas__sculta_eval({ title, code, explanation })`；查看渲染图时可直接传返回 JSON 中的 `previewFilePath` 给 `tools.read_image({ file_path })`，无需复制文件。',
+  '7. 适用范围：Sculta 擅长精密尺寸的 CAD / 机械零件、外壳、齿轮、支架、参数化结构；复杂渐变外形使用 `loft([[z, [(x,y), ...]], ...])` 多截面放样。',
 ].join('\n');
 
 const schema = (properties, required = []) => ({
@@ -174,6 +203,8 @@ async function handleToolCall(name, rawArgs) {
 
     try {
       session.tx('reset');
+      if (typeof session.setUnit === 'function') session.setUnit('m');
+      const scriptUnit = detectScriptUnit(code);
       const obs = session.eval(code, { strict: true });
       const rawParts = obs.parts || {};
       const partEntries = Object.entries(rawParts);
@@ -187,7 +218,7 @@ async function handleToolCall(name, rawArgs) {
               ok: false,
               error: errText,
               traceSummary: `求值报错：${errText.slice(0, 120)}`,
-              hint: '请根据报错修正脚本；管道符只允许单竖线 |，禁止 |>、>、<、==、if/else 或多行 def；不确定语法请调用 sculta_spec。',
+              hint: '请根据报错修正脚本；管道符只允许单竖线 |，注释只允许 #（禁止 //），禁止 |>、>、<、==、if/else 或多行 def；不确定语法请调用 sculta_spec。',
             }),
           }],
         };
@@ -195,24 +226,37 @@ async function handleToolCall(name, rawArgs) {
 
       const parts = partEntries.map(([partName, inv]) => ({
         name: partName,
-        vertices: inv.vertices,
-        triangles: inv.triangles,
+        vertices: Number(inv.verts ?? inv.vertices ?? 0),
+        triangles: Number(inv.tris ?? inv.triangles ?? inv.faces ?? 0),
         watertight: Boolean(inv.watertight),
-        nonManifoldEdges: inv.non_manifold_edges,
+        nonManifoldEdges: Number(inv.non_manifold_edges ?? 0),
         volume: round(inv.volume, 6),
         min: (inv.bbox_min || [0, 0, 0]).map((v) => round(v, 4)),
         max: (inv.bbox_max || [0, 0, 0]).map((v) => round(v, 4)),
       }));
       const watertight = parts.every((p) => p.watertight && p.nonManifoldEdges === 0);
       const totalTriangles = parts.reduce((sum, p) => sum + (p.triangles || 0), 0);
-      const dimsMm = computeDimsMm(parts);
+      const dimsMm = computeDimsLabel(parts, scriptUnit);
       const lint = session.lint();
       const lintClean = Boolean(lint?.clean);
 
       const view = VALID_VIEWS.has(String(args.view || 'quad')) ? String(args.view || 'quad') : 'quad';
       const size = Math.max(256, Math.min(1024, Math.round(Number(args.size) || 640)));
       const pngBytes = session.exportScenePngBytes(size, view);
-      const pngBase64 = Buffer.from(pngBytes).toString('base64');
+      const pngBuffer = Buffer.from(pngBytes);
+      const pngBase64 = pngBuffer.toString('base64');
+
+      let previewFilePath = '';
+      const rootDir = context && typeof context.root === 'string' && context.root.trim() ? context.root.trim() : '';
+      if (rootDir) {
+        try {
+          mkdirSync(rootDir, { recursive: true });
+          previewFilePath = join(rootDir, 'latest-preview.png');
+          writeFileSync(previewFilePath, pngBuffer);
+        } catch {
+          previewFilePath = '';
+        }
+      }
 
       const existing = readHistory(context);
       const versionId = `v${existing.length + 1}-${Date.now().toString(36)}`;
@@ -235,19 +279,23 @@ async function handleToolCall(name, rawArgs) {
         ok: true,
         versionId,
         title,
+        unit: scriptUnit,
         watertight,
         partCount: parts.length,
         totalTriangles,
         dimsMm,
         lintClean,
         traceSummary,
+        ...(previewFilePath ? { previewFilePath } : {}),
         parts,
         lint: {
           clean: lintClean,
-          issues: (lint?.issues || []).slice(0, 12),
+          issues: (lint?.issues || lint?.findings || []).slice(0, 12),
           contacts: (lint?.contacts || []).slice(0, 16),
         },
-        note: '已附本次构建的 4 视图棚拍渲染图，请对照用户需求和参考图直接目视检查轮廓、比例与装配细节；如有瑕疵可继续微调脚本后再次调用 sculta_eval。',
+        note: previewFilePath
+          ? '已附本次构建的 4 视图棚拍渲染图；若在 run_code 中需要查看图片，请直接调用 tools.read_image({ file_path: parsed.previewFilePath })，无需复制文件。'
+          : '已附本次构建的 4 视图棚拍渲染图，请对照用户需求直接目视检查轮廓、比例与装配细节。',
       };
       return {
         content: [
@@ -257,14 +305,19 @@ async function handleToolCall(name, rawArgs) {
       };
     } catch (error) {
       const msg = error instanceof Error ? error.message : String(error);
+      const extraHint = msg.includes("unexpected character ':'") || /\/\/|\/\*/.test(code)
+        ? '（提示：Sculta-Pipe 仅支持 # 单行注释，不支持 // 或 /* */ 注释）'
+        : msg.includes("unexpected character '>'")
+          ? '（提示：管道符只允许单竖线 |，禁止 |> 或 ->）'
+          : '';
       return {
         isError: true,
         content: [{
           type: 'text',
           text: JSON.stringify({
             ok: false,
-            error: msg,
-            traceSummary: `执行异常：${msg.slice(0, 120)}`,
+            error: `${msg}${extraHint}`,
+            traceSummary: `执行异常：${msg.slice(0, 120)}${extraHint}`,
           }),
         }],
       };
@@ -289,7 +342,7 @@ lines.on('line', async (line) => {
       result = {
         protocolVersion: req.params?.protocolVersion || '2024-11-05',
         capabilities: { tools: {} },
-        serverInfo: { name: 'sculta-3d', version: '0.2.0' },
+        serverInfo: { name: 'sculta-3d', version: '0.2.1' },
       };
     } else if (req.method === 'ping') {
       result = {};

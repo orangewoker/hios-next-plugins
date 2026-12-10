@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 export type ViewerDisplayMode = 'material' | 'white' | 'wire';
 export type ViewerCameraPreset = 'iso' | 'front' | 'top' | 'fit';
@@ -25,6 +26,16 @@ export function createSculta3DViewer(host: HTMLElement): Sculta3DViewer {
   host.replaceChildren(renderer.domElement);
 
   const scene = new THREE.Scene();
+  const pmremGenerator = new THREE.PMREMGenerator(renderer);
+  const roomEnv = new RoomEnvironment();
+  const envTarget = pmremGenerator.fromScene(roomEnv, 0.04);
+  scene.environment = envTarget.texture;
+  if ('environmentIntensity' in scene) {
+    (scene as THREE.Scene & { environmentIntensity?: number }).environmentIntensity = 0.85;
+  }
+  roomEnv.dispose();
+  pmremGenerator.dispose();
+
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.001, 10000);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
@@ -44,11 +55,11 @@ export function createSculta3DViewer(host: HTMLElement): Sculta3DViewer {
   renderer.domElement.addEventListener('wheel', (event) => event.stopPropagation(), { passive: true });
   renderer.domElement.addEventListener('pointerdown', (event) => event.stopPropagation());
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x627383, 2.2));
-  const keyLight = new THREE.DirectionalLight(0xffffff, 2.6);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x627383, 1.25));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.85);
   keyLight.position.set(5, 9, 6);
   scene.add(keyLight);
-  const rimLight = new THREE.DirectionalLight(0xd4e9ff, 1.1);
+  const rimLight = new THREE.DirectionalLight(0xd4e9ff, 0.9);
   rimLight.position.set(-6, 4, -5);
   scene.add(rimLight);
 
@@ -216,6 +227,8 @@ export function createSculta3DViewer(host: HTMLElement): Sculta3DViewer {
       releaseObject(object);
       whiteMaterial.dispose();
       wireMaterial.dispose();
+      scene.environment = null;
+      envTarget.dispose();
       renderer.dispose();
       host.replaceChildren();
     },

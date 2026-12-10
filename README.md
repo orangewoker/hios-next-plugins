@@ -6,7 +6,7 @@ HIOS Next 官方与社区插件统一仓库。每个插件独立放在 `plugins/
 
 | 插件 | 版本 | 安装 URL |
 | --- | --- | --- |
-| Sculta 3D（应用 + 画布节点 + DSH 技能） | 0.2.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/sculta-3d`（【开源免费 · GPL-3.0-or-later】基于 `wrong-nebula/sculta` 与 `bbylw/sculta-cn` 构建，由用户按需自行选择安装，严禁用于商业售卖获利；接入 DSH 原生模型与实时思考/构建过程展示，支持多格式导出，需配合 HIOS Next ≥ 5.2.7 获得完整 DSH 视觉自检体验） |
+| Sculta 3D（应用 + 画布节点 + DSH 技能） | 0.2.1 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/sculta-3d`（【开源免费 · GPL-3.0-or-later】基于 `wrong-nebula/sculta` 与 `bbylw/sculta-cn` 构建，由用户按需自行选择安装，严禁用于商业售卖获利；离线参数化 CAD / 机械零件建模与工程蓝图，接入 DSH 原生模型与实时思考过程展示，写实/奇幻概念图转高模建议使用混元 3D） |
 | SketchUp 建模（画布节点） | 0.1.4 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/sketchup-studio`（DSH 驱动本机多版本 SketchUp 建模与修改，支持材质/纯白模/线框+阴影底图与 3D 模型文件节点输出） |
 | 网页账号代理 | 0.8.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/doubao-account`（需 HIOS Next ≥ 4.8.6；支持 Muse、Gemini 与 Google Flow 网页账号接入 AI 路由） |
 | 随机组合提示词 | 0.1.2 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/random-prompt-composer`（七类共2100条标签；默认折叠、主题下拉菜单、锁定、种子复现、LLM深化系统提示词） |

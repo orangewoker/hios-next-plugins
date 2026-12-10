@@ -3,6 +3,16 @@
   "pluginId": "sculta-3d",
   "versions": [
     {
+      "version": "0.2.1",
+      "ref": "sculta-3d-v0.2.1",
+      "releasedAt": "2026-12-10",
+      "notes": [
+        "【开源免费 · GPL-3.0-or-later 协议】修复 MCP 引擎在 units(\"mm\") 下尺寸放大 1000 倍与三角面数显示为 0 的统计缺陷，并在每次重置时同步重置单位避免跨模型串扰。",
+        "显著减少 DSH 沙箱执行时的无意义报错与看图折腾：在规范与提示词中明确 tools.mcp__hios_canvas__sculta_* 工具名、禁止 // 注释（仅支持 #），并输出可直接供 read_image 读取的 .png 预览路径。",
+        "修复 3D 视口金属材质（metallic=1.0）因缺少环境贴图而发黑的问题（新增 Three.js RoomEnvironment 室内环境反射），清洗过程面板中的 Node 堆栈与沙箱噪声，并补充 CAD 与混元 3D 适用边界提示。无需更新主程序。"
+      ]
+    },
+    {
       "version": "0.2.0",
       "ref": "sculta-3d-v0.2.0",
       "releasedAt": "2026-12-10",

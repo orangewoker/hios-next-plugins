@@ -244,6 +244,7 @@ async function renderCurrentModel(keepCodeDrawerSynced = true): Promise<boolean>
   }
   try {
     session.tx('reset');
+    if (typeof (session as any).setUnit === 'function') (session as any).setUnit('m');
     const obs = session.eval(state.code, { strict: true });
     if (!obs.ok || !Object.keys(obs.parts || {}).length) {
       setCodeError(obs.text || '未产出命名零件');

@@ -5,16 +5,16 @@ description: 使用离线纯 Rust WASM 引擎 Sculta（Sculta-Pipe 声明式管�
 
 # Sculta 3D — 离线参数化 3D / CAD 建模技能
 
-Sculta 是运行在 HIOS Next 内的离线纯 Rust WASM 多面体与 CAD 建模引擎（无需 Blender / Python / GPU）。使用简洁的 `Sculta-Pipe` 声明式管道脚本即可在毫秒级生成严格水密流形的 3D 实体、4 视图棚拍渲染图、1200×900 工程蓝图 SVG，以及 GLB / STEP / 3MF / STL / OBJ 导出文件。
+Sculta 是运行在 HIOS Next 内的离线纯 Rust WASM 参数化 CAD / 多面体建模引擎（无需 Blender / Python / GPU）。最擅长**精密尺寸（mm 级）的机械零件、外壳、法兰、齿轮、支架、螺纹、管道、参数化家具/展台**与工程蓝图 SVG，导出严格水密流形的 GLB / STEP / 3MF / STL / OBJ（注：不支持高模雕塑与法线/纹理贴图；写实或奇幻概念图转高模建议提示用户改用「混元 3D」）。
 
 ---
 
 ## 1. 按当前入口选择工具（重要）
 
 ### 场景 0：当前在「Sculta 3D 画布节点 / 全屏工作台」（存在 `sculta_eval` 与 `sculta_spec` 工具）
-1. 编写复杂造型（如刀剑/武器/曲线壳体/多件装配）或不确定语法细节时，先调用 **`sculta_spec`** 核对精确语法与避坑规则。
-2. 若用户附带了参考图，先拆解参考图的整体比例、关键部件分界（如刀尖/刀脊/护手/手柄/尾锤）与材质色系，再编写完整 `Sculta-Pipe` 脚本调用 **`sculta_eval({ title, code, explanation })`**。
-3. **`sculta_eval` 会返回严格的几何水密报告与内联 4 视图棚拍 PNG**；请直接目视审阅 4 视图与参考图是否吻合，若存在语法错误、穿模或外形比例偏差，继续修改脚本并再次调用 `sculta_eval` 迭代完善，直到满意再向用户简短汇报（不要把整段代码原样贴在最终回复中）。
+1. **DSH `run_code` 沙箱调用名**：在 `run_code` 内务必调用 `tools.mcp__hios_canvas__sculta_spec({})` 与 `tools.mcp__hios_canvas__sculta_eval({ title, code, explanation })`（不要写 `tools.sculta_spec`）。
+2. 不确定语法细节时先调用 `sculta_spec` 核对规则；若附带参考图，先拆解整体几何比例与分件结构，再编写完整 `Sculta-Pipe` 脚本提交 `sculta_eval`。
+3. **`sculta_eval` 会返回严格水密报告、内联 4 视图 PNG 及可直接读取的 `previewFilePath`**：若在 `run_code` 内需要目视检查渲染图，直接调用 `tools.read_image({ file_path: parsed.previewFilePath })`（无需复制文件）。迭代完善后用简短清晰的中文汇报（不要把整段代码或宽 Markdown 表格贴在最终回复中）。
 
 ### 场景 A：当前在「画布 DSH 助手」（存在 `canvas_create_sculta_model` 工具）
 1. 编写完整的 `Sculta-Pipe` 脚本，直接调用当前会话 `hios_canvas` 的 **`canvas_create_sculta_model`**：
@@ -45,8 +45,9 @@ Sculta 是运行在 HIOS Next 内的离线纯 Rust WASM 多面体与 CAD 建模�
 - **结构**：`name = expr | op | op`（支持多行 `|` 管道；以 `_` 开头的变量如 `_cut = ...` 仅作局部辅助体，**不会导出到最终场景**；`del("name")` 删除零件）。
 - **语法红线（严禁触犯）**：
   - 管道符必须用单竖线 `|`，**绝对禁止**使用 `|>`、`->`、`=>`（会报 `unexpected character '>'`）。
+  - 注释**仅支持 `#` 单行注释**，**严禁**使用 `//` 或 `/* */`（会报 `unexpected character ':'` 或语法错误）。
   - **不支持** `>`、`<`、`==`、`!=`、`if / else`、三元表达式、多行 `def` 或 `return`。
-  - 所有尺寸和变化用纯数学公式与列表推导 `[expr for i in range(n)]` 表达；复杂渐变外形（刀刃、流线外壳、人体工学手柄）优先用 `loft([[z, [(x,y), ...]], ...])` 做多截面放样。
+  - 所有尺寸和变化用纯数学公式与列表推导 `[expr for i in range(n)]` 表达；复杂渐变外形优先用 `loft([[z, [(x,y), ...]], ...])` 做多截面放样。
 - **单位与参数**：默认单位为米；机械零件/3D 打印/家具尺寸请首行声明 `units("mm")` 或 `units("cm")`。支持标量参数、宏 `def f(a, b=1) = expr`、列表推导 `[expr for i in range(n)]`、数学函数 `+-*/ sqrt sin cos tan asin acos atan atan2 abs pi`。
 - **通用关键字参数**：`at=(x,y,z)` 或批量 `at=[(x,y,z), ...]`、`z0=Z`（贴地高度，优先于 `at` 的 Z）、`rot=(rx,ry,rz)`（角度）。
 
