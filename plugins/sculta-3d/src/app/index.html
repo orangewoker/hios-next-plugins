@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sculta 3D</title>
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Left: AI Conversation Window -->
+    <aside class="chat-pane" aria-label="AI 建模对话窗口">
+      <header class="chat-header">
+        <div class="chat-brand">
+          <img src="../assets/icon.svg" alt="" class="brand-icon">
+          <div class="brand-text">
+            <strong>Sculta 3D</strong>
+            <small>AI 对话建模</small>
+          </div>
+        </div>
+        <div class="chat-header-tools">
+          <button id="newChatBtn" type="button" class="sc-btn" title="开始新对话">新对话</button>
+        </div>
+      </header>
+
+      <div class="chat-model-row">
+        <div id="modelSelectMount" class="model-select-mount"></div>
+        <button id="refreshModelsBtn" type="button" class="sc-btn icon-only" title="刷新可用模型" aria-label="刷新可用模型">↻</button>
+      </div>
+
+      <div id="chatMessages" class="chat-messages">
+        <div id="chatWelcome" class="chat-welcome">
+          <h3>告诉我你想建什么模型</h3>
+          <p>用自然语言描述形状、尺寸、开孔或材质，也可以附上参考图。AI 会自动生成 3D 模型、四视图与带尺寸的工程图纸，随时可继续对话修改。</p>
+          <div id="inspirationList" class="inspiration-list"></div>
+        </div>
+      </div>
+
+      <div id="chatProgress" class="chat-progress" hidden>
+        <span class="progress-dot"></span>
+        <span id="chatProgressText">AI 正在思考…</span>
+      </div>
+
+      <footer class="chat-composer">
+        <div id="refList" class="ref-list" hidden></div>
+        <div class="composer-box">
+          <textarea id="chatInput" rows="2" placeholder="描述想建的 3D 模型或图纸，或告诉 AI 怎么修改…（Enter 发送）"></textarea>
+          <div class="composer-bar">
+            <div class="composer-left">
+              <button id="addRefBtn" type="button" class="sc-btn">＋ 参考图</button>
+              <input id="refFileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+            </div>
+            <div class="composer-right">
+              <button id="stopBtn" type="button" class="sc-btn" hidden>停止</button>
+              <button id="sendBtn" type="button" class="sc-btn primary">发送</button>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </aside>
+
+    <!-- Right: Pure Model & Blueprint Showcase Window -->
+    <main class="showcase-pane" aria-label="模型与工程图纸展示窗口">
+      <header class="showcase-header">
+        <div class="showcase-left">
+          <strong id="modelTitle" class="model-title">等待生成模型</strong>
+          <div id="versionSelectMount"></div>
+          <span id="statusPill" class="sc-badge" hidden>水密 OK</span>
+        </div>
+
+        <div class="sc-segmented showcase-mode-tabs" id="modeTabs" role="tablist" aria-label="展示模式">
+          <button type="button" data-mode="3d" class="active">3D 模型</button>
+          <button type="button" data-mode="png">四视图</button>
+          <button type="button" data-mode="svg">工程图纸</button>
+        </div>
+
+        <div class="showcase-right">
+          <div class="sc-segmented" id="viewerDisplayTabs">
+            <button type="button" data-display="material" class="active">材质</button>
+            <button type="button" data-display="white">白模</button>
+            <button type="button" data-display="wire">线框</button>
+          </div>
+          <button id="resetViewBtn" type="button" class="sc-btn" title="重置三维视角">居中</button>
+          <div id="viewSelectMount" hidden></div>
+          <button id="cyanotypeBtn" type="button" class="sc-btn" hidden>蓝晒</button>
+          <button id="lightboxBtn" type="button" class="sc-btn" hidden>放大</button>
+          <div class="header-divider"></div>
+          <button id="infoDrawerBtn" type="button" class="sc-btn">详情</button>
+          <button id="codeDrawerBtn" type="button" class="sc-btn">代码</button>
+          <div id="exportSelectMount"></div>
+        </div>
+      </header>
+
+      <section class="stage-wrap">
+        <div id="stageEmpty" class="stage-empty">
+          <div class="empty-cube" aria-hidden="true">◇</div>
+          <h4>模型与工程图纸将展示在这里</h4>
+          <p>在左侧与 AI 对话生成模型，或先点开一个示例快速预览交互效果</p>
+          <div class="empty-actions">
+            <button type="button" class="sc-btn" data-sample="flange">示例：五孔法兰盘</button>
+            <button type="button" class="sc-btn" data-sample="gear-pair">示例：啮合双齿轮</button>
+            <button type="button" class="sc-btn" data-sample="enclosure">示例：斜角外壳</button>
+          </div>
+          <p class="empty-license">开源免费（GPL-3.0-or-later）· 基于 wrong-nebula/sculta 与 bbylw/sculta-cn · 严禁用于商业售卖获利</p>
+        </div>
+
+        <div id="viewerStage" class="viewer-stage" hidden></div>
+        <img id="pngPreview" class="png-preview" alt="Sculta 四视图棚拍" hidden>
+        <div id="svgStage" class="sc-svg-stage" hidden></div>
+      </section>
+
+      <footer class="showcase-footer">
+        <span id="metricSummary" class="metric-summary">WASM 离线引擎准备中…</span>
+        <div class="quick-exports">
+          <button id="quickGlbBtn" type="button" class="sc-btn" disabled>导出 GLB</button>
+          <button id="quickStepBtn" type="button" class="sc-btn" disabled>导出 STEP</button>
+          <button id="quickSvgBtn" type="button" class="sc-btn" disabled>导出图纸 SVG</button>
+        </div>
+      </footer>
+
+      <!-- Slide-over Drawer: Parts & Craftsmanship Lint (Hidden by default) -->
+      <aside id="infoDrawer" class="slide-drawer" hidden>
+        <div class="drawer-header">
+          <strong>零件尺寸与工艺检查</strong>
+          <button id="closeInfoBtn" type="button" class="sc-btn">关闭</button>
+        </div>
+        <div id="infoDrawerBody" class="drawer-body"></div>
+      </aside>
+
+      <!-- Slide-over Drawer: Advanced Sculta-Pipe Code Editor (Hidden by default) -->
+      <aside id="codeDrawer" class="slide-drawer wide" hidden>
+        <div class="drawer-header">
+          <strong>高级脚本（Sculta-Pipe）</strong>
+          <div class="drawer-actions">
+            <button id="copyCodeBtn" type="button" class="sc-btn">复制</button>
+            <button id="applyCodeBtn" type="button" class="sc-btn primary">应用修改</button>
+            <button id="closeCodeBtn" type="button" class="sc-btn">关闭</button>
+          </div>
+        </div>
+        <div id="codeErrorBanner" class="sc-error-banner drawer-error" hidden></div>
+        <div class="sc-code-shell drawer-code">
+          <div id="gutter" class="sc-gutter" aria-hidden="true">1</div>
+          <div class="sc-editor-wrap">
+            <pre id="highlight" class="sc-highlight" aria-hidden="true"></pre>
+            <textarea id="codeInput" class="sc-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Sculta-Pipe 脚本"></textarea>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <dialog id="lightboxDialog" class="lightbox-dialog">
+      <div class="lightbox-header">
+        <strong id="lightboxTitle">预览</strong>
+        <button id="closeLightboxBtn" type="button" class="sc-btn">关闭</button>
+      </div>
+      <div id="lightboxBody" class="lightbox-body"></div>
+    </dialog>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

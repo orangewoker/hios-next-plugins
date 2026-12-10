@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sculta-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E6F5C"/>
+      <stop offset="100%" stop-color="#14453B"/>
+    </linearGradient>
+    <linearGradient id="sculta-top" x1="16" y1="14" x2="48" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A7F3D0"/>
+      <stop offset="100%" stop-color="#5EEAD4"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#sculta-bg)"/>
+  <path d="M32 14L49 23.5L32 33L15 23.5L32 14Z" fill="url(#sculta-top)" fill-opacity="0.92"/>
+  <path d="M15 23.5L32 33V50L15 40.5V23.5Z" fill="#ECFDF5" fill-opacity="0.28" stroke="#D1FAE5" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M49 23.5L32 33V50L49 40.5V23.5Z" fill="#0F2E28" fill-opacity="0.34" stroke="#A7F3D0" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M32 14L49 23.5L32 33L15 23.5L32 14Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="32" cy="23.5" r="3.4" fill="#14453B" stroke="#FFFFFF" stroke-width="1.5"/>
+  <path d="M32 33V50" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

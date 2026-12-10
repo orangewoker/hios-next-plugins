@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "sculta-3d",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "ref": "sculta-3d-v0.1.0",
+      "releasedAt": "2026-12-10",
+      "notes": [
+        "【开源免费 · GPL-3.0-or-later 协议】基于开源项目 wrong-nebula/sculta 与 bbylw/sculta-cn 构建，源码公开、免费提供给用户按需自行选择安装，严禁用于商业售卖或打包获利。",
+        "首个正式版：提供纯 Rust WASM 离线 3D / CAD 建模画布节点、左对话右模型图纸全屏工作台以及双端 DSH 技能。",
+        "支持持久化切换并导出 GLB / STEP / 3MF / STL / OBJ / 四视图 PNG / 工程图纸 SVG（画布节点点击「运行」「发到画布」「下载」均按所选格式输出；完整 DSH 技能与 STL/SVG 画布卡片需新版 HIOS Next 桌面端）。"
+      ]
+    }
+  ]
+}

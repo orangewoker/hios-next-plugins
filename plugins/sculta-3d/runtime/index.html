@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sculta 3D 画布节点</title>
+  <link rel="stylesheet" href="./node.css">
+<!-- hios-ui:start --><link rel="stylesheet" href="../shared/hios-ui.css"><link rel="stylesheet" href="../shared/hios-adapter.css"><link rel="stylesheet" href="../shared/hios-glass.css"><script src="../shared/hios-ui.js" data-plugin-id="sculta-3d"></script><script src="../shared/hios-glass.js" data-ranges=""></script><!-- hios-ui:end -->
+</head>
+<body>
+  <main class="node-shell">
+    <!-- Clean 1-row topbar -->
+    <header class="node-header">
+      <div class="node-title-group">
+        <strong id="modelTitle" class="node-title">Sculta 3D</strong>
+        <span id="statusBadge" class="sc-badge" hidden>水密 OK</span>
+      </div>
+      <div class="node-header-controls">
+        <div class="sc-segmented" id="modeTabs" role="tablist" aria-label="视图模式">
+          <button type="button" data-mode="3d" class="active">3D</button>
+          <button type="button" data-mode="png">四视图</button>
+          <button type="button" data-mode="svg">图纸</button>
+        </div>
+        <button id="codeBtn" type="button" class="sc-btn" title="查看或编辑 Sculta-Pipe 脚本">脚本</button>
+        <button id="openAppBtn" type="button" class="sc-btn" title="在全屏工作台中打开">全屏</button>
+      </div>
+    </header>
+
+    <!-- Main Pure Model / Blueprint Showcase Viewport -->
+    <section class="node-stage" role="application" aria-label="三维模型与工程图纸视口">
+      <div class="stage-overlay-bar" id="stageOverlayBar" hidden>
+        <div class="sc-segmented" id="viewerDisplayTabs" hidden>
+          <button type="button" data-display="material" class="active">材质</button>
+          <button type="button" data-display="white">白模</button>
+          <button type="button" data-display="wire">线框</button>
+        </div>
+        <div id="viewSelectMount" hidden></div>
+        <button id="cyanotypeBtn" type="button" class="sc-btn" hidden>蓝晒</button>
+      </div>
+
+      <div id="stageEmpty" class="stage-empty">
+        <div class="empty-icon" aria-hidden="true">◇</div>
+        <div class="empty-title">用自然语言生成 3D 模型与工程图纸</div>
+        <div class="empty-sub">在下方直接和 AI 对话，或先试试示例：</div>
+        <div class="empty-samples">
+          <button type="button" class="sc-btn" data-sample="flange">法兰盘</button>
+          <button type="button" class="sc-btn" data-sample="enclosure">斜角外壳</button>
+          <button type="button" class="sc-btn" data-sample="gear-pair">双齿轮</button>
+        </div>
+        <div class="empty-license">开源免费（GPL-3.0-or-later）· 基于 sculta / sculta-cn · 严禁用于商业售卖获利</div>
+      </div>
+
+      <div id="viewerStage" class="viewer-stage" hidden></div>
+      <img id="pngPreview" class="png-preview" alt="Sculta 四视图" hidden>
+      <div id="svgStage" class="sc-svg-stage" hidden></div>
+
+      <!-- Optional Code Overlay (Hidden by default) -->
+      <div id="codeOverlay" class="code-overlay" hidden>
+        <div class="code-overlay-bar">
+          <strong>Sculta-Pipe 脚本</strong>
+          <div class="code-overlay-actions">
+            <button id="applyCodeBtn" type="button" class="sc-btn primary">应用</button>
+            <button id="closeCodeBtn" type="button" class="sc-btn">返回视图</button>
+          </div>
+        </div>
+        <div id="codeErrorBanner" class="sc-error-banner" hidden></div>
+        <div class="sc-code-shell">
+          <div id="gutter" class="sc-gutter" aria-hidden="true">1</div>
+          <div class="sc-editor-wrap">
+            <pre id="highlight" class="sc-highlight" aria-hidden="true"></pre>
+            <textarea id="codeInput" class="sc-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Sculta-Pipe 脚本"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Inline AI Conversation Panel -->
+    <section class="node-chat" aria-label="AI 建模对话">
+      <div id="chatLog" class="node-chat-log" hidden></div>
+      <div id="chatProgress" class="node-progress" hidden>
+        <span class="progress-dot"></span>
+        <span id="chatProgressText">AI 正在建模…</span>
+      </div>
+      <div class="node-composer">
+        <textarea id="chatInput" rows="1" placeholder="描述想要的 3D 模型或修改要求（如：高度加到 50mm、四角倒圆角）…"></textarea>
+        <button id="stopBtn" type="button" class="sc-btn" hidden>停止</button>
+        <button id="sendBtn" type="button" class="sc-btn primary">发送</button>
+      </div>
+    </section>
+
+    <!-- Minimal Footer Toolbar -->
+    <footer class="node-footer">
+      <div class="node-footer-left">
+        <div id="modelSelectMount"></div>
+        <span id="upstreamHint" class="sc-badge" hidden>已连上游</span>
+      </div>
+      <div class="node-footer-right">
+        <div id="outputFormatMount"></div>
+        <button id="downloadBtn" type="button" class="sc-btn" title="下载当前选中格式到本地" disabled>下载</button>
+        <button id="sendCanvasBtn" type="button" class="sc-btn primary" title="将当前选中格式发送到画布" disabled>发到画布</button>
+      </div>
+    </footer>
+  </main>
+  <script type="module" src="./node.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 2,
+  "id": "sculta-3d",
+  "name": "Sculta 3D",
+  "version": "0.1.0",
+  "description": "【开源免费 · GPL-3.0-or-later 协议】基于开源项目 wrong-nebula/sculta 与 bbylw/sculta-cn 构建，源码公开、免费提供给用户按需自行选择安装，严禁用于商业售卖或打包获利。内置纯 Rust WASM 离线 3D / CAD 参数化建模引擎，支持 AI 对话建模、四视图棚拍、工程蓝图 SVG 与 GLB / STEP / 3MF / STL / OBJ 多格式导出，可在画布节点、全屏工作台与 DSH 技能中使用。",
+  "author": "HIOS Next (开源社区适配，基于 wrong-nebula/sculta & bbylw/sculta-cn，GPL-3.0-or-later)",
+  "homepage": "https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/sculta-3d",
+  "permissions": [
+    "canvas",
+    "filesystem",
+    "agent"
+  ],
+  "capabilities": [
+    {
+      "id": "sculta-3d.model",
+      "title": "Sculta AI 3D / CAD 建模",
+      "description": "自然语言与参考图驱动的离线 WASM 3D/CAD 建模、工程图纸生成与多格式导出。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "sculta-3d.model",
+      "title": "Sculta 3D",
+      "description": "用自然语言或参考图与 AI 对话，实时生成可交互 3D 模型、四视图棚拍与工程蓝图，支持导出 GLB / STEP / 3MF / STL / OBJ。",
+      "rendererEntry": "runtime/index.html",
+      "inputs": [
+        {
+          "id": "prompt",
+          "title": "文字描述",
+          "type": "text"
+        },
+        {
+          "id": "reference",
+          "title": "参考图片",
+          "type": "image",
+          "multiple": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "model",
+          "title": "模型文件",
+          "type": "file"
+        },
+        {
+          "id": "preview",
+          "title": "四视图 PNG",
+          "type": "image"
+        },
+        {
+          "id": "blueprint",
+          "title": "工程图纸 SVG",
+          "type": "file"
+        },
+        {
+          "id": "script",
+          "title": "建模脚本",
+          "type": "text"
+        }
+      ],
+      "defaultSize": {
+        "width": 520,
+        "height": 620
+      },
+      "defaultData": {
+        "title": "新模型",
+        "view": "quad",
+        "mode": "3d",
+        "cyanotype": false,
+        "outputFormat": "glb"
+      }
+    }
+  ],
+  "contributes": {
+    "apps": [
+      {
+        "id": "sculta-3d",
+        "title": "Sculta 3D",
+        "description": "纯 Rust WASM 离线 3D / CAD 建模工作台：代码编辑、棚拍渲染、工程蓝图、3D 预览与多格式导出",
+        "entry": "app/index.html",
+        "icon": "assets/icon.svg",
+        "category": "creative"
+      }
+    ],
+    "skills": [
+      {
+        "id": "sculta-3d",
+        "path": "skills/sculta-3d/SKILL.md",
+        "enabledByDefault": true
+      }
+    ]
+  }
+}

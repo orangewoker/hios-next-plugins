@@ -1,0 +1,14 @@
+{
+  "name": "hios-plugin-sculta-3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "sculta-3d": "0.4.6"
+  }
+}

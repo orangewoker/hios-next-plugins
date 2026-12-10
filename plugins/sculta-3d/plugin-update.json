@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "sculta-3d",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 20,
+      "sha256": "295aa1f18923880afebb2e08aa70a8c4f285cc52baea238b8d2864d10e45d825"
+    },
+    {
+      "path": "LICENSE",
+      "size": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "README.md",
+      "size": 2564,
+      "sha256": "a3f0af2b5937ee430d4967a42635743859aa57dbb9b5747d24d1da5629edba01"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "size": 650,
+      "sha256": "22a5232e7c0cbac93a3c5ec44fff3fcb3ec051976230e263baef0459bfd155cc"
+    },
+    {
+      "path": "app/app.css",
+      "size": 16662,
+      "sha256": "baf83253dbac478c678f966986cf2b3a5617202d1bfb483726db1a67511d86b6"
+    },
+    {
+      "path": "app/app.js",
+      "size": 675128,
+      "sha256": "84b01272a959dab5c4de4f37ecc08a81bf252fb3f3ceb5bd806fe5227a9a1981"
+    },
+    {
+      "path": "app/index.html",
+      "size": 8148,
+      "sha256": "d28b7a59c3cf23bbc6134b0813eca46e4a6c5eb15a3d3a9fcb023166cfdc652c"
+    },
+    {
+      "path": "assets/icon.svg",
+      "size": 1266,
+      "sha256": "c276711b9a13f2311ca8b57f0469cf9d230bba218b0298766a4099e6a7d5b711"
+    },
+    {
+      "path": "assets/sculta.wasm",
+      "size": 1303392,
+      "sha256": "ecc2059dc9b40a2a5a0be4de0147a12227dbd45405714ecfccac6bb23f4513d3"
+    },
+    {
+      "path": "build.mjs",
+      "size": 3258,
+      "sha256": "6b2dff71780b153971586d9913c0e871ac05b026c75fd04f96f779ec558f97a2"
+    },
+    {
+      "path": "engine/cli.mjs",
+      "size": 12636,
+      "sha256": "91057d67ebbded552b67493106a9bb6ddb2581e1b54e14f13592753da4bff44a"
+    },
+    {
+      "path": "package-lock.json",
+      "size": 873,
+      "sha256": "a52ffc0e92db83304149b0f36b744495dc2778585da82262957754172edd3725"
+    },
+    {
+      "path": "package.json",
+      "size": 279,
+      "sha256": "3b1d5b0c5df06b0d1d2d49d710036f842219784761fafd3eb200cfd4c6f35c6a"
+    },
+    {
+      "path": "plugin.json",
+      "size": 2872,
+      "sha256": "1eda3410410096fae0c6b4e12f8d30cba8afcdbeee3ed870fb2355f422f15993"
+    },
+    {
+      "path": "runtime/index.html",
+      "size": 5513,
+      "sha256": "375c9f6ac817c41d59ccb2f9e094253468b0dc17b6cad8e88048e19479776105"
+    },
+    {
+      "path": "runtime/node.css",
+      "size": 11640,
+      "sha256": "d57c96bfc41e5b5789a0ddc5d2409b3f560387c99de01f36866bf5394b65e7dc"
+    },
+    {
+      "path": "runtime/node.js",
+      "size": 670186,
+      "sha256": "f7d32c170609ecb304938e2be484be234434d812b2ae58f43b576e7517116be9"
+    },
+    {
+      "path": "shared/hios-adapter.css",
+      "size": 847,
+      "sha256": "5e5ba7f6789f58114e2e38ece1bb39066826478062e4d86b5ca254bf70313bc5"
+    },
+    {
+      "path": "shared/hios-glass.css",
+      "size": 7014,
+      "sha256": "b627cfb6375aef27113ad3157b4f1ebd7ec4fe17412335ac26071193d1b85ccd"
+    },
+    {
+      "path": "shared/hios-glass.js",
+      "size": 2710,
+      "sha256": "c82e33ee7120cfebf3bbbb26c7338e84294f98010b0473f3209873252fa368e6"
+    },
+    {
+      "path": "shared/hios-ui.css",
+      "size": 1566,
+      "sha256": "02cf5c72c5cbc6790f6311abd0c1c722fda7e9e43bdb81ec0b76fde57e7abc96"
+    },
+    {
+      "path": "shared/hios-ui.js",
+      "size": 2097,
+      "sha256": "2c05c2fdd187a931216caef345cabacf370585bc60442599fdaf6fd4077072a8"
+    },
+    {
+      "path": "skills/sculta-3d/SKILL.md",
+      "size": 7791,
+      "sha256": "cab1cade226ce2fdbac9535a9e86c2e9b642887f86f850cce93b06817581bf31"
+    },
+    {
+      "path": "src/ai-modeler.ts",
+      "size": 11001,
+      "sha256": "a879ea94373256832ccb4879c2ae311429e67c0e35610c128a1125c34eedf982"
+    },
+    {
+      "path": "src/app/app.css",
+      "size": 11105,
+      "sha256": "db762d2b5a11b93b571022b3315f50b820f56b1893edaa5cf064bbe08c8fc8a9"
+    },
+    {
+      "path": "src/app/app.ts",
+      "size": 30660,
+      "sha256": "162788b02a0d9d02cf242308391a02e97afe171c4178b7fe1ea1feaa8526698c"
+    },
+    {
+      "path": "src/app/index.html",
+      "size": 7808,
+      "sha256": "5be9e7164d514818f8644dcf0209921a1e6df3958b6077b893ebda47c6e74ed7"
+    },
+    {
+      "path": "src/engine-cli.mjs",
+      "size": 6155,
+      "sha256": "08ed41a61ea82d1066b022ce772902450c03556a69d2d047663e2944719bdef0"
+    },
+    {
+      "path": "src/highlight.ts",
+      "size": 2787,
+      "sha256": "27d90b7bbe795b7a85cfc8b39dee04f4bb9e699b13432cee28ce7011ac28dbc0"
+    },
+    {
+      "path": "src/output-plan.ts",
+      "size": 5874,
+      "sha256": "8027685debb973579b46426736d89f85ffb49f382c1d9fe31e9107a98d8665ce"
+    },
+    {
+      "path": "src/presets.ts",
+      "size": 4554,
+      "sha256": "5d1fe87e7e596410f7ac90d9d4ab6255dbf6be09ffe4f85a778748d92a56bac8"
+    },
+    {
+      "path": "src/runtime/index.html",
+      "size": 5173,
+      "sha256": "4d857618d18bd51a0cb0e9d5c5b125b6912638cef27d2489ce3f6f3da68f8467"
+    },
+    {
+      "path": "src/runtime/node.css",
+      "size": 4952,
+      "sha256": "f109e42fd7f0ce95cd9c8ce1aa5ff42e89ef1da5f21e0735d7b4fbee59d0cbb0"
+    },
+    {
+      "path": "src/runtime/node.ts",
+      "size": 23401,
+      "sha256": "7bf5b40f6b1e38dc00d892d826dae68d0b99471f5a30fd4715d32545082e6752"
+    },
+    {
+      "path": "src/sculta-client.ts",
+      "size": 5018,
+      "sha256": "9af000fef32417ca7ac26ef498f310027db1e7f12c73e5d857a033f7ce47809c"
+    },
+    {
+      "path": "src/select.ts",
+      "size": 6605,
+      "sha256": "a0b608ea447c223f0b5b7a74d7518c52d8fb68597a79a4366940113078aee82c"
+    },
+    {
+      "path": "src/styles-shared.css",
+      "size": 9256,
+      "sha256": "636988b222d02198023ab16d63c4924237dfc13a38e8f1f91952ed542bce7614"
+    },
+    {
+      "path": "src/viewer.ts",
+      "size": 8020,
+      "sha256": "fb43c4bfeb02557fe25a1b06b6cab5583ceb0ab9bd4cecaaa6d4eb1c1cd6e496"
+    },
+    {
+      "path": "tests/engine.test.mjs",
+      "size": 3640,
+      "sha256": "8495e67c4860ca10e86bc4240af80eaefadbceb1f05a4d7c0ba570a020696bd1"
+    },
+    {
+      "path": "tests/output-plan.test.mjs",
+      "size": 4777,
+      "sha256": "e29d2aa18173fcd716e9231dce2300e8c2181afeaf49a9a415807f0bbb1d0bff"
+    },
+    {
+      "path": "versions.json",
+      "size": 856,
+      "sha256": "8cf1546aa5023a0225f4d4b6d2e93cfc5d77ecc23b98c02bcc04b92ca77c636c"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ HIOS Next 官方与社区插件统一仓库。每个插件独立放在 `plugins/
 
 | 插件 | 版本 | 安装 URL |
 | --- | --- | --- |
+| Sculta 3D（应用 + 画布节点 + DSH 技能） | 0.1.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/sculta-3d`（【开源免费 · GPL-3.0-or-later】基于 `wrong-nebula/sculta` 与 `bbylw/sculta-cn` 构建，由用户按需自行选择安装，严禁用于商业售卖获利；纯 Rust WASM 离线 3D / CAD AI 建模与多格式导出，完整 DSH 技能与 STL/SVG 卡片需新版 HIOS Next） |
 | SketchUp 建模（画布节点） | 0.1.4 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/sketchup-studio`（DSH 驱动本机多版本 SketchUp 建模与修改，支持材质/纯白模/线框+阴影底图与 3D 模型文件节点输出） |
 | 网页账号代理 | 0.8.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/doubao-account`（需 HIOS Next ≥ 4.8.6；支持 Muse、Gemini 与 Google Flow 网页账号接入 AI 路由） |
 | 随机组合提示词 | 0.1.2 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/random-prompt-composer`（七类共2100条标签；默认折叠、主题下拉菜单、锁定、种子复现、LLM深化系统提示词） |
@@ -64,7 +65,8 @@ plugins/
 
 ## 第三方来源许可
 
-`plugins/barcode-studio` 含由 DXOS barcode 发布代码重构的部分，适用其目录内 LICENSE 和 THIRD_PARTY_NOTICES.md；不将仓库根 MIT 许可自动扩展至该第三方来源代码。
+- `plugins/barcode-studio` 含由 DXOS barcode 发布代码重构的部分，适用其目录内 `LICENSE` 和 `THIRD_PARTY_NOTICES.md`；不将仓库根 MIT 许可自动扩展至该第三方来源代码。
+- `plugins/sculta-3d` 基于开源项目 `wrong-nebula/sculta` 与 `bbylw/sculta-cn`（`GPL-3.0-or-later`）适配构建，适用其目录内 `LICENSE` 和 `THIRD_PARTY_NOTICES.txt`；作为独立可选的免费开源插件由用户自行选择安装，公开完整对应源码，严禁用于商业售卖或打包获利，不将仓库根 MIT 许可自动扩展至该目录。
 
 
 ## 提示词
