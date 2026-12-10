@@ -2,6 +2,7 @@ import { queryJob, submitJob } from '../api';
 import { applyTheme, configureNodeBridge, post, type HostTheme } from '../bridge';
 import { loadConfig } from '../storage';
 import { DEFAULT_PARAMS, type ApiConfig, type GenerateParams, type ResultFile } from '../types';
+import { enhanceNodeSelects, syncNodeSelects } from './select';
 import './node.css';
 
 type NodeInput = { input?: unknown };
@@ -42,6 +43,7 @@ function updateProvider() {
   $('apiKeyRow').hidden = native;
   $('secretIdRow').hidden = !native;
   $('secretKeyRow').hidden = !native;
+  syncNodeSelects();
 }
 function showInputs() {
   const { images, texts } = classifiedInputs();
@@ -154,5 +156,6 @@ window.addEventListener('message', (event: MessageEvent) => {
     if (pending) { assetPending.delete(String(payload.requestId)); if (payload.error) pending.reject(new Error(String(payload.error))); else pending.resolve(String(payload.dataUrl || '')); }
   }
 });
+enhanceNodeSelects();
 configureNodeBridge('');
 post('ready');

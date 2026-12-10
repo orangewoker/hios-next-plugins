@@ -99,10 +99,20 @@
 :root[data-theme='light'] .field textarea,
 :root[data-theme='light'] .field input,
 :root[data-theme='light'] .field select,
+:root[data-theme='light'] .hunyuan-select-trigger,
 :root[data-theme='light'] .display-card input[type='color'] {
   color: var(--host-text, var(--text));
   background: var(--host-control, var(--surface-2));
   border-color: var(--host-border, var(--border));
+}
+:root[data-theme='light'] .hunyuan-select-menu {
+  color: var(--host-text, var(--text));
+  background: var(--host-surface, #fff);
+  border-color: var(--host-border, var(--border));
+  box-shadow: 0 12px 28px rgba(29, 47, 75, .14);
+}
+:root[data-theme='light'] .hunyuan-select-option {
+  color: var(--host-text, var(--text));
 }
 
 :root[data-theme='light'] .upload-zone:hover,
