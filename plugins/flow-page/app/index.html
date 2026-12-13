@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flow页面</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="settings.js"></script>
+<!-- hios-ui:start --><link rel="stylesheet" href="../shared/hios-ui.css"><link rel="stylesheet" href="../shared/hios-adapter.css"><link rel="stylesheet" href="../shared/hios-glass.css"><script src="../shared/hios-ui.js" data-plugin-id="flow-page"></script><script src="../shared/hios-glass.js" data-ranges=""></script><!-- hios-ui:end -->
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../assets/flow.svg" width="44" height="44" alt="">
+      <div><h1>Flow页面</h1><p id="flow-summary" role="status">正在连接 HIOS…</p></div>
+      <button class="hios-control" id="flow-folder" disabled>打开扩展目录</button>
+    </header>
+    <section class="hios-panel" aria-labelledby="connect">
+      <h2 id="connect">连接 Chrome 个人资料</h2>
+      <details id="flow-guide" open>
+        <summary>首次配对与多账号设置</summary>
+        <ol>
+          <li>打开 <code>chrome://extensions</code>，开启开发者模式。点击「加载已解压的扩展程序」，选择上方按钮打开的 <code>chrome</code> 目录。</li>
+          <li>登录 Google Flow，打开并刷新一个专用项目。保持该标签页打开，运行中不要手动编辑。</li>
+          <li>在下方获取配对码，再到项目页，点击 Chrome 工具栏的「HIOS · Flow页面」输入配对码。配对不会提交生成。</li>
+        </ol>
+        <p>添加其他账号时，请切换 Chrome 个人资料，分别加载扩展并配对。仅新开普通窗口不会隔离账号。</p>
+      </details>
+      <form>
+        <label>账号备注<input class="hios-control" name="name" required maxlength="60" placeholder="例如：工作账号" autocomplete="off"></label>
+        <button class="hios-control hios-primary" disabled type="submit">获取配对码</button>
+      </form>
+      <div id="flow-code" hidden>
+        <label><span id="flow-label"></span><input class="hios-control" id="flow-pass" readonly aria-label="Flow 配对码"></label>
+        <button class="hios-control" id="flow-cancel">取消配对</button>
+      </div>
+      <p id="flow-feedback" class="error" role="alert" hidden></p>
+    </section>
+    <section class="hios-panel" aria-labelledby="routes">
+      <h2 id="routes">账号与路由</h2>
+      <p class="detail">在画布 AI 生成中，选择「Flow页面 · 自动调度」分配给空闲账号，或选择账号备注指定路由。每个账号一次执行一个任务。</p>
+      <ul id="flow-accounts" aria-label="已配对账号"></ul>
+    </section>
+  </main>
+</body>
+</html>

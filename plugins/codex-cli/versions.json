@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "codex-cli",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "ref": "codex-cli-v0.1.0",
+      "releasedAt": "2026-12-13",
+      "notes": [
+        "首次在官方插件仓库发布 Codex CLI 路由插件（需配合 HIOS Next 5.3.1 及以上桌面主程序使用）。",
+        "复用本机 Codex CLI 登录态将对话与看图模型接入 AI 路由，无需填写 API Key，支持按需开启 Fast 加速。",
+        "支持按账号独立保存映射并一键联动 DSH 服务商，自动读取本机 Codex 上下文窗口与默认思考强度。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "flow-page",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 5440,
+      "sha256": "c7bbb332849fd16c4458bee7f38ee4993cafec6a065add96b0d08fcbaf824f59"
+    },
+    {
+      "path": "app/index.html",
+      "size": 2791,
+      "sha256": "80f20d89746deb4c81c57860e672c95dedbe8250c5b696e9f87fbce1aceaaaec"
+    },
+    {
+      "path": "app/settings.js",
+      "size": 4882,
+      "sha256": "09ed510d78726e2f6ae395ea362da7cf3b12aa4277936578415e7d217f1aba0d"
+    },
+    {
+      "path": "app/style.css",
+      "size": 1715,
+      "sha256": "dd27348d4d7ba4fded304ab1d3cd237685f4c10afb67dcc8ffb51174a09ee682"
+    },
+    {
+      "path": "assets/flow.svg",
+      "size": 552,
+      "sha256": "42839d35d823e45f0f1cfb8998044213157e22ca526d7414e9cf220cad7d3263"
+    },
+    {
+      "path": "chrome/flow.js",
+      "size": 37687,
+      "sha256": "958baf665388a0a43af17fb213066fd88abd3bbc0363bca202807a4a01180f5d"
+    },
+    {
+      "path": "chrome/manifest.json",
+      "size": 1224,
+      "sha256": "99b9943f5d9bb5fe62e2c2731edd6f99dbac4f919930352767acb620094f7708"
+    },
+    {
+      "path": "chrome/popup.html",
+      "size": 1770,
+      "sha256": "991dcdcdd67b687c985abf09545e3874c1b151d62d6593a2b59ebfa6782e057f"
+    },
+    {
+      "path": "chrome/popup.js",
+      "size": 1785,
+      "sha256": "9f7e0bb555c619a8df33bcb3fc8415580882843c386e1c06b6e52b4f3efd2eac"
+    },
+    {
+      "path": "chrome/worker.js",
+      "size": 10500,
+      "sha256": "12076379a5a48b24d5c6950d60ff886f7925460566f346acc2b2813dc9b2f07e"
+    },
+    {
+      "path": "plugin.json",
+      "size": 618,
+      "sha256": "0592cd679fb6f5e6cddfe1994a89d25edf9013c625fc9680f563d017b938b3a2"
+    },
+    {
+      "path": "shared/hios-adapter.css",
+      "size": 205,
+      "sha256": "e3063c625bfca305abded5fe6af5e32a68f796863fc7ad84f6c48f7a5983d104"
+    },
+    {
+      "path": "shared/hios-glass.css",
+      "size": 6200,
+      "sha256": "108ab31932c640f2ead0f68287e88cd43d9f2b96b5e071cf600e34a53e84f7a2"
+    },
+    {
+      "path": "shared/hios-glass.js",
+      "size": 2710,
+      "sha256": "c82e33ee7120cfebf3bbbb26c7338e84294f98010b0473f3209873252fa368e6"
+    },
+    {
+      "path": "shared/hios-ui.css",
+      "size": 1955,
+      "sha256": "b7da30027621e59ad492c0041bbafe868c845b6edcb320d9735aa30f2a70743f"
+    },
+    {
+      "path": "shared/hios-ui.js",
+      "size": 2256,
+      "sha256": "f81779e54b954ed8676022f3e13dd5dafda386db7fae08879b3985f3f08787ba"
+    },
+    {
+      "path": "versions.json",
+      "size": 665,
+      "sha256": "c386a834b3cd79001fb9e7d2b3f9209ceacd29b73d0171b3847132bebdca5c33"
+    }
+  ]
+}

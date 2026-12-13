@@ -1,4 +1,21 @@
 {
+  "codex-cli": {
+    "controls": "button.hios-control",
+    "glass": {
+      "buttons": "button.hios-control",
+      "primary": ".hios-primary",
+      "panels": ".hios-panel"
+    }
+  },
+  "flow-page": {
+    "controls": ".hios-control",
+    "glass": {
+      "buttons": "button.hios-control",
+      "fields": "input.hios-control",
+      "primary": ".hios-primary",
+      "panels": ".hios-panel"
+    }
+  },
   "doubaoAccount": {
     "controls": "button,input,select",
     "glass": {

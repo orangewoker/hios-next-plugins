@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "HIOS · Flow页面",
+  "version": "1.0.4",
+  "description": "将该 Chrome 个人资料中的专用 Google Flow 项目连接到本机 HIOS 画布。",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmQ6La575XqYBmsh0hs9TbODeZHqABwU3MDuD/p+zRUGpERqT/tDLm2gMlFz1c71hfXGAXxhzI0hu4Ro0JAysBS+RxusOfZQniFIZ9f8C4ChF4c/GQUQSTJaNejwtqENZejvrrKHapOhxKxVIH4kRra+rlbylGAbpyEx1RiPgc+hKSZLTP9MgoneLQPbCqkGRZQNtqK9WBVKMBfSVkORhVyEElLhdKuh/ISEskdvNYWJe2IpcwfXRzSKOm0ylhpIonm9hF2DO/OKJvJAyHgFSoLH+wjm6O5r2dSbSglGTKVhee46m88mZlZk8NnAvG9JdeksZ5ymrQWltamKqSUf4zQIDAQAB",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "https://flow.google.com/*",
+    "https://flow-content.google/*",
+    "https://*.googleusercontent.com/*",
+    "https://storage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "连接 HIOS · Flow页面"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://flow.google.com/*"
+      ],
+      "js": [
+        "flow.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

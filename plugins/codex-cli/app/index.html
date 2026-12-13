@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Codex CLI</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="settings.js"></script>
+<!-- hios-ui:start --><link rel="stylesheet" href="../shared/hios-ui.css"><link rel="stylesheet" href="../shared/hios-adapter.css"><link rel="stylesheet" href="../shared/hios-glass.css"><script src="../shared/hios-ui.js" data-plugin-id="codex-cli"></script><script src="../shared/hios-glass.js" data-ranges=""></script><!-- hios-ui:end -->
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../assets/terminal.svg" width="44" height="44" alt="">
+      <div class="grow"><h1>Codex CLI</h1><p id="status" role="status">正在连接 HIOS…</p></div>
+      <button class="hios-control" id="detect" disabled>重新检测</button>
+    </header>
+    <section class="hios-panel">
+      <label class="speed">
+        <span><strong>Fast 加速</strong><small>只影响这条路由，可能消耗更多 Codex 额度。不支持加速的模型仍用标准速度。</small></span>
+        <input id="fast" type="checkbox" role="switch" aria-label="Fast 加速" disabled>
+      </label>
+    </section>
+    <section class="hios-panel">
+      <div class="row">
+        <h2>映射到 AI 路由</h2>
+        <span id="count" class="grow"></span>
+        <button id="all" class="link" disabled>全选</button>
+      </div>
+      <div id="models" role="group" aria-label="可用模型"></div>
+      <small>使用本机 CLI 的登录状态，无需填写 API Key。请求由 Codex CLI 发送给模型服务。</small>
+    </section>
+    <footer>
+      <button id="disconnect" class="link" hidden>断开映射</button>
+      <p id="message" class="grow" role="status"></p>
+      <button id="save" class="hios-control hios-primary" disabled>保存映射</button>
+    </footer>
+  </main>
+</body>
+</html>

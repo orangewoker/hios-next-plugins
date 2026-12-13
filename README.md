@@ -6,6 +6,8 @@ HIOS Next 官方与社区插件统一仓库。每个插件独立放在 `plugins/
 
 | 插件 | 版本 | 安装 URL |
 | --- | --- | --- |
+| Codex CLI（应用 + AI 路由 + DSH 联动） | 0.1.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/codex-cli`（需 HIOS Next ≥ 5.3.1；复用本机 Codex CLI 登录态将对话与看图模型接入 AI 路由与 DSH，支持按需开启 Fast 加速，无需填写 API Key） |
+| Flow页面（应用 + Chrome 扩展多账号调度） | 0.1.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/flow-page`（需 HIOS Next ≥ 5.3.1 与 Chrome 116+；通过配套 Chrome MV3 扩展接入 Google Flow 专用项目，支持多账号自动调度与指定账号，含 Nano Banana 3 / Omni 1.2 Flash / Veo 3.1 - Lite 参数） |
 | Sculta 3D（应用 + 画布节点 + DSH 技能） | 0.2.1 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/sculta-3d`（【开源免费 · GPL-3.0-or-later】基于 `wrong-nebula/sculta` 与 `bbylw/sculta-cn` 构建，由用户按需自行选择安装，严禁用于商业售卖获利；离线参数化 CAD / 机械零件建模与工程蓝图，接入 DSH 原生模型与实时思考过程展示，写实/奇幻概念图转高模建议使用混元 3D） |
 | SketchUp 建模（画布节点） | 0.1.4 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/sketchup-studio`（DSH 驱动本机多版本 SketchUp 建模与修改，支持材质/纯白模/线框+阴影底图与 3D 模型文件节点输出） |
 | 网页账号代理 | 0.8.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/doubao-account`（需 HIOS Next ≥ 4.8.6；支持 Muse、Gemini 与 Google Flow 网页账号接入 AI 路由） |

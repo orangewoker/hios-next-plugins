@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Flow页面 · HIOS</title>
+<style>
+:root{color-scheme:light dark;font:13px/1.6 system-ui,sans-serif}
+body{width:304px;margin:0;padding:18px;color:light-dark(#14201c,#edf3ef);background:light-dark(#f7faf9,#161c1a)}
+h1{font-size:19px;letter-spacing:-.5px;margin:0}header{display:flex;gap:9px;align-items:center;margin-bottom:12px}
+strong{font-size:12px;letter-spacing:.6px;border-radius:7px;background:#adf6cf;color:#0b4733;padding:2px 7px}
+p{margin:8px 0 12px;opacity:.8}input,button{box-sizing:border-box;width:100%;border-radius:10px;padding:9px 10px;font:inherit}
+input{border:1px solid #87938f77;margin:5px 0 9px;font:15px monospace;letter-spacing:1px}
+button{border:none;background:#126645;color:white;font-weight:600;cursor:pointer}button.secondary{color:inherit;background:#89928f22;margin:0 0 10px}
+button:disabled{opacity:.6;cursor:wait}output{display:block;margin-top:10px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid #87938f44}
+</style></head><body>
+<header><strong>HIOS</strong><h1>Flow页面</h1></header>
+<div id="bound" hidden><p id="info"></p><button id="open" class="secondary">查看专用项目</button>
+<button id="probe" class="secondary">连接自检（不生成）</button><hr></div>
+<p>每个 Chrome 个人资料绑定一个账号。请先打开单独的 Flow 项目，不要在任务运行时手动编辑。</p>
+<form><label>在 HIOS「应用 → Flow页面」获取配对码<input id="code" autofocus autocomplete="off" required pattern="[0-9a-fA-F]{16}" maxlength="16" placeholder="16 位配对码"></label>
+<button id="pair">将当前项目连接到 HIOS</button></form><output id="message" role="status"></output>
+<script src="popup.js"></script></body></html>

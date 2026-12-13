@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "flow-page",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "ref": "flow-page-v0.1.0",
+      "releasedAt": "2026-12-13",
+      "notes": [
+        "首次在官方插件仓库发布 Flow页面 插件（需配合 HIOS Next 5.3.1 及以上桌面主程序与 Chrome 116+ 使用）。",
+        "内置配套 Chrome MV3 扩展（1.0.4），通过一次性配对码与本机签名通信接入 Google Flow 专用项目，支持多个人资料账号自动调度或指定账号。",
+        "完整适配画布 AI 生成中的 Nano Banana 3、Omni 1.2 Flash 与 Veo 3.1 - Lite 参数及高清结果回传。"
+      ]
+    }
+  ]
+}
