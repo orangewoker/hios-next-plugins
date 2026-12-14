@@ -1,17 +1,19 @@
 {
   "schemaVersion": 2,
   "id": "flow-page",
-  "name": "Flow页面",
-  "version": "0.1.0",
-  "description": "将 Chrome 中的 Google Flow 项目接入画布 AI 生成，支持多账号自动调度、指定账号和图片、视频参数。",
+  "name": "Google 页面",
+  "version": "0.2.0",
+  "description": "将 Chrome 中的 Gemini、AI Studio 与 Flow 接入 HIOS，按网站独立调度对话、图片和视频任务。",
   "author": "HIOS Next",
-  "permissions": ["network"],
+  "permissions": [
+    "network"
+  ],
   "contributes": {
     "apps": [
       {
         "id": "settings",
-        "title": "Flow页面",
-        "description": "配对 Chrome 个人资料，管理 Flow 账号、项目和生成队列。",
+        "title": "Google 页面",
+        "description": "管理 Chrome 个人资料、网站连接和各站任务队列。",
         "entry": "app/index.html",
         "icon": "assets/flow.svg",
         "category": "utilities"

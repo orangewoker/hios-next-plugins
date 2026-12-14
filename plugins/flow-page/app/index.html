@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flow页面</title>
+  <title>Google 页面</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="settings.js"></script>
 <!-- hios-ui:start --><link rel="stylesheet" href="../shared/hios-ui.css"><link rel="stylesheet" href="../shared/hios-adapter.css"><link rel="stylesheet" href="../shared/hios-glass.css"><script src="../shared/hios-ui.js" data-plugin-id="flow-page"></script><script src="../shared/hios-glass.js" data-ranges=""></script><!-- hios-ui:end -->
@@ -12,7 +12,7 @@
   <main>
     <header>
       <img src="../assets/flow.svg" width="44" height="44" alt="">
-      <div><h1>Flow页面</h1><p id="flow-summary" role="status">正在连接 HIOS…</p></div>
+      <div><h1>Google 页面</h1><p id="flow-summary" role="status">正在连接 HIOS…</p></div>
       <button class="hios-control" id="flow-folder" disabled>打开扩展目录</button>
     </header>
     <section class="hios-panel" aria-labelledby="connect">
@@ -21,8 +21,9 @@
         <summary>首次配对与多账号设置</summary>
         <ol>
           <li>打开 <code>chrome://extensions</code>，开启开发者模式。点击「加载已解压的扩展程序」，选择上方按钮打开的 <code>chrome</code> 目录。</li>
-          <li>登录 Google Flow，打开并刷新一个专用项目。保持该标签页打开，运行中不要手动编辑。</li>
-          <li>在下方获取配对码，再到项目页，点击 Chrome 工具栏的「HIOS · Flow页面」输入配对码。配对不会提交生成。</li>
+          <li>在同一 Chrome 个人资料中登录 Google。打开专用 Flow 项目、Gemini 空白对话或 AI Studio 新对话，刷新后保持打开。</li>
+          <li>在下方获取配对码，再到专用网页，点击 Chrome 工具栏的「HIOS · Google 页面」输入配对码。配对不会提交生成。</li>
+          <li>同一账号的其他网站：在对应标签页点扩展的「连接当前网站 / 刷新模型」，无需新的配对码。AI Studio 请展开 Run settings，保持 No API key selected。</li>
         </ol>
         <p>添加其他账号时，请切换 Chrome 个人资料，分别加载扩展并配对。仅新开普通窗口不会隔离账号。</p>
       </details>
@@ -31,15 +32,16 @@
         <button class="hios-control hios-primary" disabled type="submit">获取配对码</button>
       </form>
       <div id="flow-code" hidden>
-        <label><span id="flow-label"></span><input class="hios-control" id="flow-pass" readonly aria-label="Flow 配对码"></label>
+        <label><span id="flow-label"></span><input class="hios-control" id="flow-pass" readonly aria-label="Google 配对码"></label>
         <button class="hios-control" id="flow-cancel">取消配对</button>
       </div>
       <p id="flow-feedback" class="error" role="alert" hidden></p>
     </section>
     <section class="hios-panel" aria-labelledby="routes">
-      <h2 id="routes">账号与路由</h2>
-      <p class="detail">在画布 AI 生成中，选择「Flow页面 · 自动调度」分配给空闲账号，或选择账号备注指定路由。每个账号一次执行一个任务。</p>
-      <ul id="flow-accounts" aria-label="已配对账号"></ul>
+      <h2 id="routes">网站与路由</h2>
+      <p class="detail">在普通对话、LLM 或 AI 生成中选择网站，再选自动调度或指定账号。只在同一网站内调度，不跨站重试。</p>
+      <div class="site-list" id="flow-sites" aria-label="筛选网站"></div>
+      <ul id="flow-accounts"  aria-label="已配对账号"></ul>
     </section>
   </main>
 </body>

@@ -32,3 +32,11 @@ main { overflow-wrap: anywhere; }
   header div { flex-basis: 150px; }
   form button, #flow-folder, #flow-cancel { width: 100%; }
 }
+
+.site-list,.model-chips { display:flex;align-items:center;flex-wrap:wrap;gap:6px }
+.site-list {margin:16px 0 4px}
+.site-list button[aria-pressed=true] {color:var(--hios-accent);border-color:currentColor}
+.site-list button:disabled {opacity:.45}
+#flow-accounts li > div:first-child {flex:1 1 360px}
+.model-chips {margin:7px 0}
+.model-chips span {padding:2px 7px;border-radius:6px;background:color-mix(in srgb,var(--hios-text) 6%,transparent);font-size:12px}

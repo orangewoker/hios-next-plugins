@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
   "pluginId": "flow-page",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "files": [
     {
       "path": "README.md",
-      "size": 5440,
-      "sha256": "c7bbb332849fd16c4458bee7f38ee4993cafec6a065add96b0d08fcbaf824f59"
+      "size": 10180,
+      "sha256": "b0837ab047d3b0e5e26bd4962a3f4f88252ca1e005d2196de83806df1d46efc8"
     },
     {
       "path": "app/index.html",
-      "size": 2791,
-      "sha256": "80f20d89746deb4c81c57860e672c95dedbe8250c5b696e9f87fbce1aceaaaec"
+      "size": 3099,
+      "sha256": "372ff285c601d16210b971569e4c3f2dfc271600a1893fb296fc5cf2182a9ee4"
     },
     {
       "path": "app/settings.js",
-      "size": 4882,
-      "sha256": "09ed510d78726e2f6ae395ea362da7cf3b12aa4277936578415e7d217f1aba0d"
+      "size": 6460,
+      "sha256": "d260ad8e40561ec4a131ae781f5857b0efcc9a9b49892ae0ed4b5701f109f744"
     },
     {
       "path": "app/style.css",
-      "size": 1715,
-      "sha256": "dd27348d4d7ba4fded304ab1d3cd237685f4c10afb67dcc8ffb51174a09ee682"
+      "size": 2173,
+      "sha256": "fc5e6a1f0251ecfef41b589dad94d9eadfe720162a086cd51f280e9adeea34ed"
     },
     {
       "path": "assets/flow.svg",
-      "size": 552,
-      "sha256": "42839d35d823e45f0f1cfb8998044213157e22ca526d7414e9cf220cad7d3263"
+      "size": 389,
+      "sha256": "1b62dee1b301fcdb4e760b8fbec195fc5995299db1923c12c35f207b3b522697"
     },
     {
       "path": "chrome/flow.js",
@@ -35,28 +35,43 @@
     },
     {
       "path": "chrome/manifest.json",
-      "size": 1224,
-      "sha256": "99b9943f5d9bb5fe62e2c2731edd6f99dbac4f919930352767acb620094f7708"
+      "size": 1721,
+      "sha256": "d3b570884453887acb6201786bc83a927ad584e8cda12a73bad26d5f23af00ca"
     },
     {
       "path": "chrome/popup.html",
-      "size": 1770,
-      "sha256": "991dcdcdd67b687c985abf09545e3874c1b151d62d6593a2b59ebfa6782e057f"
+      "size": 2606,
+      "sha256": "5682678ea1a075686ccd696648e1e6bbc51570cc17e1bc7eb90dfa13d95df0f9"
     },
     {
       "path": "chrome/popup.js",
-      "size": 1785,
-      "sha256": "9f7e0bb555c619a8df33bcb3fc8415580882843c386e1c06b6e52b4f3efd2eac"
+      "size": 3994,
+      "sha256": "970d10508bcfdd3b194d46e163c2eb5d5d227b1ec06b6948f6c8dee2dba4fdff"
+    },
+    {
+      "path": "chrome/providers/common.js",
+      "size": 20635,
+      "sha256": "7bdcb68f5ab0d7d3563b95c62bc1d4d1a2a361c403a671dec46e0ae94a2d6459"
+    },
+    {
+      "path": "chrome/providers/gemini.js",
+      "size": 8406,
+      "sha256": "bd06edaae2b309917ed5463ffda2b4e93f8ef3836798f47214ab063d64b88811"
+    },
+    {
+      "path": "chrome/providers/studio.js",
+      "size": 8946,
+      "sha256": "69556440e71dfcb9b9d356ba7a19e7b330b148933a7eb9c273592bb99774d174"
     },
     {
       "path": "chrome/worker.js",
-      "size": 10500,
-      "sha256": "12076379a5a48b24d5c6950d60ff886f7925460566f346acc2b2813dc9b2f07e"
+      "size": 16155,
+      "sha256": "1595404bfaeb184cedd5b715f68dcf5d718208b68eb7b5b04254d30bf012ee5d"
     },
     {
       "path": "plugin.json",
-      "size": 618,
-      "sha256": "0592cd679fb6f5e6cddfe1994a89d25edf9013c625fc9680f563d017b938b3a2"
+      "size": 607,
+      "sha256": "3e5c51061d43c0080252081e766ff354f4ddc5b724ff0b8836234d747ee5f1e3"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -85,8 +100,8 @@
     },
     {
       "path": "versions.json",
-      "size": 665,
-      "sha256": "c386a834b3cd79001fb9e7d2b3f9209ceacd29b73d0171b3847132bebdca5c33"
+      "size": 1341,
+      "sha256": "2846eed0df9634f619a5172b804b99333e81a1b0c764346463253d20bf5178f9"
     }
   ]
 }

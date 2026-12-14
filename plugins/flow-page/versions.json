@@ -3,6 +3,16 @@
   "pluginId": "flow-page",
   "versions": [
     {
+      "version": "0.2.0",
+      "ref": "flow-page-v0.2.0",
+      "releasedAt": "2026-12-14",
+      "notes": [
+        "升级为「Google 页面」统一插件（保留 flow-page ID、旧扩展 ID 与已有 Flow 配对/画布路由），需配合 HIOS Next ≥ 5.3.2 与 Chrome 116+ 使用。",
+        "配套 Chrome MV3 扩展升级至 1.1.8，新增 Gemini 与 AI Studio 接入，同一 Chrome 个人资料可按网站独立连接并并行调度对话、生图与 Flow 任务。",
+        "支持 Gemini 原图原生下载无损回传、AI Studio Nano Banana 3 全参数（14 比例 / 1K-8K / 思考等级 / 背景 / 搜索）与本轮结果核对。"
+      ]
+    },
+    {
       "version": "0.1.0",
       "ref": "flow-page-v0.1.0",
       "releasedAt": "2026-12-13",

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "HIOS · Flow页面",
-  "version": "1.0.4",
-  "description": "将该 Chrome 个人资料中的专用 Google Flow 项目连接到本机 HIOS 画布。",
+  "name": "HIOS · Google 页面",
+  "version": "1.1.8",
+  "description": "将 Chrome 中的 Gemini、AI Studio 与 Flow 接入 HIOS，按网站独立调度对话、图片和视频任务。",
   "minimum_chrome_version": "116",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmQ6La575XqYBmsh0hs9TbODeZHqABwU3MDuD/p+zRUGpERqT/tDLm2gMlFz1c71hfXGAXxhzI0hu4Ro0JAysBS+RxusOfZQniFIZ9f8C4ChF4c/GQUQSTJaNejwtqENZejvrrKHapOhxKxVIH4kRra+rlbylGAbpyEx1RiPgc+hKSZLTP9MgoneLQPbCqkGRZQNtqK9WBVKMBfSVkORhVyEElLhdKuh/ISEskdvNYWJe2IpcwfXRzSKOm0ylhpIonm9hF2DO/OKJvJAyHgFSoLH+wjm6O5r2dSbSglGTKVhee46m88mZlZk8NnAvG9JdeksZ5ymrQWltamKqSUf4zQIDAQAB",
   "permissions": [
@@ -14,14 +14,16 @@
     "https://flow.google.com/*",
     "https://flow-content.google/*",
     "https://*.googleusercontent.com/*",
-    "https://storage.googleapis.com/*"
+    "https://storage.googleapis.com/*",
+    "https://gemini.google.com/*",
+    "https://aistudio.google.com/*"
   ],
   "background": {
     "service_worker": "worker.js"
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "连接 HIOS · Flow页面"
+    "default_title": "连接 HIOS · Google 页面"
   },
   "content_scripts": [
     {
@@ -30,6 +32,26 @@
       ],
       "js": [
         "flow.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "providers/common.js",
+        "providers/gemini.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://aistudio.google.com/*"
+      ],
+      "js": [
+        "providers/common.js",
+        "providers/studio.js"
       ],
       "run_at": "document_idle"
     }

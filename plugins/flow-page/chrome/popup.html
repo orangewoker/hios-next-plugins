@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>Flow页面 · HIOS</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Google 页面 · HIOS</title>
 <style>
 :root{color-scheme:light dark;font:13px/1.6 system-ui,sans-serif}
 body{width:304px;margin:0;padding:18px;color:light-dark(#14201c,#edf3ef);background:light-dark(#f7faf9,#161c1a)}
@@ -9,11 +9,23 @@ p{margin:8px 0 12px;opacity:.8}input,button{box-sizing:border-box;width:100%;bor
 input{border:1px solid #87938f77;margin:5px 0 9px;font:15px monospace;letter-spacing:1px}
 button{border:none;background:#126645;color:white;font-weight:600;cursor:pointer}button.secondary{color:inherit;background:#89928f22;margin:0 0 10px}
 button:disabled{opacity:.6;cursor:wait}output{display:block;margin-top:10px;overflow-wrap:anywhere}hr{border:0;border-top:1px solid #87938f44}
+#newChat{display:block;text-align:center;text-decoration:none;padding:9px;border-radius:10px;background:#126645;color:white;font-weight:600}
 </style></head><body>
-<header><strong>HIOS</strong><h1>Flow页面</h1></header>
-<div id="bound" hidden><p id="info"></p><button id="open" class="secondary">查看专用项目</button>
+<header><strong>HIOS</strong><h1>Google 页面</h1></header>
+<div id="bound" hidden><p id="info"></p><button id="open" class="secondary">查看专用网页</button>
 <button id="probe" class="secondary">连接自检（不生成）</button><hr></div>
-<p>每个 Chrome 个人资料绑定一个账号。请先打开单独的 Flow 项目，不要在任务运行时手动编辑。</p>
-<form><label>在 HIOS「应用 → Flow页面」获取配对码<input id="code" autofocus autocomplete="off" required pattern="[0-9a-fA-F]{16}" maxlength="16" placeholder="16 位配对码"></label>
-<button id="pair">将当前项目连接到 HIOS</button></form><output id="message" role="status"></output>
+<p>每个 Chrome 个人资料绑定一个账号。在专用 Flow 项目、Gemini 或 AI Studio 空白对话中连接。请勿手动编辑专用页。</p>
+<button id="accountCheck" class="secondary" hidden>检测当前账号（无需配对码）</button>
+<div id="blocked" hidden>
+<p id="reason"></p>
+<button id="resultCheck" class="secondary" hidden>核对本轮结果（不生成、不回传）</button>
+<button id="retry" hidden>重新检测当前页面</button>
+<div id="start">
+<a id="newChat" target="_blank" rel="noopener noreferrer">新标签页打开空白对话</a>
+<p>在新标签页确认账号，保持输入框为空，再点扩展图标配对。</p>
+</div>
+</div>
+<div id="connect" hidden>
+<button id="link" class="secondary" hidden>连接当前网站 / 刷新模型（无需配对码）</button><form><label>在 HIOS「应用 → Google 页面」获取配对码<input id="code" autofocus autocomplete="off" required pattern="[0-9a-fA-F]{16}" maxlength="16" placeholder="16 位配对码"></label>
+<button id="pair">将当前网站连接到 HIOS</button></form></div><output id="message" role="status"></output>
 <script src="popup.js"></script></body></html>

@@ -1,20 +1,44 @@
 // This worker is local to one Chrome profile. The server never sees Google credentials.
 const endpoint = 'http://127.0.0.1:47836/flow/v1';
-const projectOf = (url) => url?.match(/^(https:\/\/flow\.google\.com\/project\/[a-z0-9-]{6,90})\/?(?:[?#].*)?$/i)?.[1];
+const flowProject = (url) =>
+  url?.match(/^(https:\/\/flow\.google\.com\/project\/[a-z0-9-]{6,90})\/?(?:[?#].*)?$/i)?.[1];
+const sites = ['flow', 'gemini', 'studio'];
+const projectOf = (url) => {
+  // The bound document switches to /image while composing. Keep the same
+  // project and tab identity; the page still requires /app for initial pairing.
+  if (/^https:\/\/gemini\.google\.com\/(?:u\/\d+\/)?(?:app(?:\/[a-z0-9_-]+)?|image)\/?(?:[?#].*)?$/i.test(url))
+    return 'https://gemini.google.com/app';
+  if (/^https:\/\/aistudio\.google\.com\/(?:u\/\d+\/)?prompts\/[\w-]+\/?(?:[?#].*)?$/i.test(url))
+    return 'https://aistudio.google.com/prompts/new_chat';
+  return flowProject(url);
+};
+const siteOf = (url) =>
+  url?.startsWith('https://gemini.google.com/')
+    ? 'gemini'
+    : url?.startsWith('https://aistudio.google.com/')
+      ? 'studio'
+      : 'flow';
+const bindingKey = (site) => (site === 'flow' ? 'binding' : 'binding:' + site);
+const tabKey = (site) => (site === 'flow' ? 'tabId' : 'tabId:' + site);
 const secret = () =>
   Array.from(crypto.getRandomValues(new Uint8Array(32)), (x) => x.toString(16).padStart(2, '0')).join('');
 const local = chrome.storage.local;
 const session = chrome.storage.session;
-const read = async () => (await local.get('binding')).binding;
+const read = async (site) => (await local.get(bindingKey(site)))[bindingKey(site)];
+const all = async () => (await Promise.all(sites.map(read))).filter(Boolean);
+const status = {};
+const ticking = new Set();
 void local.setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' });
-let ticking = false,
-  pairing = false,
-  statusText = '等待连接';
+let pairing = false;
 const encoder = new TextEncoder();
 async function sign(key, message) {
-  const hmac = await crypto.subtle.importKey('raw', encoder.encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, [
-    'sign',
-  ]);
+  const hmac = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(key),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
   const bytes = await crypto.subtle.sign('HMAC', hmac, encoder.encode(message));
   return Array.from(new Uint8Array(bytes), (x) => x.toString(16).padStart(2, '0')).join('');
 }
@@ -46,30 +70,60 @@ async function bind(code) {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     const project = projectOf(tab?.url);
     if (tab?.incognito) throw Error('不支持无痕窗口，请在普通 Chrome 窗口中配对。');
-    if (!project) throw Error('请先在 Flow 首页点击「＋ 新建项目」或打开一个专用项目，进入编辑页后再配对。');
-    const probe = await chrome.tabs.sendMessage(tab.id, { action: 'inspect' }).catch(() => null);
-    if (!probe) throw Error('请刷新 Flow 项目页后再配对');
+    if (!project) throw Error('请进入 Gemini 或 AI Studio 新对话，或在 Flow 点击「＋ 新建项目」进入编辑页。');
+    const site = siteOf(project);
+    const probe = await sendToPage(tab, { action: 'inspect' }).catch(() => null);
+    if (!probe) throw Error('请刷新专用网页后再配对');
     if (probe.error) throw Error(probe.error);
     const profile = (await local.get('profile')).profile || crypto.randomUUID();
-    const seed = secret(),
-      pairKey = await sign(code, 'binding:' + seed);
-    const { id, name } = await request(
-      { profile, pairKey: code, project },
-      { action: 'pair', seed, identity: probe.identity, caps: probe.caps }
-    );
-    await local.set({ profile, binding: { profile, id, name, pairKey, project, identity: probe.identity } });
-    await session.set({ tabId: tab.id });
+    const seed = secret();
+    // Linking another tab is a popup-only operation authenticated by an existing
+    // binding. A content script never gets the profile secret or pairing code.
+    const payload = { seed, identity: probe.identity, caps: probe.caps };
+    let paired,
+      key = code;
+    if (code) {
+      paired = await request({ profile, pairKey: code, project }, { action: 'pair', ...payload });
+    } else {
+      const bindings = (await all()).filter((b) => b.identity === probe.identity);
+      if (!bindings.length) throw Error('请为当前 Google 账号获取配对码');
+      for (const anchor of bindings) {
+        try {
+          paired = await request(anchor, { action: 'link', target: project, ...payload });
+          key = anchor.pairKey;
+          break;
+        } catch (e) {
+          if (anchor === bindings.at(-1) || !/未配对/.test(e.message)) throw e;
+        }
+      }
+    }
+    const { id, name } = paired;
+    const pairKey = await sign(key, 'binding:' + seed);
+    await local.set({
+      profile,
+      [bindingKey(site)]: { profile, id, name, pairKey, project, identity: probe.identity },
+    });
+    await session.set({ [tabKey(site)]: tab.id });
     await chrome.alarms.create('reconnect', { periodInMinutes: 1 });
-    statusText = '已连接';
-    return { name, status: statusText };
+    status[site] = '已连接';
+    return { name, status: status[site], site, canLink: true };
   } finally {
     pairing = false;
   }
 }
 async function projectTab(binding, open = false) {
-  const { tabId } = await session.get('tabId');
+  const site = siteOf(binding.project),
+    key = tabKey(site);
+  const tabId = (await session.get(key))[key];
   let tab = tabId && (await chrome.tabs.get(tabId).catch(() => null));
-  if (projectOf(tab?.url) !== binding.project) {
+  if (projectOf(tab?.url) !== binding.project || tab?.incognito) {
+    if (site !== 'flow') {
+      // Never adopt an arbitrary conversation after a browser restart.
+      if (!open) return;
+      tab = await chrome.tabs.create({ url: binding.project, active: false });
+      await session.set({ [key]: tab.id });
+      return tab;
+    }
     // A restored Chrome session may give the project a new tab id. Reconnect
     // only to a unique match. In-flight jobs are pinned to their pageId.
     const matches = (await chrome.tabs.query({ url: 'https://flow.google.com/project/*' })).filter(
@@ -86,30 +140,51 @@ async function focus(tab) {
   await chrome.tabs.update(tab.id, { active: true });
 }
 const sendToPage = (tab, msg) => chrome.tabs.sendMessage(tab.id, msg, { frameId: 0 });
+async function preflight(tab) {
+  const project = projectOf(tab?.url);
+  if (!project || siteOf(project) === 'flow' || tab.incognito) return;
+  const result = await sendToPage(tab, { action: 'preflight' }).catch(() => null);
+  if (result?.ok) return;
+  if (result?.retry) return { reason: result.error };
+  if (!result?.error || result.error === '页面请求无效')
+    return { reason: '网页尚未连接新版扩展，请刷新后重新打开扩展。' };
+  // Use only the known new-chat URL and numeric account selector, never
+  // forward a conversation ID, prompt, or arbitrary query from a shared URL.
+  const current = new URL(tab.url);
+  const start = new URL(project);
+  const prefix = current.pathname.match(/^\/u\/\d+(?=\/)/)?.[0];
+  const account = current.searchParams.get('authuser');
+  if (prefix) start.pathname = prefix + start.pathname;
+  else if (/^\d+$/.test(account)) start.searchParams.set('authuser', account);
+  return { reason: result.error, startUrl: start.href };
+}
 async function probe(binding) {
   const tab = await projectTab(binding);
-  if (!tab || tab.status !== 'complete') throw Error('请打开专用项目并等页面加载完成');
+  if (!tab || tab.status !== 'complete') throw Error('请打开专用网页并等页面加载完成');
   const result = await sendToPage(tab, { action: 'probe', project: binding.project }).catch(() => null);
-  if (!result) throw Error('项目脚本未响应。请在 Flow 项目页按 F5 刷新后自检');
+  if (!result) throw Error('网页脚本未响应。请在专用网页按 F5 刷新后自检');
   if (result.error === '任务已结束或取消') throw Error('HIOS 尚不支持自检，请重启更新后的开发版');
   if (!result.ok) throw Error(result.error || '未收到 HIOS 的自检回复');
   if (result.paused) throw Error('通信正常，账号已暂停。请在 HIOS 中核对项目并重新配对');
   return { ok: true, online: result.online };
 }
 async function tick() {
-  if (ticking || pairing) return;
-  ticking = true;
+  await Promise.all(sites.map(poll));
+}
+async function poll(site) {
+  if (ticking.has(site) || pairing) return;
+  ticking.add(site);
   try {
-    const binding = await read();
+    const binding = await read(site);
     if (!binding) return;
     const tab = await projectTab(binding);
     if (!tab || tab.status !== 'complete') {
-      statusText = '请打开专用项目';
+      status[site] = '请打开专用网页';
       return;
     }
     const state = await sendToPage(tab, { action: 'state' }).catch(() => null);
     if (!state?.pageId || state.project !== binding.project || (!state.identity && !state.error)) {
-      statusText = '等待项目就绪，请刷新页面';
+      status[site] = '等待网页就绪，请刷新页面';
       return;
     }
     if (pairing) return;
@@ -118,14 +193,24 @@ async function tick() {
       identity: state.identity,
       pageId: state.pageId,
       running: state.running,
+      reset: state.reset,
       stage: state.stage,
       error: state.error,
       failedJob: state.failedJob,
       failure: state.failure,
       pause: state.pause,
     });
-    statusText = answer.paused ? '已暂停，请在 HIOS 检查' : state.running ? state.stage || '执行中'
-      : answer.job || answer.current ? '等待项目确认接单' : state.failure || '已连接';
+    status[site] = answer.paused
+      ? '已暂停，请在 HIOS 检查'
+      : state.running
+        ? state.stage || '执行中'
+        : answer.job || answer.current
+          ? '等待网页确认接单'
+          : state.failure || '已连接';
+    if (answer.reset && state.reset && !state.running && site !== 'flow') {
+      await sendToPage(tab, { action: 'reset', pageId: state.pageId });
+      return;
+    }
     if (answer.focus) await focus(tab).catch(() => {});
     if (state.running && state.running !== answer.current) {
       await sendToPage(tab, { action: 'stop', id: state.running }).catch(() => {});
@@ -135,7 +220,7 @@ async function tick() {
       // A lost reply is not a rejection: the page may already have accepted.
       // Let the host reconcile it on the next heartbeat, never replay a click.
       if (!ack && answer.job.pageId) {
-        statusText = '未收到页面回执，正在核对接单状态';
+        status[site] = '未收到页面回执，正在核对接单状态';
       } else if (!ack?.ok) {
         await request(binding, {
           action: 'fail',
@@ -146,9 +231,9 @@ async function tick() {
       }
     }
   } catch (e) {
-    statusText = e.message === 'Failed to fetch' ? '等待 HIOS 启动' : e.message;
+    status[site] = e.message === 'Failed to fetch' ? '等待 HIOS 启动' : e.message;
   } finally {
-    ticking = false;
+    ticking.delete(site);
   }
 }
 
@@ -203,33 +288,73 @@ async function download(binding, params) {
   return { ok: true };
 }
 async function handle(msg, sender) {
-  const binding = await read();
   if (sender.url === chrome.runtime.getURL('popup.html') && !sender.tab) {
-    if (msg.action === 'pair') return bind(msg.code);
+    if (msg.action === 'pair' || msg.action === 'link') return bind(msg.action === 'link' ? '' : msg.code);
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const site = siteOf(tab?.url);
+    const binding = await read(site);
+    if (msg.action === 'resultCheck') {
+      if (site !== 'studio' || !binding || tab.incognito || projectOf(tab.url) !== binding.project)
+        throw Error('请在已连接账号的 AI Studio 结果页核对');
+      const state = await sendToPage(tab, { action: 'state' });
+      if (!state?.identity || state.identity !== binding.identity || !state.pageId)
+        throw Error('未确认当前账号，请刷新结果页再试');
+      const result = await sendToPage(tab, { action: 'resultCheck', pageId: state.pageId, identity: state.identity });
+      if (!result?.sha256) throw Error(result?.error || '请刷新结果页再试');
+      return { summary: result.summary, sha256: result.sha256 };
+    }
+    if (msg.action === 'accountCheck' || msg.action === 'modelCheck') {
+      if (site === 'flow' || !projectOf(tab?.url) || tab?.incognito)
+        throw Error('请打开 Gemini 或 AI Studio 专用页');
+      const scan = msg.action === 'modelCheck';
+      const result = await sendToPage(tab, { action: scan ? 'inspect' : 'accountCheck' }).catch(() => null);
+      if (result?.error && result.error !== '页面请求无效') throw Error(result.error);
+      if (scan && result?.caps?.models?.length) return { ok: true, site, models: result.caps.models };
+      if (!result?.ok) throw Error('请在当前网页按 F5 刷新，再检测账号');
+      return { ok: true, site };
+    }
     if (msg.action === 'probe' && binding) return probe(binding);
     if (msg.action === 'open' && binding) await focus(await projectTab(binding, true));
-    return { name: binding?.name, status: statusText };
+    return {
+      name: binding?.name, status: status[site] || '等待连接', site, canLink: (await all()).length > 0,
+      blocked: msg.action === 'preflight' ? await preflight(tab) : undefined,
+    };
   }
+  const site = siteOf(sender.url);
+  const binding = await read(site),
+    key = tabKey(site);
   if (
     !binding ||
-    sender.tab?.id !== (await session.get('tabId')).tabId ||
+    !sender.tab ||
+    sender.tab.incognito ||
+    sender.tab.id !== (await session.get(key))[key] ||
     sender.frameId !== 0 ||
     projectOf(sender.url) !== binding.project ||
-    !['accept', 'probe', 'commit', 'ref', 'chunk', 'complete', 'fail', 'media'].includes(msg.action)
+    !['accept', 'probe', 'commit', 'ref', 'chunk', 'complete', 'fail', 'media', 'text',
+      'originalStart', 'originalPoll'].includes(msg.action)
   )
-    throw Error('非绑定的 Flow 项目');
+    throw Error('非绑定的专用页面');
+  if (
+    site !== 'flow' &&
+    msg.action === 'media' &&
+    (msg.original || !/^https:\/\/([\w-]+\.)+googleusercontent\.com\//.test(msg.url))
+  )
+    throw Error('不支持的图片来源');
   if (msg.action === 'media') return download(binding, msg);
   return request(binding, msg);
 }
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   handle(msg, sender).then(reply, (e) =>
-    reply({ error: e.message === 'Failed to fetch' ? '无法连接本机 HIOS，请检查「Flow页面」插件是否已启用' : e.message })
+    reply({
+      error:
+        e.message === 'Failed to fetch' ? '无法连接本机 HIOS，请检查「Google 页面」插件是否已启用' : e.message,
+    })
   );
   return true;
 });
 chrome.alarms.onAlarm.addListener(() => void tick());
 chrome.runtime.onStartup.addListener(async () => {
-  if (await read()) await chrome.alarms.create('reconnect', { periodInMinutes: 1 });
+  if ((await all()).length) await chrome.alarms.create('reconnect', { periodInMinutes: 1 });
   void tick();
 });
 setInterval(tick, 2500);
