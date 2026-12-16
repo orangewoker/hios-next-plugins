@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "modeling-3d",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "files": [
     {
       "path": "README.md",
@@ -35,8 +35,8 @@
     },
     {
       "path": "plugin.json",
-      "size": 1102,
-      "sha256": "4e562280a5222060502c826c07bcb435a0283f4b929d0a8712b7a63396bbecbb"
+      "size": 1484,
+      "sha256": "629b5d50d41691ad40bb40cc0eb8ed1cc55f0c9fec9891bf73f01f6fbf4b3737"
     },
     {
       "path": "runtime/app.js",
@@ -45,8 +45,8 @@
     },
     {
       "path": "runtime/index.html",
-      "size": 4181,
-      "sha256": "1bbff16be09e6e81d595614bf9b27b512a79d027a068ecd2d862d34dbdff6b35"
+      "size": 4168,
+      "sha256": "e13952f2adcb39d3c7bf066e52de5b787019cf40ccc310427f2065a5df231211"
     },
     {
       "path": "runtime/style.css",
@@ -70,13 +70,13 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1955,
-      "sha256": "b7da30027621e59ad492c0041bbafe868c845b6edcb320d9735aa30f2a70743f"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2256,
-      "sha256": "f81779e54b954ed8676022f3e13dd5dafda386db7fae08879b3985f3f08787ba"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "skills/modeling-3d/SKILL.md",
@@ -85,8 +85,8 @@
     },
     {
       "path": "versions.json",
-      "size": 2023,
-      "sha256": "683d2222eed8a3a722359bf41703348fa7589c0c25a0b58ce816c46cb8ee55c7"
+      "size": 2357,
+      "sha256": "71c087776fbb82a46928f1cfa464a5890ea210b63668458a009c63b548e3595d"
     }
   ]
 }

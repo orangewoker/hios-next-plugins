@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "photocraft",
-  "version": "0.5.9",
+  "version": "0.5.10",
   "files": [
     {
       "path": "ATTRIBUTION.md",
@@ -80,8 +80,8 @@
     },
     {
       "path": "app/index.html",
-      "size": 4779,
-      "sha256": "f1ffa9d58ae1ce671a9d4d8f853831f325c01e3bd5a3e00812ed53c49cdf3bc6"
+      "size": 4761,
+      "sha256": "78278cf8fac5152fbc067d3bab335d2e3f5c967f7c05fc2cefa3c078e358b098"
     },
     {
       "path": "assets/icon.svg",
@@ -125,13 +125,13 @@
     },
     {
       "path": "plugin.json",
-      "size": 1937,
-      "sha256": "913dce219f3dc4821998abec9eb1ca0e8968f9f6a75b08e4dcd3652e8adef06b"
+      "size": 1938,
+      "sha256": "2b0045ae3efd48e4f3c5cbd2365eb8c2a9cda49e7b1a51d90c10d9924286920a"
     },
     {
       "path": "runtime/index.html",
-      "size": 4783,
-      "sha256": "b64817fe40f666a087582147ea09555e6c412aef28054a67a25e2afe3bd4eb41"
+      "size": 4765,
+      "sha256": "431be771351d9b92dd5b9c698e9b9dfa359831d7f6993bea1b4aa58b076f121d"
     },
     {
       "path": "runtime/style.css",
@@ -140,8 +140,8 @@
     },
     {
       "path": "runtime/theme.css",
-      "size": 2043,
-      "sha256": "93939d3f5d8df80a4516d5694e0e71d91a12d7ace196abe3a907bcc1389a4d62"
+      "size": 2071,
+      "sha256": "b032d728ad0e17cc319880fee1ed3e7df1eec90e96838fdb994b359e6489b24f"
     },
     {
       "path": "select-menu.js",
@@ -170,13 +170,13 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1955,
-      "sha256": "b7da30027621e59ad492c0041bbafe868c845b6edcb320d9735aa30f2a70743f"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2256,
-      "sha256": "f81779e54b954ed8676022f3e13dd5dafda386db7fae08879b3985f3f08787ba"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "vendor/LICENSE-ag-psd",
@@ -195,8 +195,8 @@
     },
     {
       "path": "versions.json",
-      "size": 6611,
-      "sha256": "9340c0e4f19a65c515d33502e64001eb21bae16f53f5582897840414592e372e"
+      "size": 6984,
+      "sha256": "14617a66585571b1f5c97ccbc5621b8dd61ef81a0ea5d309ee696d746ae4777a"
     },
     {
       "path": "web/build.json",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "compute-cloud",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "files": [
     {
       "path": "README.md",
@@ -10,8 +10,8 @@
     },
     {
       "path": "app/app.js",
-      "size": 32297,
-      "sha256": "462a0434be1740f01f6b7c6997110c5ebc95a09c840e1de594699d67cba0f6b4"
+      "size": 32375,
+      "sha256": "b9e1984115e1637b7558af160473b5bd92869455d40fcb282fd31b330c10ef33"
     },
     {
       "path": "app/index.html",
@@ -20,8 +20,8 @@
     },
     {
       "path": "app/style.css",
-      "size": 14492,
-      "sha256": "8064be72fc5fa806992ff178fa442110917c8621b25e919dd24466e38aaea049"
+      "size": 14606,
+      "sha256": "b7678d126fb3cf8c09e5585ae90be523457e18d3bcd15867c3e72615dfb5d2fd"
     },
     {
       "path": "assets/icon.svg",
@@ -31,7 +31,7 @@
     {
       "path": "plugin.json",
       "size": 1347,
-      "sha256": "415d1913c53037f6760eb13f56a2ba8b6e296ca00c9e23da3f96955e54ae7548"
+      "sha256": "930f52f85e362a3870c691484d58174a87c7cd60d92293ab1696c722dea97d95"
     },
     {
       "path": "shared/client.js",
@@ -45,8 +45,8 @@
     },
     {
       "path": "shared/hios-adapter.css",
-      "size": 1201,
-      "sha256": "6c54a493f6866a4694656d149234eb8f87799371dc4ceaae6626a2e9e01bfbe7"
+      "size": 1797,
+      "sha256": "d9d4a86891f1d617dbaa01355bbdd3d1afd75c5928bc72603ae6e6f20da95eb4"
     },
     {
       "path": "shared/hios-glass.css",
@@ -60,13 +60,13 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1955,
-      "sha256": "b7da30027621e59ad492c0041bbafe868c845b6edcb320d9735aa30f2a70743f"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2256,
-      "sha256": "f81779e54b954ed8676022f3e13dd5dafda386db7fae08879b3985f3f08787ba"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "shared/storage.js",
@@ -85,8 +85,8 @@
     },
     {
       "path": "versions.json",
-      "size": 2608,
-      "sha256": "8f4aa7319ef720086da3b27315f04e854f86ea8973b2f76819abdfc072c0c04f"
+      "size": 2958,
+      "sha256": "34b3f177461de18018b0416951d7b9112bbc048b908ac64cbab1338342c68e39"
     }
   ]
 }

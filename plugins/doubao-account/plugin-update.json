@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "doubao-account",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "files": [
     {
       "path": "README.md",
@@ -15,8 +15,8 @@
     },
     {
       "path": "plugin.json",
-      "size": 670,
-      "sha256": "c3645d049ed410a220559fbf3689a26693a86be1e3beacf5007d9f01b9a4b833"
+      "size": 678,
+      "sha256": "e6da66937fda0baa871db40bfcd56db971ae6ce9ac3ef1c3d0a2629d3d271ffc"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -35,18 +35,18 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1566,
-      "sha256": "02cf5c72c5cbc6790f6311abd0c1c722fda7e9e43bdb81ec0b76fde57e7abc96"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2097,
-      "sha256": "2c05c2fdd187a931216caef345cabacf370585bc60442599fdaf6fd4077072a8"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "versions.json",
-      "size": 501,
-      "sha256": "e278b408f9079c746f7e629654e75b4c21d2a1715430a5d5f80b038bca2d1908"
+      "size": 760,
+      "sha256": "66a1fc04e4e474fde0439c3a0bcde726c96cbf1bc5c3322800f24af2c4c4bd79"
     }
   ]
 }

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>DLSS 5 图片增强</title>
   <style>
-    :root { color-scheme:light; --bg:#edf2f6; --surface:#f8fafc; --muted:#e8eef3; --control:#e7edf2; --text:#253143; --text-2:#5f6c7e; --border:#cbd6df; --accent:#5768f2; }
-    :root[data-theme="dark"] { color-scheme:dark; --bg:#18212c; --surface:#202c39; --muted:#17212b; --control:#253240; --text:#edf3f8; --text-2:#b6c1cd; --border:#344352; --accent:#5768f2; }
+    :root { color-scheme:light; --bg:var(--hios-background,#f5f6f8); --surface:var(--hios-surface,#ffffff); --muted:var(--hios-muted,#f0f1f4); --control:var(--hios-control,#f1f2f5); --text:var(--hios-text,#1d1d1f); --text-2:var(--hios-text-secondary,#5f646d); --border:var(--hios-border,#dfe1e6); --accent:var(--hios-accent,#007aff); }
+    :root[data-theme="dark"] { color-scheme:dark; --bg:var(--hios-background,#1c1d20); --surface:var(--hios-surface,#26272b); --muted:var(--hios-muted,#202124); --control:var(--hios-control,#2b2d31); --text:var(--hios-text,#eeeeee); --text-2:var(--hios-text-secondary,#a6aab3); --border:var(--hios-border,#3a3c42); --accent:var(--hios-accent,#007aff); }
     * { box-sizing:border-box; }
     html, body { width:100%; height:100%; margin:0; }
     body { color:var(--text); background:var(--bg); font:13px/1.55 system-ui,"Microsoft YaHei",sans-serif; }
@@ -30,7 +30,7 @@
     .preview-grid figure { margin:0; min-width:0; }
     .preview-grid figcaption { margin-bottom:6px; color:var(--text-2); }
     .preview-grid[hidden] { display:none; }
-    button { padding:9px 14px; border:1px solid transparent; border-radius:8px; background:var(--accent); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+    button { padding:9px 14px; border:1px solid transparent; border-radius:8px; background:var(--accent); color:var(--hios-accent-contrast,#fff); font:inherit; font-weight:600; cursor:pointer; }
     button:hover:not(:disabled) { filter:brightness(1.06); }
     button:disabled { opacity:.48; cursor:not-allowed; }
     button.ghost { color:var(--text); background:var(--control); border-color:var(--border); }

@@ -3,6 +3,15 @@
   "pluginId": "pdf-dwg-viewer",
   "versions": [
     {
+      "version": "0.1.7",
+      "ref": "pdf-dwg-viewer-v0.1.7",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "补齐工具栏、状态栏、空状态与格式徽章的深浅色宿主主题适配器规则并同步统一主题 SDK。",
+        "配合主程序移除文件插件外层 nodrag 拦截，支持在文档预览空白区拖拽移动节点。"
+      ]
+    },
+    {
       "version": "0.1.6",
       "ref": "pdf-dwg-viewer-v0.1.6",
       "releasedAt": "2026-11-03",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "model-gallery",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "files": [
     {
       "path": "README.md",
@@ -51,7 +51,7 @@
     {
       "path": "plugin.json",
       "size": 1613,
-      "sha256": "7b738f57f9ed35907e27171a0991905347d6a59d81f6484135eab4ee4f475fb9"
+      "sha256": "ee9b20ac986263ad3235abed26c77e3665ac25851760462ddba5e10b648c9bdd"
     },
     {
       "path": "runtime/gallery-core.mjs",
@@ -105,18 +105,18 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1955,
-      "sha256": "b7da30027621e59ad492c0041bbafe868c845b6edcb320d9735aa30f2a70743f"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2256,
-      "sha256": "f81779e54b954ed8676022f3e13dd5dafda386db7fae08879b3985f3f08787ba"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "versions.json",
-      "size": 2341,
-      "sha256": "042eb4c87dc2dd79a00368e2db0469de52249409200629bb49a71f1fde0d3fe5"
+      "size": 2599,
+      "sha256": "ba7cf5c9ab31410e3693268ee2b4b4b610e97418c0043caa26be72ca56f6abc3"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "watermark-master",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "files": [
     {
       "path": "README.md",
@@ -31,12 +31,12 @@
     {
       "path": "plugin.json",
       "size": 1934,
-      "sha256": "e5e470f0d9b46ec1dc22b73b10022fead1503a12b92973506148d27c5e287a49"
+      "sha256": "eb84f9f3efc5c85440c376da12b79a17410d77eb9bfe624332737176914ab55e"
     },
     {
       "path": "runtime/index.html",
-      "size": 37138,
-      "sha256": "d4ec5f9fce8d94e6f35153ee7a5c3314b3f66bdcf4142ed4cbe90f408be1550b"
+      "size": 37713,
+      "sha256": "c1a31cf2bba3e2cd95eb2f51a4c02c4b223682c6ef1237d2681c84e854221f65"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -55,18 +55,18 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1955,
-      "sha256": "b7da30027621e59ad492c0041bbafe868c845b6edcb320d9735aa30f2a70743f"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2256,
-      "sha256": "f81779e54b954ed8676022f3e13dd5dafda386db7fae08879b3985f3f08787ba"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "versions.json",
-      "size": 4712,
-      "sha256": "f32ea28fc303b435ea2a0f0ce88d77c7d104306608dc995d9ed6b6691b3cdae0"
+      "size": 5299,
+      "sha256": "0bf311109c07d0e0f3b1b37f5086d75c6581395b3f27ca3b4e676f4946616b73"
     }
   ]
 }

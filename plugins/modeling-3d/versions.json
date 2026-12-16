@@ -3,6 +3,15 @@
   "pluginId": "modeling-3d",
   "versions": [
     {
+      "version": "0.3.9",
+      "ref": "modeling-3d-v0.3.9",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "移除参考区容器多余 tabindex，避免拦截画布节点空白区拖拽移动。",
+        "同步最新统一插件主题 SDK，适配中性暗色默认表面与细滚动条样式。"
+      ]
+    },
+    {
       "version": "0.3.8",
       "ref": "modeling-3d-v0.3.8",
       "releasedAt": "2026-11-26",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "barcode-studio",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "files": [
     {
       "path": ".gitignore",
@@ -26,7 +26,7 @@
     {
       "path": "plugin.json",
       "size": 1352,
-      "sha256": "b5ab0deff558813eba63462443f2319653a142de3f8d59641e1bb4df5d58b2ba"
+      "sha256": "9372721732161b321d9cd99adfc366ee07bca4d4615b7be379981392fc1086d1"
     },
     {
       "path": "provenance.json",
@@ -65,13 +65,13 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1955,
-      "sha256": "b7da30027621e59ad492c0041bbafe868c845b6edcb320d9735aa30f2a70743f"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2256,
-      "sha256": "f81779e54b954ed8676022f3e13dd5dafda386db7fae08879b3985f3f08787ba"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "source/index.html",
@@ -145,8 +145,8 @@
     },
     {
       "path": "versions.json",
-      "size": 1951,
-      "sha256": "d9e8fefc3753aaac65d795743e580a00453b088edcf1b685e072635a19116476"
+      "size": 2210,
+      "sha256": "e050ff1e54d058e9433cb59c8eb8586ac72e673a38ff5e15e3fd1d6b6ee3f414"
     }
   ]
 }

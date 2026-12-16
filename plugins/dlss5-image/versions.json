@@ -3,6 +3,15 @@
   "pluginId": "dlss5-image",
   "versions": [
     {
+      "version": "0.1.10",
+      "ref": "dlss5-image-v0.1.10",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "移除固定浅色声明与冷蓝灰/紫色残余配色，统一对齐宿主主题令牌。",
+        "补齐画布节点实时主题切换（theme 消息）监听并同步统一主题 SDK。"
+      ]
+    },
+    {
       "version": "0.1.9",
       "ref": "dlss5-image-v0.1.9",
       "releasedAt": "2026-11-03",

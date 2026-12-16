@@ -214,6 +214,8 @@ window.addEventListener('message', event => {
   if (msg.type === 'init') {
     if (msg.payload?.theme?.mode) document.documentElement.dataset.theme = msg.payload.theme.mode;
     if (!initialized) { initialized = true; store.connectHostStorage(msg.payload?.state, storage => post('state', { state: { storage } })); config = store.loadConfig(); renderCatalog(); renderForm(); renderSettings(); renderTasks(); }
+  } else if (msg.type === 'theme') {
+    if (msg.payload?.theme?.mode) document.documentElement.dataset.theme = msg.payload.theme.mode;
   } else if (msg.type === 'application-workflow-request') void bridgeRequest(msg.payload || {});
 });
 store.watch(() => { config = store.loadConfig(); renderCatalog(); renderTasks(); });

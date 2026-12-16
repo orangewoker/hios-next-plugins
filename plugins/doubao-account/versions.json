@@ -3,6 +3,14 @@
   "pluginId": "doubao-account",
   "versions": [
     {
+      "version": "0.8.1",
+      "ref": "doubao-account-v0.8.1",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "在 sdk/plugin-ui/adapters.json 中补齐 doubao-account 主题适配器登记，同步统一插件主题 SDK。"
+      ]
+    },
+    {
       "version": "0.8.0",
       "ref": "doubao-account-v0.8.0",
       "releasedAt": "2026-11-26",

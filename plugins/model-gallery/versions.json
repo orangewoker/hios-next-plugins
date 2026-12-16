@@ -3,6 +3,14 @@
   "pluginId": "model-gallery",
   "versions": [
     {
+      "version": "0.3.7",
+      "ref": "model-gallery-v0.3.7",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "同步最新统一插件主题 SDK，适配中性暗色默认表面、实时主题令牌与细滚动条样式。"
+      ]
+    },
+    {
       "version": "0.3.6",
       "ref": "model-gallery-v0.3.6",
       "releasedAt": "2026-11-12",

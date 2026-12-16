@@ -3,6 +3,15 @@
   "pluginId": "sketchup-studio",
   "versions": [
     {
+      "version": "0.1.5",
+      "ref": "sketchup-studio-v0.1.5",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "移除参考区容器多余 tabindex，避免拦截画布节点空白区拖拽移动。",
+        "补齐 adapters.json 主题适配器登记、透明底图棋盘格深浅色适配并同步统一主题 SDK。"
+      ]
+    },
+    {
       "version": "0.1.4",
       "ref": "sketchup-studio-v0.1.4",
       "releasedAt": "2026-11-26",

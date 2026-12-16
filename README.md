@@ -6,31 +6,31 @@ HIOS Next 官方与社区插件统一仓库。每个插件独立放在 `plugins/
 
 | 插件 | 版本 | 安装 URL |
 | --- | --- | --- |
-| Codex CLI（应用 + AI 路由 + DSH 联动） | 0.1.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/codex-cli`（需 HIOS Next ≥ 5.3.1；复用本机 Codex CLI 登录态将对话与看图模型接入 AI 路由与 DSH，支持按需开启 Fast 加速，无需填写 API Key） |
-| Google 页面（应用 + Chrome 扩展多站调度） | 0.2.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/flow-page`（需 HIOS Next ≥ 5.3.2 与 Chrome 116+；通过配套 Chrome MV3 扩展 1.1.8 将 Gemini、AI Studio 与 Flow 接入 HIOS，按网站独立调度对话、生图和视频任务，保留旧版 Flow 配对记录与画布路由） |
-| Sculta 3D（应用 + 画布节点 + DSH 技能） | 0.2.1 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/sculta-3d`（【开源免费 · GPL-3.0-or-later】基于 `wrong-nebula/sculta` 与 `bbylw/sculta-cn` 构建，由用户按需自行选择安装，严禁用于商业售卖获利；离线参数化 CAD / 机械零件建模与工程蓝图，接入 DSH 原生模型与实时思考过程展示，写实/奇幻概念图转高模建议使用混元 3D） |
-| SketchUp 建模（画布节点） | 0.1.4 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/sketchup-studio`（DSH 驱动本机多版本 SketchUp 建模与修改，支持材质/纯白模/线框+阴影底图与 3D 模型文件节点输出） |
-| 网页账号代理 | 0.8.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/doubao-account`（需 HIOS Next ≥ 4.8.6；支持 Muse、Gemini 与 Google Flow 网页账号接入 AI 路由） |
-| 随机组合提示词 | 0.1.2 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/random-prompt-composer`（七类共2100条标签；默认折叠、主题下拉菜单、锁定、种子复现、LLM深化系统提示词） |
-| 3D 建模 | 0.3.8 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/modeling-3d`（需 HIOS Next ≥ 4.2.8；DSH + 本机 Blender，参考图建模与主题工作台，无 AI 权重下载） |
-| 调色（应用 + 画布节点） | 0.3.2 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/color-grade`（本地 AI 多人五官、磨皮、液化、参考图追色与景深；内置离线模型） |
-| Breeze TTS 语音工坊（应用 + 画布节点） | 0.2.5 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/breeze-tts`（需 HIOS Next ≥ 3.8.8；本机 Q8_0 或局域网远程连接，模型另行下载） |
-| 模特（人物 / 服装 / 姿势参考图库） | 0.3.6 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/model-gallery`（需 HIOS ≥ 3.8.1；插件与素材独立下载，已有图库直接复用） |
-| 效果控制器（画布提示词节点） | 1.0.4 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/effect-controller`（本地生成提示词；已验证 HIOS Next 3.6.6，无需额外主程序更新） |
-| DX Cut 视频剪辑（应用 + 画布节点） | 0.2.7 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/dx-cut`（Windows x64，需 HIOS Next ≥ 3.6.2；设置中可选择 Gitee 国内渠道） |
-| 条形码工作室（应用 + 画布节点） | 0.1.5 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/barcode-studio` |
-| 3D 导演台 | 0.1.12 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/director3d`（DSH 与完整功能需要包含导演台 DSH 桥接的新版 HIOS） |
-| PhotoCraft 图像编辑器 | 0.5.6 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/photocraft`（需支持 `file-store` 和 `ai-request` 协议的 HIOS Next 主程序更新） |
-| DLSS 5 图片增强 | 0.1.8 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/dlss5-image`（需 HIOS Next 桌面版 ≥ 2.6.3） |
-| 图片对比 | 0.3.11 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/image-compare` |
-| 拼图 | 0.2.6 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/puzzle-grid` |
-| AI 提示词库 | 0.3.3 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/ai-prompt-library` |
-| K2 人像提示词生成器 | 0.2.14 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/k2-prompt-generator` |
-| 算力云 | 0.2.6 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/compute-cloud` |
-| 晨羽智云 | 0.1.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/chenyu-cloud`（复用应用工作流通道；含 SeedVR2 放大、Qwen 图像编辑及版本列表，无需升级当前 4.6.5 本体） |
-| 混元3D | 0.2.5 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/hunyuan-3d` |
-| 水印大师 | 0.1.9 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/watermark-master` |
-| 浏览器 | 0.3.3 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/web-browser`（图片解析修复需配合包含该修复的 Tauri 开发版） |
+| Codex CLI（应用 + AI 路由 + DSH 联动） | 0.1.1 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/codex-cli`（需 HIOS Next ≥ 5.3.1；复用本机 Codex CLI 登录态将对话与看图模型接入 AI 路由与 DSH，支持按需开启 Fast 加速，无需填写 API Key） |
+| Google 页面（应用 + Chrome 扩展多站调度） | 0.2.1 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/flow-page`（需 HIOS Next ≥ 5.3.2 与 Chrome 116+；通过配套 Chrome MV3 扩展 1.1.8 将 Gemini、AI Studio 与 Flow 接入 HIOS，按网站独立调度对话、生图和视频任务，保留旧版 Flow 配对记录与画布路由） |
+| Sculta 3D（应用 + 画布节点 + DSH 技能） | 0.2.2 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/sculta-3d`（【开源免费 · GPL-3.0-or-later】基于 `wrong-nebula/sculta` 与 `bbylw/sculta-cn` 构建，由用户按需自行选择安装，严禁用于商业售卖获利；离线参数化 CAD / 机械零件建模与工程蓝图，接入 DSH 原生模型与实时思考过程展示，写实/奇幻概念图转高模建议使用混元 3D） |
+| SketchUp 建模（画布节点） | 0.1.5 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/sketchup-studio`（DSH 驱动本机多版本 SketchUp 建模与修改，支持材质/纯白模/线框+阴影底图与 3D 模型文件节点输出） |
+| 网页账号代理 | 0.8.1 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/doubao-account`（需 HIOS Next ≥ 4.8.6；支持 Muse、Gemini 与 Google Flow 网页账号接入 AI 路由） |
+| 随机组合提示词 | 0.1.3 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/random-prompt-composer`（七类共2100条标签；默认折叠、主题下拉菜单、锁定、种子复现、LLM深化系统提示词） |
+| 3D 建模 | 0.3.9 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/modeling-3d`（需 HIOS Next ≥ 4.2.8；DSH + 本机 Blender，参考图建模与主题工作台，无 AI 权重下载） |
+| 调色（应用 + 画布节点） | 0.3.4 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/color-grade`（本地 AI 多人五官、磨皮、液化、参考图追色与景深；内置离线模型） |
+| Breeze TTS 语音工坊（应用 + 画布节点） | 0.2.7 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/breeze-tts`（需 HIOS Next ≥ 3.8.8；本机 Q8_0 或局域网远程连接，模型另行下载） |
+| 模特（人物 / 服装 / 姿势参考图库） | 0.3.7 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/model-gallery`（需 HIOS ≥ 3.8.1；插件与素材独立下载，已有图库直接复用） |
+| 效果控制器（画布提示词节点） | 1.0.6 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/effect-controller`（本地生成提示词；已验证 HIOS Next 3.6.6，无需额外主程序更新） |
+| DX Cut 视频剪辑（应用 + 画布节点） | 0.2.9 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/dx-cut`（Windows x64，需 HIOS Next ≥ 3.6.2；设置中可选择 Gitee 国内渠道） |
+| 条形码工作室（应用 + 画布节点） | 0.1.7 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/barcode-studio` |
+| 3D 导演台 | 0.1.17 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/director3d`（DSH 与完整功能需要包含导演台 DSH 桥接的新版 HIOS） |
+| PhotoCraft 图像编辑器 | 0.5.10 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/photocraft`（需支持 `file-store` 和 `ai-request` 协议的 HIOS Next 主程序更新） |
+| DLSS 5 图片增强 | 0.1.10 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/dlss5-image`（需 HIOS Next 桌面版 ≥ 2.6.3） |
+| 图片对比 | 0.3.14 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/image-compare` |
+| 拼图 | 0.2.12 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/puzzle-grid` |
+| AI 提示词库 | 0.3.5 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/ai-prompt-library` |
+| K2 人像提示词生成器 | 0.2.18 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/k2-prompt-generator` |
+| 算力云 | 0.2.9 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/compute-cloud` |
+| 晨羽智云 | 0.1.3 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/chenyu-cloud`（复用应用工作流通道；含 SeedVR2 放大、Qwen 图像编辑及版本列表，无需升级当前 4.6.5 本体） |
+| 混元3D | 0.3.3 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/hunyuan-3d` |
+| 水印大师 | 0.1.16 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/watermark-master` |
+| 浏览器 | 0.3.5 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/web-browser`（图片解析修复需配合包含该修复的 Tauri 开发版） |
 
 在 HIOS Next 的“插件管理 → 安装插件”中粘贴对应 URL。安装后插件默认激活；插件管理保留仓库来源，可从同一地址检查更新。
 
@@ -61,7 +61,7 @@ plugins/
 
 | 主题 | 版本 | 安装 URL |
 | --- | --- | --- |
-| 条形码工作室（应用 + 画布节点） | 0.1.5 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/barcode-studio` |
+| 条形码工作室（应用 + 画布节点） | 0.1.7 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/barcode-studio` |
 | 夏日晴空 | 1.0.1 | `https://github.com/orangewoker/hios-next-plugins/tree/main/themes/summer-breeze` |
 | iOS 26 Liquid Glass | 1.0.1 | `https://github.com/orangewoker/hios-next-plugins/tree/main/themes/ios26-liquid-glass` |
 

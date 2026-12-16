@@ -3,6 +3,14 @@
   "pluginId": "director3d",
   "versions": [
     {
+      "version": "0.1.17",
+      "ref": "director3d-v0.1.17",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "优化画布节点表面边界与主题适配器并同步统一主题 SDK，配合主程序支持面板空白区直接拖拽节点。"
+      ]
+    },
+    {
       "version": "0.1.16",
       "ref": "director3d-v0.1.16",
       "releasedAt": "2026-11-03",

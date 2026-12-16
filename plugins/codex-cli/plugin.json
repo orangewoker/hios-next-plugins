@@ -2,10 +2,13 @@
   "schemaVersion": 2,
   "id": "codex-cli",
   "name": "Codex CLI",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "使用本机 Codex CLI 的登录状态，将对话和看图模型接入 AI 路由，按需开启 Fast 加速。",
   "author": "HIOS Next",
-  "permissions": ["process", "network"],
+  "permissions": [
+    "process",
+    "network"
+  ],
   "contributes": {
     "apps": [
       {

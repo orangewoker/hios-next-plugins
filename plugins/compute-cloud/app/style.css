@@ -83,7 +83,7 @@ input:focus, textarea:focus, select:focus { border-color: color-mix(in srgb, var
 .sticky-actions { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
 button { border: 0; border-radius: 10px; cursor: pointer; }
 button:disabled { opacity: .48; cursor: default; }
-.primary-button { min-height: 38px; padding: 0 17px; color: white; background: linear-gradient(135deg, var(--accent), #6977f4 55%, var(--accent-2)); box-shadow: 0 8px 18px rgba(80, 96, 225, .2); font-weight: 700; }
+.primary-button { min-height: 38px; padding: 0 17px; color: var(--hios-accent-contrast, #fff); background: var(--accent); box-shadow: none; font-weight: 700; }
 .soft-button, .ghost-button { min-height: 38px; padding: 0 14px; background: var(--muted); border: 1px solid var(--border); }
 .ghost-button { background: transparent; }
 .text-button { padding: 8px 4px; color: var(--accent); background: transparent; }
@@ -92,9 +92,9 @@ button:disabled { opacity: .48; cursor: default; }
 .result-panel header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
 .result-panel h2 { margin: 4px 0 0; font-size: 18px; }
 .status-pill { padding: 6px 9px; color: var(--text-2); background: var(--muted); border-radius: 999px; font-size: 10px; }
-.status-pill.running { color: #a56b05; background: #fff4cf; }
-.status-pill.success { color: var(--positive); background: #e5f7ed; }
-.status-pill.failed { color: var(--negative); background: #ffeaed; }
+.status-pill.running { color: var(--hios-warning, #b7791f); background: color-mix(in srgb, var(--hios-warning, #d99a26) 16%, transparent); }
+.status-pill.success { color: var(--positive); background: color-mix(in srgb, var(--positive) 16%, transparent); }
+.status-pill.failed { color: var(--negative); background: color-mix(in srgb, var(--negative) 16%, transparent); }
 .progress-card { margin-bottom: 15px; padding: 13px; background: var(--muted); border-radius: 12px; }
 .progress-card > div:first-child { display: flex; justify-content: space-between; font-size: 11px; }
 .progress-card code { display: block; margin-top: 8px; color: var(--text-2); font-size: 9px; word-break: break-all; }

@@ -195,9 +195,9 @@
   <div class="meta" id="meta"></div>
       <div id="selfcheck"></div>
       <div class="tip"><b>K2 使用提示：</b>建议竖构图 <b>3:4</b> 或 <b>2:3</b>；粘贴时只复制提示词正文，自检行与分隔线不要粘进 K2，避免污染出图。</div>
-            <details style="margin-top:14px;border:1px dashed #c9a063;border-radius:10px;background:rgba(201,160,99,.07);">
-              <summary style="cursor:pointer;padding:12px 16px;font-weight:700;color:#e0b96c;user-select:none;">▸ 与 AI 大模型协作 · 增加描述词任务提示词 <span style="font-weight:400;color:#9a958a;font-size:12px;">（想让我帮你配图/补风格时：把下方【指令正文】整段复制，连同 K2 文件与参考图或风格要求一起发回，即可触发自动补全）</span></summary>
-              <div style="padding:0 16px 14px;font-size:13px;line-height:1.75;color:#e8e3d8;opacity:.94;white-space:pre-wrap;">【指令正文】
+            <details style="margin-top:14px;border:1px dashed var(--gold,var(--hios-accent));border-radius:10px;background:color-mix(in srgb,var(--gold,var(--hios-accent)) 9%,transparent);">
+              <summary style="cursor:pointer;padding:12px 16px;font-weight:700;color:var(--gold,var(--hios-accent));user-select:none;">▸ 与 AI 大模型协作 · 增加描述词任务提示词 <span style="font-weight:400;color:var(--sub,var(--hios-text-secondary));font-size:12px;">（想让我帮你配图/补风格时：把下方【指令正文】整段复制，连同 K2 文件与参考图或风格要求一起发回，即可触发自动补全）</span></summary>
+              <div style="padding:0 16px 14px;font-size:13px;line-height:1.75;color:var(--text,var(--hios-text));white-space:pre-wrap;">【指令正文】
 你正在 K2 人像提示词生成器（K2人像提示词生成器.html）上工作。我会提供 ① 一张或多张参考图 或 ② 一个目标服装风格。请按以下协办：
 一、若给参考图：逐项核对图中 服装/发型/姿态/表情/场景/道具/光影 是否都能在 OPT.* 词库与 STYLE_PRESETS 预设中配出；缺的在对应词库精准补充词条（尽量贴图意，非泛指），已有则不重复改动。
 二、若给服装风格：先联网检索电商与穿搭平台（淘宝/京东/1688/小红书等）采集该风格上百套真实在售款，提炼统一视觉语言（版型/材质/图案/配色/搭配规律），再成批量补充该风格适配的 OPT 词条，并按需新增或扩展 STYLE_PRESETS 预设与配套配色池。
@@ -205,9 +205,9 @@
 四、版本号：除非用户明确要求，否则不升级版本号、不改页脚与 CHANGELOG 的版本标题，仅在既有版本条目下补记；确有需要先询问。
 完成后请列出：补了哪些词条/预设 → 对应图中哪一部分 → 测试结果。</div>
             </details>
-            <details style="margin-top:12px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.03);">
-              <summary style="cursor:pointer;padding:12px 16px;font-weight:700;color:#e8e3d8;user-select:none;">▸ K2 快速使用指南</summary>
-              <div style="padding:0 16px 14px;font-size:13px;line-height:1.85;color:#b8b2a4;">
+            <details style="margin-top:12px;border:1px solid var(--border,var(--hios-border));border-radius:10px;background:var(--card,var(--hios-control));">
+              <summary style="cursor:pointer;padding:12px 16px;font-weight:700;color:var(--text,var(--hios-text));user-select:none;">▸ K2 快速使用指南</summary>
+              <div style="padding:0 16px 14px;font-size:13px;line-height:1.85;color:var(--sub,var(--hios-text-secondary));">
               ① 选风格：页首【设计风格一键搭配】选预设，或直接逐维下拉自定义。<br>
               ② 锁要点：确定想要的项就点右侧的锁定键锁定，随机与补全会跳过锁定项。<br>
               ③ 生成：点【生成提示词】输出正文+自检；建议竖构图 <b>3:4 或 2:3</b>。<br>

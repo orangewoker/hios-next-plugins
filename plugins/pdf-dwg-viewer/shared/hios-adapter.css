@@ -1,3 +1,21 @@
 /* Opt-in adapter: pdf-dwg-viewer. Never targets canvas, SVG, media or positioning handles. */
 :root body :is(.viewer-toolbar button,.page-field input) { border-radius:var(--hios-radius-control); box-shadow:var(--hios-shadow-button); }
-.viewer-toolbar{gap:10px;flex-wrap:wrap}.viewer-toolbar button{border-radius:10px}
+.viewer-toolbar{gap:10px;flex-wrap:wrap}.viewer-toolbar button{border-radius:var(--hios-radius-control,8px)}
+:root[data-theme]{color-scheme:light dark;font-family:var(--hios-font,Inter,"Microsoft YaHei",sans-serif);background:var(--hios-background);color:var(--hios-text)}
+:root[data-theme] .viewer-shell{background:var(--hios-background);color:var(--hios-text)}
+:root[data-theme] .viewer-toolbar{background:var(--hios-surface);border-color:var(--hios-border)}
+:root[data-theme] .viewer-statusbar{background:var(--hios-surface);border-color:var(--hios-border);color:var(--hios-text-secondary);font-size:11px}
+:root[data-theme] .file-name,:root[data-theme] .empty-state strong,:root[data-theme] .error-state strong{color:var(--hios-text)}
+:root[data-theme] :is(.viewer-toolbar button:not(.primary),.empty-state button,.error-state button,.page-field){background:var(--hios-control);border-color:var(--hios-border);color:var(--hios-text)}
+:root[data-theme] :is(.viewer-toolbar button:not(.primary),.empty-state button,.error-state button):hover:not(:disabled){border-color:var(--hios-accent);color:var(--hios-text)}
+:root[data-theme] .viewer-toolbar button.primary{background:var(--hios-accent);border-color:var(--hios-accent);color:var(--hios-accent-contrast,#fff)}
+:root[data-theme] .page-field input{color:var(--hios-text);box-shadow:none}
+:root[data-theme] .viewer-stage{background:var(--hios-background)}
+:root[data-theme] .pdf-stage{background:var(--hios-muted)}
+:root[data-theme] .empty-state,:root[data-theme] .error-state{color:var(--hios-text-secondary)}
+:root[data-theme] .empty-icon{background:var(--hios-control);border-color:var(--hios-border);color:var(--hios-text-secondary)}
+:root[data-theme] .loading-overlay{background:color-mix(in srgb,var(--hios-surface) 92%,transparent);color:var(--hios-text)}
+:root[data-theme] .loading-overlay small{color:var(--hios-text-secondary)}
+:root[data-theme="light"] .format-badge{background:var(--hios-control);border-color:var(--hios-border);color:var(--hios-text-secondary)}
+:root[data-theme="light"] .format-badge.pdf{background:color-mix(in srgb,var(--hios-negative,#d4525f) 14%,transparent);border-color:color-mix(in srgb,var(--hios-negative,#d4525f) 40%,transparent);color:var(--hios-negative,#c23846)}
+:root[data-theme="light"] .format-badge.dwg,:root[data-theme="light"] .format-badge.dxf{background:var(--hios-accent-soft);border-color:color-mix(in srgb,var(--hios-accent) 40%,transparent);color:var(--hios-accent)}

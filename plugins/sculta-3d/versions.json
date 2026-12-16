@@ -3,6 +3,14 @@
   "pluginId": "sculta-3d",
   "versions": [
     {
+      "version": "0.2.2",
+      "ref": "sculta-3d-v0.2.2",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "同步最新统一插件主题 SDK，适配中性暗色默认表面、实时主题令牌与细滚动条样式。"
+      ]
+    },
+    {
       "version": "0.2.1",
       "ref": "sculta-3d-v0.2.1",
       "releasedAt": "2026-12-10",

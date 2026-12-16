@@ -2,10 +2,12 @@
   "schemaVersion": 2,
   "id": "doubao-account",
   "name": "网页账号代理",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "在应用中管理 Muse、Gemini 和 Google Flow 网页账号，验证后自动接入 AI 路由。",
   "author": "HIOS Next",
-  "permissions": ["network"],
+  "permissions": [
+    "network"
+  ],
   "contributes": {
     "apps": [
       {

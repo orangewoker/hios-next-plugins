@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "sculta-3d",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "files": [
     {
       "path": ".gitignore",
@@ -76,7 +76,7 @@
     {
       "path": "plugin.json",
       "size": 3115,
-      "sha256": "4c1ea6db2043ca199fc2e6dd556ab34b34ba8dac93d07ccc085b54bd6db0bd09"
+      "sha256": "a6f61d9d893f436855a6aeb2a6a22e0ce3c9f6abe59066da6f9161536b05bf50"
     },
     {
       "path": "runtime/index.html",
@@ -110,13 +110,13 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1955,
-      "sha256": "b7da30027621e59ad492c0041bbafe868c845b6edcb320d9735aa30f2a70743f"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2256,
-      "sha256": "f81779e54b954ed8676022f3e13dd5dafda386db7fae08879b3985f3f08787ba"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "skills/sculta-3d/SKILL.md",
@@ -230,8 +230,8 @@
     },
     {
       "path": "versions.json",
-      "size": 2512,
-      "sha256": "51b0ad94b6392c962ad524076cd0057a4baafd1f3cd1365896c39547ae918b25"
+      "size": 2766,
+      "sha256": "ff24a5e18e18ae8d473440d6b70e774ab392d9c1223d141986512492835497c9"
     }
   ]
 }

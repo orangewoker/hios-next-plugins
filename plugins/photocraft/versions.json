@@ -3,6 +3,15 @@
   "pluginId": "photocraft",
   "versions": [
     {
+      "version": "0.5.10",
+      "ref": "photocraft-v0.5.10",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "移除 AI 工具面板对节点拖拽的全局拦截，保留画布绘图区交互同时支持在工具栏/AI 面板空白区拖动节点。",
+        "修正主按钮文字对比度变量并同步最新统一插件主题 SDK。"
+      ]
+    },
+    {
       "version": "0.5.9",
       "ref": "photocraft-v0.5.9",
       "releasedAt": "2026-11-06",

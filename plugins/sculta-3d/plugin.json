@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "sculta-3d",
   "name": "Sculta 3D",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "【开源免费 · GPL-3.0-or-later 协议】基于开源项目 wrong-nebula/sculta 与 bbylw/sculta-cn 构建，源码公开、免费提供给用户按需自行选择安装，严禁用于商业售卖或打包获利。内置纯 Rust WASM 离线参数化 3D / CAD 建模引擎，擅长精密尺寸机械零件、外壳、齿轮、支架、参数化结构与工程蓝图 SVG，支持 GLB / STEP / 3MF / STL / OBJ 导出（写实/奇幻概念图转高模建议使用混元 3D）。",
   "author": "HIOS Next (开源社区适配，基于 wrong-nebula/sculta & bbylw/sculta-cn，GPL-3.0-or-later)",
   "homepage": "https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/sculta-3d",

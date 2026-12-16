@@ -9,7 +9,7 @@ body .select-menu button { background:transparent; color:var(--hios-text); borde
 body .select-menu button:hover,body .select-menu button:focus-visible { background:color-mix(in srgb,var(--hios-text) 8%,var(--hios-surface)); }
 body .select-menu button[aria-selected=true] { background:var(--hios-accent-soft,color-mix(in srgb,var(--hios-accent) 16%,transparent)); color:var(--hios-accent); }
 body .select-menu button:focus-visible,body .ai-toolbar :is(button,input,summary):focus-visible { outline:2px solid var(--hios-accent); outline-offset:-2px; }
-body .ai-toolbar #export,body .primary { background:var(--hios-accent); border-color:var(--hios-accent); color:white; }
+body .ai-toolbar #export,body .primary { background:var(--hios-accent); border-color:var(--hios-accent); color:var(--hios-accent-contrast,white); }
 body .ai-toolbar .ai-status-line #aiStatus.error { color:var(--hios-negative,#d43b47); }
 body .ai-toolbar progress { accent-color:var(--hios-accent); }
 body .select-menu { scrollbar-color:var(--hios-border) var(--hios-surface); }

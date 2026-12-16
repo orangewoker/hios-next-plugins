@@ -3,6 +3,15 @@
   "pluginId": "image-compare",
   "versions": [
     {
+      "version": "0.3.14",
+      "ref": "image-compare-v0.3.14",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "移除固定暗色声明、冷蓝灰兜底色与徽章 backdrop-filter 模糊，棋盘格底图适配深浅色主题。",
+        "补齐宿主实时主题切换（theme 消息）监听并同步统一插件主题 SDK。"
+      ]
+    },
+    {
       "version": "0.3.13",
       "ref": "image-compare-v0.3.13",
       "releasedAt": "2026-11-05",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "puzzle-grid",
-  "version": "0.2.11",
+  "version": "0.2.12",
   "files": [
     {
       "path": "README.md",
@@ -11,12 +11,12 @@
     {
       "path": "plugin.json",
       "size": 1535,
-      "sha256": "0f152444adcb27e4f53f6cbd5105cca9bb5c89792000ec56f4f7fa8afe76c1c3"
+      "sha256": "2d0a2b9349d2ab24b5c7a675eebaa9251bdf7e402be29e2ad5a20ab260fa0028"
     },
     {
       "path": "runtime/index.html",
-      "size": 25183,
-      "sha256": "577dd40af7ada3ddc2b7e2522ba11e6f22dad9a256d43ed58bd40d81e9e0a062"
+      "size": 25668,
+      "sha256": "7195341be745fdad649c7fc30de8c6aeeef996c7720f02440ba27982049d4f8e"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -35,18 +35,18 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1955,
-      "sha256": "b7da30027621e59ad492c0041bbafe868c845b6edcb320d9735aa30f2a70743f"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2256,
-      "sha256": "f81779e54b954ed8676022f3e13dd5dafda386db7fae08879b3985f3f08787ba"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "versions.json",
-      "size": 4183,
-      "sha256": "b240bea4967732f483b36684524dc9ff08777c3712f2c9d99f9ee0286f5fcf8c"
+      "size": 4532,
+      "sha256": "e7f77bd9d11f4086507b82184962ed279f8d63b815f6eb19ae879a16bafdc0f1"
     }
   ]
 }

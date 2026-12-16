@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "sketchup-studio",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "files": [
     {
       "path": "README.md",
@@ -30,8 +30,8 @@
     },
     {
       "path": "plugin.json",
-      "size": 1563,
-      "sha256": "d3aa8bfcae7ba8f25c2b6b527cd0acb57229e08371203d9a3bb435b4a1278c2b"
+      "size": 1767,
+      "sha256": "f300bca9e3315cf5fc8d2c79626525895cda6b5f592ae1da9ee8ff6691a4605d"
     },
     {
       "path": "runtime/app.js",
@@ -40,13 +40,13 @@
     },
     {
       "path": "runtime/index.html",
-      "size": 7618,
-      "sha256": "dfe884cb07f30f2d700d2e92371773e233d0e0ccab0988d3f5475f8ef8efec3b"
+      "size": 7605,
+      "sha256": "b90d87661e94805ac5f65808d6225a0c5de94fb132ce71ca7ec55ec508f637c4"
     },
     {
       "path": "runtime/style.css",
-      "size": 10277,
-      "sha256": "4c9b765f1157488dd2148a74b97576818760ee6e02e08e1e2edfefc7cde7563c"
+      "size": 10181,
+      "sha256": "46146bd7f2de0249040e28eea95403d8932a9f7ac410432451777fa8c30f22a6"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -65,13 +65,13 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1566,
-      "sha256": "02cf5c72c5cbc6790f6311abd0c1c722fda7e9e43bdb81ec0b76fde57e7abc96"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2097,
-      "sha256": "2c05c2fdd187a931216caef345cabacf370585bc60442599fdaf6fd4077072a8"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "skills/sketchup-studio/SKILL.md",
@@ -85,8 +85,8 @@
     },
     {
       "path": "versions.json",
-      "size": 3115,
-      "sha256": "fce8f104985fb7f835a39c2ff5aa647aea10ca0855c1aaafdd04a990ef647b72"
+      "size": 3471,
+      "sha256": "165391ea02d2a47dce1d3d0048b7db923c29aac26efb967902566ed798008baf"
     }
   ]
 }

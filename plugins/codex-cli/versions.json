@@ -3,6 +3,14 @@
   "pluginId": "codex-cli",
   "versions": [
     {
+      "version": "0.1.1",
+      "ref": "codex-cli-v0.1.1",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "同步最新统一插件主题 SDK，适配中性暗色默认表面、实时主题令牌与细滚动条样式。"
+      ]
+    },
+    {
       "version": "0.1.0",
       "ref": "codex-cli-v0.1.0",
       "releasedAt": "2026-12-13",

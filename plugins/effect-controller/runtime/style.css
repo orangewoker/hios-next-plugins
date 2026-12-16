@@ -233,7 +233,6 @@ button.effect-select-trigger {
 .control-top .effect-select-trigger { min-height:30px;padding:4px 7px;font-size:13px; }
 .effect-select-trigger[aria-expanded=true] { border-color:var(--hios-accent); }
 .effect-select-menu {
-  backdrop-filter:blur(16px);
   position:fixed;z-index:1000;overflow:auto;overscroll-behavior:contain;
   padding:4px;margin:0;border:1px solid var(--hios-border);border-radius:var(--hios-radius-control);
   background:var(--hios-surface);color:var(--hios-text);font:inherit;

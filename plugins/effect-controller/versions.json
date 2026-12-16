@@ -3,6 +3,14 @@
   "pluginId": "effect-controller",
   "versions": [
     {
+      "version": "1.0.6",
+      "ref": "effect-controller-v1.0.6",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "移除残留 backdrop-filter 模糊背景，同步最新统一插件主题 SDK。"
+      ]
+    },
+    {
       "version": "1.0.5",
       "ref": "effect-controller-v1.0.5",
       "releasedAt": "2026-11-03",

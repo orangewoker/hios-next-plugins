@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "k2-prompt-generator",
-  "version": "0.2.17",
+  "version": "0.2.18",
   "files": [
     {
       "path": "README.md",
@@ -15,8 +15,8 @@
     },
     {
       "path": "app/index.html",
-      "size": 71003,
-      "sha256": "521c9128fe6ea2280840e48ffe64f1de135689e4021cdfc3c8152476c261d08e"
+      "size": 71204,
+      "sha256": "71b2de388700901aa2754801d017964603345f02123823f876b17c47495dcee2"
     },
     {
       "path": "assets/icon.svg",
@@ -26,7 +26,7 @@
     {
       "path": "plugin.json",
       "size": 1500,
-      "sha256": "32034787d954eadc04d28a133e4530ea172a292205a79cbcd5011c2c89fbd997"
+      "sha256": "d8a5013cdb319d158e244d2e93f3bb99b86cfbadd97795fb9702bb2aecb878bd"
     },
     {
       "path": "runtime/index.html",
@@ -65,18 +65,18 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1955,
-      "sha256": "b7da30027621e59ad492c0041bbafe868c845b6edcb320d9735aa30f2a70743f"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2256,
-      "sha256": "f81779e54b954ed8676022f3e13dd5dafda386db7fae08879b3985f3f08787ba"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "versions.json",
-      "size": 5470,
-      "sha256": "6803d60daad44ec44620f144c3182cf16950489c0ec20e24f8c721149ae370e7"
+      "size": 5829,
+      "sha256": "0b406d9c75f4a3b44310f361ee28a60a5cb0b7526a9366232ff78d1fe59ec1f3"
     }
   ]
 }

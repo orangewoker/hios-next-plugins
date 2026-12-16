@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "chenyu-cloud",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "files": [
     {
       "path": "README.md",
@@ -15,8 +15,8 @@
     },
     {
       "path": "app/app.js",
-      "size": 18120,
-      "sha256": "74e9e021542aff6b81a08b6056b5b6cea549a70bc8bf9d5cb49896a348b71b91"
+      "size": 18256,
+      "sha256": "e928866b4232ee63c6ae8b76ed51f1d51d19c300ec496f96b7af8151df8d8794"
     },
     {
       "path": "app/index.html",
@@ -25,8 +25,8 @@
     },
     {
       "path": "app/style.css",
-      "size": 17177,
-      "sha256": "e28ae155df876c4e585627f4012b24db842fb5e0218fc04ba74cf5e27da331e4"
+      "size": 17135,
+      "sha256": "4486144f50bd932d957d9a2a6a947612a9f714c41b2419d780d7e72b2be436da"
     },
     {
       "path": "assets/README.md",
@@ -41,7 +41,7 @@
     {
       "path": "plugin.json",
       "size": 1108,
-      "sha256": "cc2344fd8d47e9313fbfe597966b91d0627f37f910bdd30d89a806c52d3addea"
+      "sha256": "f9cd68e943f6189acc5b9280836b826845bb0f18c94a0b07d37cd08fa326fac7"
     },
     {
       "path": "shared/client.js",
@@ -70,13 +70,13 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1566,
-      "sha256": "02cf5c72c5cbc6790f6311abd0c1c722fda7e9e43bdb81ec0b76fde57e7abc96"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2097,
-      "sha256": "2c05c2fdd187a931216caef345cabacf370585bc60442599fdaf6fd4077072a8"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "shared/presets.js",
@@ -120,8 +120,8 @@
     },
     {
       "path": "versions.json",
-      "size": 1301,
-      "sha256": "f4ae6d78a324eb8980d07e1d8e55201e32cce7df654e34b4a28d4f332ef659fc"
+      "size": 1624,
+      "sha256": "c07182b52a46d1b6624a74056190523ef4bbed16b16fd9b3a149b167be0aa35c"
     }
   ]
 }

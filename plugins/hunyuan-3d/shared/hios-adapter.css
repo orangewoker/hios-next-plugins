@@ -1,13 +1,19 @@
 /* Opt-in adapter: hunyuan-3d. Never targets canvas, SVG, media or positioning handles. */
 :root body :is(.actions button, main :is(textarea,select), main input:not(:where([type=checkbox],[type=range],[type=color]))) { border-radius:var(--hios-radius-control); box-shadow:var(--hios-shadow-button); }
-.actions{gap:12px;flex-wrap:wrap}main textarea,main select{min-height:36px} :root[data-theme]{--plugin-accent:var(--hios-accent);--accent:var(--hios-accent)}
+.actions{gap:12px;flex-wrap:wrap}main textarea,main select{min-height:36px} :root[data-theme]{--plugin-accent:var(--hios-accent);--accent:var(--hios-accent);--host-bg:var(--hios-background);--host-surface:var(--hios-surface);--host-muted:var(--hios-muted);--host-control:var(--hios-control);--host-text:var(--hios-text);--host-text-2:var(--hios-text-secondary);--host-border:var(--hios-border);--host-accent:var(--hios-accent)}
 :root[data-theme] :is(body,.app-shell){color:var(--hios-text);background:var(--hios-background)}
+:root[data-theme] .viewer-panel{background:var(--hios-muted)}
 :root[data-theme] :is(.topbar,.generation-panel,.history-panel,.settings-modal){color:var(--hios-text);background:var(--hios-surface);border-color:var(--hios-border)}
+:root[data-theme] :is(.settings-modal>header,.settings-modal footer,.section-toggle){border-color:var(--hios-border)}
+:root[data-theme] .modal-backdrop{background:color-mix(in srgb,var(--hios-background) 62%,transparent)}
 :root[data-theme] :is(.brand small,.eyebrow,.field>span,.range-field>span,.section-toggle,.remember-row,.job-main>small,.job-files,.display-card label>span,.field em,.empty-history){color:var(--hios-text-secondary)}
 :root[data-theme] :is(.connection,.running-pill,.icon-button,.settings-button,.soft-button,.segmented,.provider-tabs,.job-card,.job-files>div,.viewer-modes,.viewer-actions,.viewer-footer,.display-card){color:var(--hios-text);background:var(--hios-control);border-color:var(--hios-border);box-shadow:none}
 :root[data-theme] :is(.segmented button,.provider-tabs button,.viewer-modes button,.viewer-actions button,.job-files button){color:var(--hios-text-secondary)}
 :root[data-theme] :is(.segmented button.active,.provider-tabs button.active,.viewer-modes button.active,.viewer-actions button.active){color:var(--hios-accent);background:color-mix(in srgb,var(--hios-accent) 13%,var(--hios-control));border-color:var(--hios-accent)}
 :root[data-theme] :is(.upload-zone,.view-slot,.field textarea,.field input,.field select,.hunyuan-select-trigger){color:var(--hios-text);background:var(--hios-control);border-color:var(--hios-border)}
+:root[data-theme] .hunyuan-select-menu{color:var(--hios-text);background:var(--hios-surface);border-color:var(--hios-border)}
+:root[data-theme] .hunyuan-select-option{color:var(--hios-text)}
+:root[data-theme] .hunyuan-select-option.selected{background:var(--hios-accent);color:var(--hios-accent-contrast,#fff)}
 :root[data-theme] .hunyuan-select.is-open .hunyuan-select-trigger{border-color:var(--hios-accent)}
 :root[data-theme] :is(.upload-zone strong,.upload-zone span,.job-main>strong,.display-card strong,.empty-history strong){color:var(--hios-text)}
 :root[data-theme] :is(.generate-button,.primary-button){background:var(--hios-accent);border-color:var(--hios-accent);color:var(--hios-accent-contrast,#fff)}
@@ -22,3 +28,5 @@
 :root[data-theme] body :is(input[type=checkbox],input[type=range]) {accent-color:var(--hios-accent)}
 :root[data-theme] body .panel-scroll {scrollbar-color:var(--hios-border) transparent}
 :root[data-theme] body :is(.generate-button,.primary-button):hover:not(:disabled):not([aria-disabled=true]) {background:color-mix(in srgb,var(--hios-accent) 90%,var(--hios-text) 10%);border-color:var(--hios-accent);color:var(--hios-accent-contrast)}
+:root[data-theme] .app-shell{min-width:0}
+:root[data-theme] :is(.brand small,.job-status,.job-main>small,.job-error,.job-files>div,.viewer-footer,.connection-result){font-size:11px}

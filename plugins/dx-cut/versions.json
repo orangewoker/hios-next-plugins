@@ -3,6 +3,15 @@
   "pluginId": "dx-cut",
   "versions": [
     {
+      "version": "0.2.9",
+      "ref": "dx-cut-v0.2.9",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "移除 <body> 层级 data-no-node-drag 拦截，支持点击非交互空白区拖动节点。",
+        "补齐工具栏与浅色/深色主题适配器规则，并同步统一插件主题 SDK。"
+      ]
+    },
+    {
       "version": "0.2.8",
       "ref": "dx-cut-v0.2.8",
       "releasedAt": "2026-11-03",

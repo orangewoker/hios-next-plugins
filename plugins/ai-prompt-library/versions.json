@@ -3,6 +3,15 @@
   "pluginId": "ai-prompt-library",
   "versions": [
     {
+      "version": "0.3.5",
+      "ref": "ai-prompt-library-v0.3.5",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "移除固定浅色声明与冷蓝灰残余配色，统一对齐宿主中性暗色/浅色主题表面。",
+        "补齐宿主实时主题切换（theme 消息）处理与按钮对比度变量，切换主题无需重载节点。"
+      ]
+    },
+    {
       "version": "0.3.4",
       "ref": "ai-prompt-library-v0.3.4",
       "releasedAt": "2026-11-03",

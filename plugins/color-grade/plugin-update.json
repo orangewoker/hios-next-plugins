@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "color-grade",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "files": [
     {
       "path": "README.md",
@@ -15,8 +15,8 @@
     },
     {
       "path": "app/index.html",
-      "size": 5236,
-      "sha256": "6393b4801d32318ad8d115631eb08324144c1c2c7bd3a634a7b272a00a269ee9"
+      "size": 5182,
+      "sha256": "d370c2c9978f91ae0551bb79976645d8f362828d86ab76e6c30592301dedd008"
     },
     {
       "path": "assets/checksums.json",
@@ -111,12 +111,12 @@
     {
       "path": "plugin.json",
       "size": 1172,
-      "sha256": "4116407e563f376f04fff4310857a3a80502e31b9e4e239e4ce2a93405532c30"
+      "sha256": "e64aa5be1309e61ce2da3e85451ab29d79f2c8331e15fcc62f6e9fd58b3ccd92"
     },
     {
       "path": "runtime/index.html",
-      "size": 5237,
-      "sha256": "cff86a339260a133eb9af5a5600f9a0c5fa79f6536f9463f0ec6f8203c4e4af3"
+      "size": 5183,
+      "sha256": "11ab474331368b7dfe5f0f5a1e11985a4fe433a92d5ee8d9a35dd658df34c470"
     },
     {
       "path": "shared/analysis.mjs",
@@ -131,12 +131,12 @@
     {
       "path": "shared/editor.css",
       "size": 8990,
-      "sha256": "3a65062c6e57b38536159405c36b77dc89975d11d23c2240bc0b251e5fda9aac"
+      "sha256": "3270e28a81dd70a6b0daa690a413bd7a81b80bc782e3b24f8f118f99df08be26"
     },
     {
       "path": "shared/editor.mjs",
       "size": 39189,
-      "sha256": "4050406ad622fc1fa37c0cf144bc8cfbbac787c580d10f439b188d5e4cf1a709"
+      "sha256": "7213da1a5675e4854458ff1dda8609c17ef3a9edc6c4a42d8630bdfc213031ff"
     },
     {
       "path": "shared/engine.mjs",
@@ -150,8 +150,8 @@
     },
     {
       "path": "shared/glass.css",
-      "size": 3409,
-      "sha256": "7b398da9e61af8518369c1a336da581a0ee09bb6298a1e40124f9231783fd660"
+      "size": 3435,
+      "sha256": "0f76eb47e5623a1cb57be6593b42923a8d610e9d37f34199efff0b873cb97319"
     },
     {
       "path": "shared/glass.mjs",
@@ -180,13 +180,13 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1955,
-      "sha256": "b7da30027621e59ad492c0041bbafe868c845b6edcb320d9735aa30f2a70743f"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2256,
-      "sha256": "f81779e54b954ed8676022f3e13dd5dafda386db7fae08879b3985f3f08787ba"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "shared/match.mjs",
@@ -230,8 +230,8 @@
     },
     {
       "path": "versions.json",
-      "size": 1615,
-      "sha256": "f80301b3f42918e26b121a6c54ce5171220c761d4afd00b09a9fd6c41cf0bb41"
+      "size": 2056,
+      "sha256": "94bf00c708c71b0702765f08c460444db515a69358d200d89fe84c079b0f1498"
     }
   ]
 }

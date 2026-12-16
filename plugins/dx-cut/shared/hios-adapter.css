@@ -1,5 +1,11 @@
 /* Opt-in adapter: dx-cut. Never targets canvas, SVG, media or positioning handles. */
 :root body :is(.hios-cut-toolbar button,.hios-cut-toolbar select,.titlebar button,.modal button) { border-radius:var(--hios-radius-control); box-shadow:var(--hios-shadow-button); }
-:root[data-theme]{--accent:var(--hios-accent)}
+:root[data-theme]{--accent:var(--hios-accent);--accent-soft:var(--hios-accent-soft);color-scheme:light dark}
+:root[data-theme] :is(.hios-cut-toolbar,.titlebar,.panel-header){background:var(--hios-surface);color:var(--hios-text);border-color:var(--hios-border)}
+:root[data-theme] :is(.hios-cut-toolbar button,.hios-cut-toolbar select){background:var(--hios-control);color:var(--hios-text);border-color:var(--hios-border)}
+:root[data-theme] .export-button{background:var(--hios-accent);color:var(--hios-accent-contrast,#fff);border-color:var(--hios-accent)}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="light"] :is(.creative-lib,.creative-card,.creative-title,.creative-desc,.media-name,.subtitle-item,.subtitle-text,.effect-card,.visual-label,.source-meta,.tl-track-label){color:var(--hios-text)}
+:root[data-theme="light"] :is(.creative-sub,.creative-meta,.media-meta,.subtitle-time,.effect-meta,.visual-hint){color:var(--hios-text-secondary)}
 /* Existing app rules use important: keep overrides inside property fields only. */
 :root body .inspector input[type=range]{background:transparent!important}:root body .inspector input[type=checkbox]:checked{background:var(--hios-accent)!important}

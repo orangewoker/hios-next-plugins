@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "dlss5-image",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "files": [
     {
       "path": "README.md",
@@ -10,8 +10,8 @@
     },
     {
       "path": "app/index.html",
-      "size": 13812,
-      "sha256": "135665780c6fa5151d2fe1cee52110c9d5606e862e6003f9680e940cb9c4871f"
+      "size": 14147,
+      "sha256": "ff9d0913e384a3ebf0e2b04b3d2e0c96ffff930a65297c4bb56e7391b8cba6d2"
     },
     {
       "path": "controls/theme-controls.css",
@@ -30,13 +30,13 @@
     },
     {
       "path": "plugin.json",
-      "size": 1651,
-      "sha256": "cb0443b665e5f4e1ed732f9f73107a216f60892704aea95105a8a0aa226b3648"
+      "size": 1652,
+      "sha256": "afc41cd95ae94697f32581b0354e4a60f5dc03ac9242240d3aa2f2fc839e351e"
     },
     {
       "path": "runtime/index.html",
-      "size": 9277,
-      "sha256": "e282f48d0a648696bf232161240164cc8757ba3f64508d5514254b747c0de793"
+      "size": 9651,
+      "sha256": "1108adcb8ab142f4863b333c00ceda346d938b4602df8ef5cb306f39915e6611"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -55,18 +55,18 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1955,
-      "sha256": "b7da30027621e59ad492c0041bbafe868c845b6edcb320d9735aa30f2a70743f"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2256,
-      "sha256": "f81779e54b954ed8676022f3e13dd5dafda386db7fae08879b3985f3f08787ba"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "versions.json",
-      "size": 3128,
-      "sha256": "c9390bc78730ad07647f08f69b9406239d32238fc9472f9441000fb63b0c6f6c"
+      "size": 3465,
+      "sha256": "0c2f109ce770dc599a9184cf579648b97c1cb1f6fd916f8d2d7306166603d9af"
     }
   ]
 }

@@ -3,6 +3,14 @@
   "pluginId": "breeze-tts",
   "versions": [
     {
+      "version": "0.2.7",
+      "ref": "breeze-tts-v0.2.7",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "同步最新统一插件主题 SDK，适配中性暗色默认表面、实时主题令牌与细滚动条样式。"
+      ]
+    },
+    {
       "version": "0.2.6",
       "ref": "breeze-tts-v0.2.6",
       "releasedAt": "2026-11-03",

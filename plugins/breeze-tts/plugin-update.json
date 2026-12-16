@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "breeze-tts",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "files": [
     {
       "path": ".gitignore",
@@ -66,7 +66,7 @@
     {
       "path": "plugin.json",
       "size": 2481,
-      "sha256": "42670a2ed3aa6d218c01d2c81b24fc6c30c00fbb11d486d10694bb271d97628d"
+      "sha256": "2ec401755a6786f3d77429c32cf71749c1195185d8d9e2ba8e3b5296bcd40329"
     },
     {
       "path": "scripts/browser-smoke.js",
@@ -170,13 +170,13 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1955,
-      "sha256": "b7da30027621e59ad492c0041bbafe868c845b6edcb320d9735aa30f2a70743f"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2256,
-      "sha256": "f81779e54b954ed8676022f3e13dd5dafda386db7fae08879b3985f3f08787ba"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "shared/status.js",
@@ -255,8 +255,8 @@
     },
     {
       "path": "versions.json",
-      "size": 1981,
-      "sha256": "f5302bbdeafd777711b12dc912688916444a6a81d59d4923e78e7af9061b6320"
+      "size": 2236,
+      "sha256": "635dce6046150e0b3b4a9083563adc6d7d8e61d4ff0a9ede48d5fa32e82747cf"
     }
   ]
 }

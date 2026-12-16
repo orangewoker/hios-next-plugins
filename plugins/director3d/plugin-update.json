@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "director3d",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "files": [
     {
       "path": ".gitignore",
@@ -56,7 +56,7 @@
     {
       "path": "plugin.json",
       "size": 1792,
-      "sha256": "bf1b5ade9790679f04de6a7ff8b96f47b08ee5dc4a0ed078ab33d14b4b309a1e"
+      "sha256": "88fdba2b9815ddbff4690cc281ed5a8f03f18f6a7c7dc33d1b708815843f86bb"
     },
     {
       "path": "runtime/app.html",
@@ -135,13 +135,13 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1955,
-      "sha256": "b7da30027621e59ad492c0041bbafe868c845b6edcb320d9735aa30f2a70743f"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2256,
-      "sha256": "f81779e54b954ed8676022f3e13dd5dafda386db7fae08879b3985f3f08787ba"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "src/App.vue",
@@ -295,8 +295,8 @@
     },
     {
       "path": "versions.json",
-      "size": 6299,
-      "sha256": "a1d2d472cda80dc82bd538018249f45b4b766100fc6d71d50041ca48d3cc93c4"
+      "size": 6577,
+      "sha256": "47bbe232415574be9a056f1dac5da452db3b866301bc387e7f703624962cc267"
     },
     {
       "path": "vite.config.mjs",

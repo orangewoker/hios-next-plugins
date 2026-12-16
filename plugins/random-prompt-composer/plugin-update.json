@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "random-prompt-composer",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "files": [
     {
       "path": "LLM深化系统提示词.txt",
@@ -25,8 +25,8 @@
     },
     {
       "path": "plugin.json",
-      "size": 1287,
-      "sha256": "b51133e6929f35ddb9b64cdab738252efc54cb3352bf583e8cc503653888314f"
+      "size": 1553,
+      "sha256": "b7d74460e2b59aad30baa6450aeb94184e8cf9aded00553b10e160b27995e8d9"
     },
     {
       "path": "runtime/core.mjs",
@@ -70,18 +70,18 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1955,
-      "sha256": "b7da30027621e59ad492c0041bbafe868c845b6edcb320d9735aa30f2a70743f"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2256,
-      "sha256": "f81779e54b954ed8676022f3e13dd5dafda386db7fae08879b3985f3f08787ba"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "versions.json",
-      "size": 1224,
-      "sha256": "f5d97653f9a36f70d2f780991e0a36eae6a02e6d89fd18737157fff0c262cb0f"
+      "size": 1491,
+      "sha256": "098743bde1d6345979ef402f9932f7cb0324558be233cd05e16d6be9a7f2bf72"
     }
   ]
 }

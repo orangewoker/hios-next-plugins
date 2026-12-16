@@ -2,9 +2,39 @@
   "schemaVersion": 1,
   "pluginId": "hunyuan-3d",
   "versions": [
-    {"version":"0.3.2","ref":"hunyuan-3d-v0.3.2","releasedAt":"2026-12-10","notes":["将混元3D应用页与画布节点的全部原生下拉框替换为适配深浅宿主主题的自定义弹窗菜单，修复长选项截断问题。"]},
-    {"version":"0.3.1","ref":"hunyuan-3d-v0.3.1","releasedAt":"2026-12-04","notes":["修复默认与夏日主题下生成按钮、开关、下拉框和提示文字未跟随主题色的问题。"]},
-    {"version":"0.3.0","ref":"hunyuan-3d-v0.3.0","releasedAt":"2026-12-04","notes":["新增 TokenHub 3.6；适配应用与画布主题。"]},
+    {
+      "version": "0.3.3",
+      "ref": "hunyuan-3d-v0.3.3",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "补齐 3D 预览区、下拉菜单、设置弹窗与节点 --host-* 主题变量映射，去除暗色冷蓝紫残留。",
+        "同步最新统一插件主题 SDK，支持深浅色主题实时一致切换。"
+      ]
+    },
+    {
+      "version": "0.3.2",
+      "ref": "hunyuan-3d-v0.3.2",
+      "releasedAt": "2026-12-10",
+      "notes": [
+        "将混元3D应用页与画布节点的全部原生下拉框替换为适配深浅宿主主题的自定义弹窗菜单，修复长选项截断问题。"
+      ]
+    },
+    {
+      "version": "0.3.1",
+      "ref": "hunyuan-3d-v0.3.1",
+      "releasedAt": "2026-12-04",
+      "notes": [
+        "修复默认与夏日主题下生成按钮、开关、下拉框和提示文字未跟随主题色的问题。"
+      ]
+    },
+    {
+      "version": "0.3.0",
+      "ref": "hunyuan-3d-v0.3.0",
+      "releasedAt": "2026-12-04",
+      "notes": [
+        "新增 TokenHub 3.6；适配应用与画布主题。"
+      ]
+    },
     {
       "version": "0.2.6",
       "ref": "hunyuan-3d-v0.2.6",

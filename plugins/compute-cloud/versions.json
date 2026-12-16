@@ -3,6 +3,15 @@
   "pluginId": "compute-cloud",
   "versions": [
     {
+      "version": "0.2.9",
+      "ref": "compute-cloud-v0.2.9",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "移除紫色渐变按钮与仅浅色状态标签残留，状态胶囊与 Toast 提示全面适配深浅色主题。",
+        "补齐宿主实时主题切换监听并同步统一主题 SDK 与适配器。"
+      ]
+    },
+    {
       "version": "0.2.8",
       "ref": "compute-cloud-v0.2.8",
       "releasedAt": "2026-11-03",

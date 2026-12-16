@@ -3,6 +3,15 @@
   "pluginId": "k2-prompt-generator",
   "versions": [
     {
+      "version": "0.2.18",
+      "ref": "k2-prompt-generator-v0.2.18",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "修复应用页协作提示词与快速使用指南折叠区硬编码浅字在浅色模式下不可读的问题。",
+        "同步最新统一插件主题 SDK，统一深浅色表面与滚动条样式。"
+      ]
+    },
+    {
       "version": "0.2.17",
       "ref": "k2-prompt-generator-v0.2.17",
       "releasedAt": "2026-11-12",

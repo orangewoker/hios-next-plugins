@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "dx-cut",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "files": [
     {
       "path": "LICENSE",
@@ -106,7 +106,7 @@
     {
       "path": "plugin.json",
       "size": 1192,
-      "sha256": "fcd601a878d4980a5d1c8bf26752b89218d06593f1e95ff55abb81438c4413d3"
+      "sha256": "55312dc2ebdcda85a043dd1e4e1d2d9fde14137f5e1495b0661f3c0f747dfc70"
     },
     {
       "path": "provenance.json",
@@ -750,13 +750,13 @@
     },
     {
       "path": "runtime/index.html",
-      "size": 829,
-      "sha256": "35e3831fce445c67e4f69b929cd8abfd34e5e02b337d1223afcde044b9fc1c0a"
+      "size": 811,
+      "sha256": "f3835d5030e927e096f9f3812d8567885a0d5128f089003537cf8198c698e0e5"
     },
     {
       "path": "shared/hios-adapter.css",
-      "size": 564,
-      "sha256": "31d0231ebfddc3258c3728f61695a1606776b51d49ac1ba37dc7a1bd462f43a5"
+      "size": 1479,
+      "sha256": "abf9ac1d814d0d9e444f5a5353a5b71a72cefa00ab041f6e4e93f5f50f937239"
     },
     {
       "path": "shared/hios-glass.css",
@@ -770,18 +770,18 @@
     },
     {
       "path": "shared/hios-ui.css",
-      "size": 1955,
-      "sha256": "b7da30027621e59ad492c0041bbafe868c845b6edcb320d9735aa30f2a70743f"
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
     },
     {
       "path": "shared/hios-ui.js",
-      "size": 2256,
-      "sha256": "f81779e54b954ed8676022f3e13dd5dafda386db7fae08879b3985f3f08787ba"
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
     },
     {
       "path": "versions.json",
-      "size": 3685,
-      "sha256": "bea995840637b69e95d146d2da0a7d77ba0894f3b22daa87855c4d137ffdb4f9"
+      "size": 4018,
+      "sha256": "f192d86482893a68f38f9b347d4a960001588d5df537bef7ce89bff67c7938a0"
     }
   ]
 }

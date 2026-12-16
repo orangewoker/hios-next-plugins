@@ -3,6 +3,14 @@
   "pluginId": "web-browser",
   "versions": [
     {
+      "version": "0.3.5",
+      "ref": "web-browser-v0.3.5",
+      "releasedAt": "2026-12-16",
+      "notes": [
+        "同步最新统一插件主题 SDK，适配中性暗色默认表面、实时主题令牌与细滚动条样式。"
+      ]
+    },
+    {
       "version": "0.3.4",
       "ref": "web-browser-v0.3.4",
       "releasedAt": "2026-11-03",
