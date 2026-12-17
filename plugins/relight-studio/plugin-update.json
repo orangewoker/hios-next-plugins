@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "relight-studio",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 1525,
+      "sha256": "8db051added039346b1becf2ea6b04be25f7e778239141f7eaa5b5092495deb4"
+    },
+    {
+      "path": "assets/icon.svg",
+      "size": 1029,
+      "sha256": "bf2788a91b8aa793d13f2329336027a922c53494f3f9061b206a88c7e93f9aa8"
+    },
+    {
+      "path": "plugin.json",
+      "size": 1572,
+      "sha256": "3eab5f5e69cc048f6503569d3c0908c0eab674d8ce2019b53be77ece8e1ea17e"
+    },
+    {
+      "path": "runtime/bust-mesh.js",
+      "size": 443240,
+      "sha256": "4f709d4447a9a3540b0ecc4d3c01051eafa8ed45fea31f6c49373c04ee5fa382"
+    },
+    {
+      "path": "runtime/index.html",
+      "size": 7315,
+      "sha256": "0cddc7a33f024cbdf3a5778921c0f9a1078e1e7fa8c9c7891ea2e4499d52c54d"
+    },
+    {
+      "path": "runtime/models.js",
+      "size": 11015,
+      "sha256": "81e9f96d91a74f9abdb7f37a82c8582bd796c358d75222f581063764c9c76ccb"
+    },
+    {
+      "path": "runtime/node.js",
+      "size": 25784,
+      "sha256": "e418afef867e324fe3a56ac411a128c21b417fac8da58e9107f7a8a83e5976f4"
+    },
+    {
+      "path": "runtime/scene3d.js",
+      "size": 11011,
+      "sha256": "3dd0670c6ba5d02cbc9561c8bbf4bf07af70ddc8e9ee06238ea429f867ce76e1"
+    },
+    {
+      "path": "runtime/sphere-gizmo.js",
+      "size": 10601,
+      "sha256": "d7f831d11f9095e670786f682366ba22e531e8f72dcf61fe018d95843eb72b71"
+    },
+    {
+      "path": "runtime/styles.css",
+      "size": 15591,
+      "sha256": "b600ba4821f330923ec90a554c7a36b198b469b80af880e59e0171aa64be3d2d"
+    },
+    {
+      "path": "runtime/three.bundle.js",
+      "size": 562160,
+      "sha256": "73f8314384f17e2da779b677741a57f09f64a903568fce23462bfe53bfa604b9"
+    },
+    {
+      "path": "shared/compiler.js",
+      "size": 38618,
+      "sha256": "695e5dbe3be6e36eac621d9cbe0fb17105700b7aee52bd5302d5cf5644770873"
+    },
+    {
+      "path": "shared/compiler.test.mjs",
+      "size": 4963,
+      "sha256": "ce082115f3c7c628729983ad70a196be0ef79bfae7b9b28537d110b1f42657af"
+    },
+    {
+      "path": "shared/hios-adapter.css",
+      "size": 700,
+      "sha256": "41777202c67e117dac9cf5dd95457494bc0c7311f174c6de5aeb7ca72379b11e"
+    },
+    {
+      "path": "shared/hios-glass.css",
+      "size": 7258,
+      "sha256": "31c4fa933cdf606f018b95c767297186f9fabd4cf0c027c40cd652467c603cef"
+    },
+    {
+      "path": "shared/hios-glass.js",
+      "size": 2710,
+      "sha256": "c82e33ee7120cfebf3bbbb26c7338e84294f98010b0473f3209873252fa368e6"
+    },
+    {
+      "path": "shared/hios-ui.css",
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
+    },
+    {
+      "path": "shared/hios-ui.js",
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
+    },
+    {
+      "path": "versions.json",
+      "size": 1126,
+      "sha256": "daafe661f0195351eb7b9ca251008194007d881248db7aae135daafc47b117de"
+    }
+  ]
+}

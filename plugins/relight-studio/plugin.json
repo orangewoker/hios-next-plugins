@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "relight-studio",
+  "name": "重打光",
+  "version": "0.1.0",
+  "description": "实时 3D 物理布光编辑器（支持人像/产品/室内三类白模），编译遵循真实光学规则的重打光提示词，并一键输出 3D 布光参考图到画布。",
+  "author": "HIOS Next",
+  "homepage": "https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/relight-studio",
+  "permissions": [
+    "canvas"
+  ],
+  "capabilities": [
+    {
+      "id": "relight.studio",
+      "title": "物理重打光与布光参考",
+      "description": "通过 3D 白模与灯光球实时模拟棚拍/自然光，生成去假全局光的物理打光提示词与 3D 参考图，完全离线本地运行。",
+      "icon": "assets/icon.svg",
+      "settings": false
+    }
+  ],
+  "nodes": [
+    {
+      "id": "relight-studio",
+      "title": "重打光",
+      "description": "实时模拟 3D 物理布光，输出物理重打光提示词与 3D 白模布光参考图。",
+      "rendererEntry": "runtime/index.html",
+      "inputs": [
+        {
+          "id": "image",
+          "title": "原图参考",
+          "type": "image"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "prompt",
+          "title": "物理打光提示词",
+          "type": "text"
+        },
+        {
+          "id": "lightmap",
+          "title": "3D 布光参考图",
+          "type": "image"
+        }
+      ],
+      "defaultSize": {
+        "width": 780,
+        "height": 660
+      },
+      "defaultData": {}
+    }
+  ],
+  "fileAssociations": []
+}

@@ -340,5 +340,15 @@
       "bars": ".chat-header,.showcase-header,.showcase-footer,.drawer-header",
       "primary": ".sc-btn.primary"
     }
+  },
+  "relight-studio": {
+    "controls": ".mini-pill,.quick-btn,.icon-toggle-btn,.color-mode-btn,.prompt-box",
+    "css": ":root body .relight-range{height:22px!important}:root body .relight-range::-webkit-slider-runnable-track{height:5px!important}:root body .relight-range::-webkit-slider-thumb{width:16px!important;height:16px!important;margin-top:-5.5px!important;border-radius:999px!important}:root body #rangeKelvin::-webkit-slider-runnable-track{background:linear-gradient(to right,#ff9d47 0%,#ffd7a3 36%,#fff8ee 55%,#cfe4ff 78%,#8fc0ff 100%)!important}",
+    "glass": {
+      "buttons": ".quick-btn,.mini-pill,.icon-toggle-btn,.color-mode-btn",
+      "fields": ".prompt-box",
+      "ranges": ".relight-range",
+      "primary": ".mini-pill.primary"
+    }
   }
 }

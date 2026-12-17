@@ -6,6 +6,7 @@ HIOS Next 官方与社区插件统一仓库。每个插件独立放在 `plugins/
 
 | 插件 | 版本 | 安装 URL |
 | --- | --- | --- |
+| 重打光（画布 3D 物理布光节点） | 0.1.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/relight-studio`（离线 3D 实时物理布光编辑器，支持人像/产品/室内三类白模与最多 3 盏独立灯光，编译去假全局光的物理重打光英文/中文提示词，并一键输出 3D 白模布光参考图到画布） |
 | Codex CLI（应用 + AI 路由 + DSH 联动） | 0.1.1 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/codex-cli`（需 HIOS Next ≥ 5.3.1；复用本机 Codex CLI 登录态将对话与看图模型接入 AI 路由与 DSH，支持按需开启 Fast 加速，无需填写 API Key） |
 | Google 页面（应用 + Chrome 扩展多站调度） | 0.2.1 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/flow-page`（需 HIOS Next ≥ 5.3.2 与 Chrome 116+；通过配套 Chrome MV3 扩展 1.1.8 将 Gemini、AI Studio 与 Flow 接入 HIOS，按网站独立调度对话、生图和视频任务，保留旧版 Flow 配对记录与画布路由） |
 | Sculta 3D（应用 + 画布节点 + DSH 技能） | 0.2.2 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/sculta-3d`（【开源免费 · GPL-3.0-or-later】基于 `wrong-nebula/sculta` 与 `bbylw/sculta-cn` 构建，由用户按需自行选择安装，严禁用于商业售卖获利；离线参数化 CAD / 机械零件建模与工程蓝图，接入 DSH 原生模型与实时思考过程展示，写实/奇幻概念图转高模建议使用混元 3D） |
@@ -69,6 +70,7 @@ plugins/
 
 - `plugins/barcode-studio` 含由 DXOS barcode 发布代码重构的部分，适用其目录内 `LICENSE` 和 `THIRD_PARTY_NOTICES.md`；不将仓库根 MIT 许可自动扩展至该第三方来源代码。
 - `plugins/sculta-3d` 基于开源项目 `wrong-nebula/sculta` 与 `bbylw/sculta-cn`（`GPL-3.0-or-later`）适配构建，适用其目录内 `LICENSE` 和 `THIRD_PARTY_NOTICES.txt`；作为独立可选的免费开源插件由用户自行选择安装，公开完整对应源码，严禁用于商业售卖或打包获利，不将仓库根 MIT 许可自动扩展至该目录。
+- `plugins/relight-studio` 内置离线打包的 Three.js（`MIT License`）渲染子集，人像中性白模几何衍生自 MakeHuman `base.obj`（`CC0 1.0 Public Domain`）。
 
 
 ## 提示词

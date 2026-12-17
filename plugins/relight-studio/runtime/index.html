@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>重打光 · Relight Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+<!-- hios-ui:start --><link rel="stylesheet" href="../shared/hios-ui.css"><link rel="stylesheet" href="../shared/hios-adapter.css"><link rel="stylesheet" href="../shared/hios-glass.css"><script src="../shared/hios-ui.js" data-plugin-id="relight-studio"></script><script src="../shared/hios-glass.js" data-ranges=".relight-range"></script><!-- hios-ui:end -->
+</head>
+<body>
+  <div class="relight-shell" id="app">
+    <!-- Row 1: All 11 Physical Lighting Presets (full width, never clipped) -->
+    <div class="top-strip">
+      <div class="preset-scroll" id="presetBar" role="group" aria-label="物理布光预设"></div>
+    </div>
+
+    <!-- Row 2: Subject switcher + Multi-light tabs + Role & Power -->
+    <div class="light-strip">
+      <div class="light-left">
+        <div class="subject-seg" id="subjectSeg" role="group" aria-label="3D白模类型"></div>
+        <div class="light-tabs" id="lightTabs"></div>
+      </div>
+      <div class="light-meta-actions">
+        <div class="role-seg" id="roleSeg" role="group" aria-label="灯光角色"></div>
+        <button type="button" class="icon-toggle-btn" id="btnTogglePower" aria-pressed="true" title="开关当前灯光">已开启</button>
+      </div>
+    </div>
+
+    <!-- Main 2-column workspace -->
+    <div class="workspace-grid">
+      <!-- Left: 3D Clay Lighting Viewport -->
+      <div class="viewport-card" id="viewportCard">
+        <canvas class="viewport-canvas" id="glCanvas"></canvas>
+        <div class="viewport-top-bar">
+          <div class="viewport-badges">
+            <span class="stage-badge" id="stageBadge">伦勃朗光 · 4:1</span>
+            <div class="ref-thumb-pill" id="refThumbPill">
+              <img id="refThumbImg" alt="原图参考">
+              <span>已连接原图</span>
+            </div>
+          </div>
+          <button type="button" class="send-canvas-btn" id="btnSendCanvas" title="将 3D 白模布光参考图发送到画布">发送至画布 ↗</button>
+        </div>
+        <div class="camera-bar" role="group" aria-label="视角控制">
+          <button type="button" data-cam="left">左</button>
+          <button type="button" data-cam="front">前</button>
+          <button type="button" data-cam="right">右</button>
+          <span class="cam-sep" aria-hidden="true"></span>
+          <button type="button" data-cam="zoomOut" title="缩小">−</button>
+          <button type="button" data-cam="zoomIn" title="放大">+</button>
+          <button type="button" data-cam="reset">复位</button>
+        </div>
+      </div>
+
+      <!-- Right: Sphere Gizmo + 6 Physical Sliders -->
+      <div class="controls-col">
+        <div class="sphere-row">
+          <canvas class="sphere-canvas" id="sphereCanvas" width="138" height="138" aria-label="3D 灯光球方位控制器"></canvas>
+          <div class="sphere-info">
+            <div class="dir-title" id="dirTitle">左前方偏上</div>
+            <div class="dir-hint" id="dirHint">拖动球面调方位，点击灯点切灯</div>
+            <div class="quick-dir-btns">
+              <button type="button" class="quick-btn" id="btnFront">正面</button>
+              <button type="button" class="quick-btn" id="btnBacklight">逆光</button>
+              <button type="button" class="quick-btn" id="btnFlipRear">背后旋转</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sliders-stack" id="slidersStack">
+          <label class="slider-row" title="双击滑块还原默认水平角">
+            <span class="slider-label">水平角</span>
+            <input type="range" class="relight-range" id="rangeAzimuth" min="-180" max="180" step="1" value="-50">
+            <span class="slider-val" id="valAzimuth">-50°</span>
+          </label>
+          <label class="slider-row" title="双击滑块还原默认仰角">
+            <span class="slider-label">仰角</span>
+            <input type="range" class="relight-range" id="rangeElevation" min="-45" max="90" step="1" value="35">
+            <span class="slider-val" id="valElevation">35°</span>
+          </label>
+          <label class="slider-row" title="双击滑块还原默认柔和度">
+            <span class="slider-label">柔和度</span>
+            <input type="range" class="relight-range" id="rangeSoftness" min="0" max="100" step="1" value="36">
+            <span class="slider-val" id="valSoftness">36%</span>
+          </label>
+          <label class="slider-row" title="双击滑块还原默认亮度">
+            <span class="slider-label">亮度</span>
+            <input type="range" class="relight-range" id="rangeIntensity" min="5" max="160" step="1" value="100">
+            <span class="slider-val" id="valIntensity">100%</span>
+          </label>
+          <div class="kelvin-row">
+            <div class="kelvin-header" title="双击滑块还原默认色温">
+              <span class="slider-label">色温</span>
+              <div class="kelvin-bar-wrap">
+                <input type="range" class="relight-range" id="rangeKelvin" min="2500" max="9000" step="100" value="4800">
+                <button type="button" class="color-mode-btn" id="btnGelMode" aria-pressed="false" title="切换色纸滤光片">色纸</button>
+              </div>
+              <span class="slider-val" id="valKelvin">4800K</span>
+            </div>
+            <div class="gel-swatches" id="gelSwatches" role="group" aria-label="电影色纸"></div>
+          </div>
+          <label class="slider-row" title="双击滑块还原默认环境漫反射">
+            <span class="slider-label">环境漫反射</span>
+            <input type="range" class="relight-range" id="rangeAmbient" min="0" max="60" step="1" value="14">
+            <span class="slider-val" id="valAmbient">14%</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom: Physically-based Relighting Prompt Preview & Actions -->
+    <div class="prompt-dock">
+      <div class="prompt-dock-head">
+        <div class="prompt-title-wrap">
+          <span class="prompt-title">物理打光提示词</span>
+          <span class="prompt-summary" id="promptSummary">左前方偏上 · 4800K · 柔光 36%</span>
+        </div>
+        <div class="prompt-tools">
+          <button type="button" class="mini-pill" id="btnLang" title="切换提示词输出语言（默认英文）">EN</button>
+          <button type="button" class="mini-pill" id="btnBindRef" aria-pressed="false" title="在提示词中附加图1/图2双图白模光影绑定指令">绑定白模图</button>
+          <button type="button" class="mini-pill" id="btnKeepBg" aria-pressed="true" title="保留并同步重打原图背景，关闭则背景按平方反比自然压暗">同步背景光</button>
+          <button type="button" class="mini-pill primary" id="btnCopyPrompt">复制</button>
+        </div>
+      </div>
+      <textarea class="prompt-box" id="promptBox" readonly spellcheck="false" aria-label="物理重打光提示词"></textarea>
+    </div>
+  </div>
+  <script type="module" src="./node.js"></script>
+</body>
+</html>
