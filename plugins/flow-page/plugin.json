@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "flow-page",
   "name": "Google 页面",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "将 Chrome 中的 Gemini、AI Studio 与 Flow 接入 HIOS，按网站独立调度对话、图片和视频任务。",
   "author": "HIOS Next",
   "permissions": [

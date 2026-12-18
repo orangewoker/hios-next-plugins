@@ -129,7 +129,7 @@ installGooglePage(({ query, unique, clean, button, label, enabled, click, until,
       !!e.querySelector('.model-turn,.model-turn-container,[data-turn-role="model" i],ms-model-response,ms-model-turn') ||
       /^(Model|Assistant|模型)(?:\s|$)/i.test(clean(e.innerText));
   };
-  const thought = 'ms-thought-chunk,ms-thoughts,.thoughts,.thinking,[data-is-thought=true]';
+  const thought = 'ms-thought-chunk,ms-thoughts,.thoughts,.thinking,.thought-activity-host,[data-is-thought=true]';
   const images = (root) =>
     query('ms-image-chunk img,ms-generated-image img,img.generated-image,ms-media-renderer img', root)
       .filter((e) => !e.closest(thought) && e.naturalWidth >= 128 && e.naturalHeight >= 128);
@@ -170,10 +170,21 @@ installGooglePage(({ query, unique, clean, button, label, enabled, click, until,
       button(/^(?:run|运行)(?:\s*(?:ctrl|⌘|cmd|control).*)?$/i) ||
       unique(query('ms-run-button button,button.run-button')),
     turns,
-    user: () => unique(turns().filter((e) => !isModel(e))),
+    user() {
+      const all = turns();
+      const users = all.filter((e) => !isModel(e));
+      if (users.length <= 1) return unique(users);
+      // Studio places each reference in its own user-turn before the prompt.
+      // Require one contiguous group in one exchange, never the last of several chats.
+      const prompt = unique(users.filter(e => e.matches('.text-chunk-host') || e.querySelector('ms-text-chunk')));
+      const exchange = prompt?.closest('.chat-turn-exchange');
+      if (!exchange || prompt !== users.at(-1) || all.some(e => e.closest('.chat-turn-exchange') !== exchange))
+        return null;
+      return users.slice(0, -1).every((e, i) => e === all[i] && e.matches('.user-turn')) ? prompt : null;
+    },
     reply(kind) {
       // Studio may render separate agent turns for thought, text and image.
-      // Only consider output after the single user turn, in that same exchange.
+      // Only consider output after the prompt in that same exchange.
       const user = this.user();
       if (!user) return null;
       const exchange = user.closest('.chat-turn-exchange');

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "HIOS · Google 页面",
-  "version": "1.1.10",
+  "version": "1.1.11",
   "description": "将 Chrome 中的 Gemini、AI Studio 与 Flow 接入 HIOS，按网站独立调度对话、图片和视频任务。",
   "minimum_chrome_version": "116",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmQ6La575XqYBmsh0hs9TbODeZHqABwU3MDuD/p+zRUGpERqT/tDLm2gMlFz1c71hfXGAXxhzI0hu4Ro0JAysBS+RxusOfZQniFIZ9f8C4ChF4c/GQUQSTJaNejwtqENZejvrrKHapOhxKxVIH4kRra+rlbylGAbpyEx1RiPgc+hKSZLTP9MgoneLQPbCqkGRZQNtqK9WBVKMBfSVkORhVyEElLhdKuh/ISEskdvNYWJe2IpcwfXRzSKOm0ylhpIonm9hF2DO/OKJvJAyHgFSoLH+wjm6O5r2dSbSglGTKVhee46m88mZlZk8NnAvG9JdeksZ5ymrQWltamKqSUf4zQIDAQAB",

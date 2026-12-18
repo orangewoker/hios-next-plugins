@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "pluginId": "flow-page",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "files": [
     {
       "path": "README.md",
-      "size": 10612,
-      "sha256": "2b7ef404d68041206bbff44717c71991ee1669b45709dd6ef395ad7df39273f0"
+      "size": 10779,
+      "sha256": "66feb8683d07fe7e2f811e7c41e39492a9cc4baf9181658778b4cf836602ce3d"
     },
     {
       "path": "app/index.html",
@@ -36,7 +36,7 @@
     {
       "path": "chrome/manifest.json",
       "size": 1722,
-      "sha256": "ba6a0a79501f1f28015df7e48f587a07ae844db4ccf5b12535b5bb2f5145188e"
+      "sha256": "28e5b859858f6ee2cc90114db8df7bbf6d897108f9bcd5bbb8464faa1e0537d3"
     },
     {
       "path": "chrome/popup.html",
@@ -60,8 +60,8 @@
     },
     {
       "path": "chrome/providers/studio.js",
-      "size": 10289,
-      "sha256": "138f43d9a6af634010f888615f510cf6134388ed9009725b20c47b5d71923eb2"
+      "size": 10974,
+      "sha256": "ea4910deaf0e27e76c88896033adfc2d0036e00b2dd8fd9fd267c2b8cf944091"
     },
     {
       "path": "chrome/worker.js",
@@ -71,7 +71,7 @@
     {
       "path": "plugin.json",
       "size": 607,
-      "sha256": "163871bcf1cee93f4ecb7213c4a689e2a80b3ea3f64de34e04fd0f0bf1ea0e8c"
+      "sha256": "92ff408aefc7034fcd8c578706ddef207c8e013e6f5dab317d67c182b1675453"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -100,8 +100,8 @@
     },
     {
       "path": "versions.json",
-      "size": 2116,
-      "sha256": "b6219e4d94cc9c9836a10512f5b5b79b5fbea4e25aaa990bc2035509202bfb67"
+      "size": 2618,
+      "sha256": "c9c70eb6cbdf1ff5ca1d6b2292bedf2482316d61fe4ba59622cd921d4b3401b3"
     }
   ]
 }

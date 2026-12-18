@@ -3,6 +3,15 @@
   "pluginId": "flow-page",
   "versions": [
     {
+      "version": "0.2.4",
+      "ref": "flow-page-v0.2.4",
+      "releasedAt": "2026-12-18",
+      "notes": [
+        "修复 AI Studio 上传多张参考图后，网页已生成但画布一直等待的问题。识别同一轮中分开的图片与文字，只回传提示词之后的模型结果，排除思考内容。",
+        "Chrome 扩展升级至 1.1.11。在线更新后请在 chrome://extensions 重新加载扩展，再刷新 AI Studio 页面。不会重发旧任务。"
+      ]
+    },
+    {
       "version": "0.2.3",
       "ref": "flow-page-v0.2.3",
       "releasedAt": "2026-12-18",
