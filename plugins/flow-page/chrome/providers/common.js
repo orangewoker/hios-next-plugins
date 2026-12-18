@@ -284,6 +284,7 @@ function installGooglePage(createAdapter) {
       check((await post('accept', { nativeOriginal })).ok, '未确认接单');
       await adapter.prepare(job);
       blank(job);
+      const names = [];
       for (let index = 0; index < job.refs; index++) {
         job.stage = '上传参考素材 ' + (index + 1) + '/' + job.refs;
         const { ref } = await post('ref', { index });
@@ -291,7 +292,9 @@ function installGooglePage(createAdapter) {
         await verify();
         adapter.guard();
         const files = new DataTransfer();
-        files.items.add(new File([blob], 'hios-' + index + '.' + blob.type.split('/')[1], { type: blob.type }));
+        const name = 'hios-' + index + '.' + blob.type.split('/')[1];
+        names.push(name);
+        files.items.add(new File([blob], name, { type: blob.type }));
         const field = adapter.editor();
         const before = attachments().length;
         field.focus();
@@ -299,10 +302,10 @@ function installGooglePage(createAdapter) {
           new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: files })
         );
         await until(
-          () =>
+          () => adapter.refsReady ? adapter.refsReady(names) :
             attachments().length > before &&
             !query('[aria-busy=true],mat-progress-spinner,[role=progressbar]').length,
-          '没有确认参考图上传，未提交，请检查专用页',
+          '未确认参考图 ' + (index + 1) + '/' + job.refs + '（' + name + '）处理完成，未提交，请检查专用页',
           45000
         );
       }
@@ -324,7 +327,7 @@ function installGooglePage(createAdapter) {
         !adapter.turns().length &&
         adapter.editor() === field &&
         read(field) === clean(job.prompt) &&
-        attachments().length >= job.refs &&
+        (adapter.refsReady && job.refs ? adapter.refsReady(names) : attachments().length >= job.refs) &&
         adapter.selected(job) &&
         enabled(adapter.send());
       await until(ready, '网页未确认提示词、模型或发送按钮，未提交', 12000);
@@ -432,17 +435,31 @@ function installGooglePage(createAdapter) {
     }
     if (msg.action === 'inspect') return inspect();
     if (msg.action === 'probe') return message({ action: 'probe', identity: await identity() });
-    if (msg.action === 'state')
+    if (msg.action === 'state') {
+      // Reloading a saved Studio conversation loses the in-memory completion
+      // record. Ask for a reset BEFORE the host assigns any queued job.
+      const occupied = site === 'studio' && !running && !inspecting &&
+        (!fresh() || adapter.turns().length > 0 || attachments().length > 0);
+      // Chrome can finish navigation before Playground mounts the composer.
+      // Keep reporting any in-flight work or failure, but don't offer an
+      // unready new document to the host.
+      if (site === 'studio' && !running && !completed && !failure && !occupied && !adapter.editor())
+        return { project, pageId, identity: '' };
       return {
         project,
         identity: inspecting ? '' : await identity(),
         pageId,
         running: running?.id,
         stage: running?.stage,
-        reset: !!completed && !running,
+        reset: !running && (!!completed || occupied),
         ...failure,
       };
-    if (msg.action === 'reset' && msg.pageId === pageId && completed && !running && !inspecting) {
+    }
+    if (msg.action === 'reset' && msg.pageId === pageId && !running && !inspecting) {
+      if (!completed) {
+        check(site === 'studio' && (!fresh() || adapter.turns().length || attachments().length), '页面状态已变化');
+        return { newTab: true };
+      }
       if (
         (await identity()) !== completed.identity ||
         !sameConversation() ||
@@ -452,6 +469,9 @@ function installGooglePage(createAdapter) {
         attachments().length ||
         busy()
       ) {
+        // A re-render can replace the previous turn elements. Never overwrite
+        // that page or let a second poll dispatch into the old conversation.
+        if (site === 'studio') return { newTab: true };
         completed = null;
         return { error: '专用页已被修改，未清空草稿' };
       }

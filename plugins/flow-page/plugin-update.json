@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "pluginId": "flow-page",
-  "version": "0.2.1",
+  "version": "0.2.3",
   "files": [
     {
       "path": "README.md",
-      "size": 10180,
-      "sha256": "b0837ab047d3b0e5e26bd4962a3f4f88252ca1e005d2196de83806df1d46efc8"
+      "size": 10612,
+      "sha256": "2b7ef404d68041206bbff44717c71991ee1669b45709dd6ef395ad7df39273f0"
     },
     {
       "path": "app/index.html",
@@ -35,8 +35,8 @@
     },
     {
       "path": "chrome/manifest.json",
-      "size": 1721,
-      "sha256": "d3b570884453887acb6201786bc83a927ad584e8cda12a73bad26d5f23af00ca"
+      "size": 1722,
+      "sha256": "ba6a0a79501f1f28015df7e48f587a07ae844db4ccf5b12535b5bb2f5145188e"
     },
     {
       "path": "chrome/popup.html",
@@ -50,8 +50,8 @@
     },
     {
       "path": "chrome/providers/common.js",
-      "size": 20635,
-      "sha256": "7bdcb68f5ab0d7d3563b95c62bc1d4d1a2a361c403a671dec46e0ae94a2d6459"
+      "size": 21933,
+      "sha256": "9f6542e753926aa66efb6b30e618cad02205c9ef64475017139685c4f1d1de1f"
     },
     {
       "path": "chrome/providers/gemini.js",
@@ -60,18 +60,18 @@
     },
     {
       "path": "chrome/providers/studio.js",
-      "size": 8946,
-      "sha256": "69556440e71dfcb9b9d356ba7a19e7b330b148933a7eb9c273592bb99774d174"
+      "size": 10289,
+      "sha256": "138f43d9a6af634010f888615f510cf6134388ed9009725b20c47b5d71923eb2"
     },
     {
       "path": "chrome/worker.js",
-      "size": 16155,
-      "sha256": "1595404bfaeb184cedd5b715f68dcf5d718208b68eb7b5b04254d30bf012ee5d"
+      "size": 17070,
+      "sha256": "ef90ef88033266042bed9a6ed971b89b0485169108ccf72f39061b6f7f30e170"
     },
     {
       "path": "plugin.json",
       "size": 607,
-      "sha256": "49591643c7a69957ae5069b4f7b34f0d302014c4c69996887e6522121aab4316"
+      "sha256": "163871bcf1cee93f4ecb7213c4a689e2a80b3ea3f64de34e04fd0f0bf1ea0e8c"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -100,8 +100,8 @@
     },
     {
       "path": "versions.json",
-      "size": 1595,
-      "sha256": "51c6976d2d71f6a7f24fc67088c049d166455ab614e8a83fdcf653c673e1c866"
+      "size": 2116,
+      "sha256": "b6219e4d94cc9c9836a10512f5b5b79b5fbea4e25aaa990bc2035509202bfb67"
     }
   ]
 }

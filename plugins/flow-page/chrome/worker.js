@@ -148,15 +148,18 @@ async function preflight(tab) {
   if (result?.retry) return { reason: result.error };
   if (!result?.error || result.error === '页面请求无效')
     return { reason: '网页尚未连接新版扩展，请刷新后重新打开扩展。' };
+  return { reason: result.error, startUrl: newChatUrl(tab.url, project) };
+}
+function newChatUrl(url, project) {
   // Use only the known new-chat URL and numeric account selector, never
   // forward a conversation ID, prompt, or arbitrary query from a shared URL.
-  const current = new URL(tab.url);
+  const current = new URL(url);
   const start = new URL(project);
   const prefix = current.pathname.match(/^\/u\/\d+(?=\/)/)?.[0];
   const account = current.searchParams.get('authuser');
   if (prefix) start.pathname = prefix + start.pathname;
   else if (/^\d+$/.test(account)) start.searchParams.set('authuser', account);
-  return { reason: result.error, startUrl: start.href };
+  return start.href;
 }
 async function probe(binding) {
   const tab = await projectTab(binding);
@@ -208,7 +211,19 @@ async function poll(site) {
           ? '等待网页确认接单'
           : state.failure || '已连接';
     if (answer.reset && state.reset && !state.running && site !== 'flow') {
-      await sendToPage(tab, { action: 'reset', pageId: state.pageId });
+      const result = await sendToPage(tab, { action: 'reset', pageId: state.pageId });
+      if (site === 'studio' && result?.newTab && state.identity === binding.identity) {
+        const key = tabKey(site);
+        if (pairing || (await session.get(key))[key] !== tab.id) return;
+        // Bound the fallback if Studio redirects the fresh tab to history.
+        if ((await session.get('studioRecovery')).studioRecovery === tab.id)
+          throw Error('AI Studio 新页仍有对话，请在空白 Playground 重新连接');
+        const next = await chrome.tabs.create({
+          windowId: tab.windowId, active: false, url: newChatUrl(tab.url, binding.project),
+        });
+        if (!pairing && (await session.get(key))[key] === tab.id)
+          await session.set({ [key]: next.id, studioRecovery: next.id });
+      }
       return;
     }
     if (answer.focus) await focus(tab).catch(() => {});
@@ -217,6 +232,7 @@ async function poll(site) {
     }
     if (answer.job) {
       const ack = await sendToPage(tab, { action: 'run', job: answer.job }).catch(() => null);
+      if (site === 'studio' && ack?.ok) await session.set({ studioRecovery: null });
       // A lost reply is not a rejection: the page may already have accepted.
       // Let the host reconcile it on the next heartbeat, never replay a click.
       if (!ack && answer.job.pageId) {

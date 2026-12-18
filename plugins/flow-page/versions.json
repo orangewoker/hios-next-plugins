@@ -3,6 +3,16 @@
   "pluginId": "flow-page",
   "versions": [
     {
+      "version": "0.2.3",
+      "ref": "flow-page-v0.2.3",
+      "releasedAt": "2026-12-18",
+      "notes": [
+        "Chrome 扩展升级到 1.1.10。在线更新后请在 chrome://extensions 重新加载扩展，并打开新的 AI Studio 空白页。",
+        "适配 AI Studio 的 Remove media 附件卡片，逐张核对参考图，避免无关加载动画导致上传确认超时。",
+        "遇到历史对话或残留附件时保留原页，在新任务到来时另开空白 Playground。"
+      ]
+    },
+    {
       "version": "0.2.1",
       "ref": "flow-page-v0.2.1",
       "releasedAt": "2026-12-16",

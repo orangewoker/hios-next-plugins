@@ -143,7 +143,29 @@ installGooglePage(({ query, unique, clean, button, label, enabled, click, until,
         ).filter((e) => !e.closest('ms-chat-turn,[role=dialog],ms-system-instructions'))
       ),
     attachments:
-      'ms-prompt-input ms-file-chunk,ms-prompt-input ms-image-chunk,ms-prompt-input ms-file-chip,ms-prompt-input img,[aria-label^="Remove file" i],[aria-label^="Remove image" i]',
+      'ms-prompt-input ms-file-chunk,ms-prompt-input ms-image-chunk,ms-prompt-input ms-file-chip,ms-prompt-input img,[aria-label^="Remove file" i],[aria-label^="Remove image" i],[aria-label^="Remove media" i],footer img[alt^="hios-"]',
+    refsReady(names) {
+      const root = this.editor()?.closest('footer,[role=contentinfo]') || this.editor()?.closest('ms-prompt-input');
+      if (!root) return false;
+      // Studio renders the attachment strip beside the text input. Count cards,
+      // not the thumbnail and its remove button as two separate attachments.
+      const remove = '[aria-label^="Remove media" i],[aria-label^="Remove file" i],[aria-label^="Remove image" i]';
+      const buttons = query(remove, root);
+      const busy = '[aria-busy=true],mat-progress-spinner,[role=progressbar]';
+      if (buttons.length !== names.length || query(busy, root).length) return false;
+      return buttons.every((button, i) => {
+        for (let card = button.parentElement; card && card !== root; card = card.parentElement) {
+          if (query(remove, card).length !== 1) break;
+          const text = clean(card.innerText);
+          const named = query('img', card).some(img => label(img) === names[i] || img.alt === names[i]) ||
+            text.split(/\s+/).includes(names[i]);
+          if (!named) continue;
+          if (/[1-9][\d,.\s]*\s*(?:tokens?\b|令牌|词元)/i.test(text)) return true;
+          if (!/^Remove media/i.test(label(button))) return true;
+        }
+        return false;
+      });
+    },
     send: () =>
       button(/^(?:run|运行)(?:\s*(?:ctrl|⌘|cmd|control).*)?$/i) ||
       unique(query('ms-run-button button,button.run-button')),
