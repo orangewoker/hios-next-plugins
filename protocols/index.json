@@ -4,6 +4,949 @@
   "protocols": [
     {
       "schemaVersion": 2,
+      "id": "community.xinbao",
+      "version": "2.0.0",
+      "minEngineVersion": 3,
+      "label": "心宝 Xinbao 全能协议",
+      "summary": "基于 xinbao-api-skill（目录 rev.33，共 58 个模型）完整适配心宝 API：3 款多模态对话（含 spft 视频理解）、16 款异步生图（Gemini 含全能图片3 8K/透明图/放大、GPT Image、Seedream 5.0/5.5/Office/自由尺寸）、32 款视频（Seedance content + 含 HappyWan/Wan3/H3/O-Flash/SD2.5 在内的 unified 全家桶）、Seed Audio 1.5 五模式配音作曲及 6 款 ComfyUI 图像/深度工具；本地参考素材自动通过本机 PicGo 转公网直链。",
+      "author": "HIOS 官方",
+      "tags": ["全能聚合", "生图", "视频", "HappyWan", "配音作曲", "PicGo"],
+      "runtimeProtocol": "declarative",
+      "categories": ["llm", "multimodal", "image", "video", "audio", "task"],
+      "auth": {
+        "type": "bearer",
+        "header": "Authorization",
+        "prefix": "Bearer "
+      },
+      "operations": {},
+      "modelProfiles": {},
+      "declarative": {
+        "baseUrlPlaceholder": "https://api.xinbao-ai.com",
+        "hostPatterns": ["api.xinbao-ai.com", "*.xinbao-ai.com"],
+        "allowedUploadHosts": ["async.xinbao-ai.com", "api.xinbao-ai.com"],
+        "allowEmptyPromptWithMedia": true,
+        "modelsListPath": "data[].id",
+        "verify": {
+          "endpoint": "/v1/models",
+          "method": "GET",
+          "okStatuses": [200]
+        },
+        "uploads": [
+          {
+            "mode": "picgo",
+            "appliesTo": ["image", "video", "audio"]
+          }
+        ],
+        "staticModels": [
+          { "id": "gemini-3-flash-c", "label": "Gemini 3 Flash (对话/看图)", "category": "llm", "supportsVision": true },
+          { "id": "gemini-3-pro-preview-c", "label": "Gemini 3 Pro (对话/看图)", "category": "llm", "supportsVision": true },
+          { "id": "spft", "label": "SPFT 视频理解", "category": "llm", "supportsVision": true },
+
+          { "id": "gemini-3.1-flash-lite-image", "label": "全能图片2 lite", "category": "image", "supportsEdit": true },
+          { "id": "gemini-3.1-flash-image-preview", "label": "全能图片2", "category": "image", "supportsEdit": true },
+          { "id": "gemini-nano-banana-2.1", "label": "全能图片2.1", "category": "image", "supportsEdit": true },
+          { "id": "gemini-nano-banana-3", "label": "全能图片3 (支持8K/透明/放大)", "category": "image", "supportsEdit": true },
+          { "id": "gemini-nano-banana-3-vip", "label": "全能图片3 Vip (支持8K/透明/放大)", "category": "image", "supportsEdit": true },
+          { "id": "gemini-3-pro-image-preview", "label": "全能图片Pro", "category": "image", "supportsEdit": true },
+          { "id": "gemini-3-pro-image-preview-vip", "label": "全能图片Pro Vip", "category": "image", "supportsEdit": true },
+          { "id": "gemini-3-pro-image-preview-svip", "label": "全能图片Pro Svip", "category": "image", "supportsEdit": true },
+
+          { "id": "gpt-image-2.6", "label": "全能图片G2.6", "category": "image", "supportsEdit": true },
+          { "id": "gpt-image-2-oai", "label": "全能图片G2 OAI", "category": "image", "supportsEdit": true },
+          { "id": "gpt-image-2.6-sunburst-oai", "label": "全能图片G2.6 S OAI", "category": "image", "supportsEdit": true },
+          { "id": "gpt-image-2.6-sunburst-max-oai", "label": "全能图片G2.6 S Max OAI", "category": "image", "supportsEdit": true },
+
+          { "id": "doubao-seedream-5-0", "label": "Seedream 5.0", "category": "image", "supportsEdit": true },
+          { "id": "seedream-5.5", "label": "Seedream 5.5 (2K特惠)", "category": "image", "supportsEdit": true },
+          { "id": "seedream-5.5-office", "label": "Seedream 5.5 Office (支持3K)", "category": "image", "supportsEdit": true },
+          { "id": "seedream-5.5-office-size", "label": "Seedream 5.5 Office 自由尺寸", "category": "image", "supportsEdit": true },
+
+          { "id": "gqfd", "label": "心宝工具 · 高清放大 (4K)", "category": "image", "supportsEdit": true },
+          { "id": "yjqz", "label": "心宝工具 · 一键去噪", "category": "image", "supportsEdit": true },
+          { "id": "qwkt", "label": "心宝工具 · 精准抠图 (透明PNG)", "category": "image", "supportsEdit": true },
+          { "id": "tmkt", "label": "心宝工具 · 透明抠图 (透明PNG)", "category": "image", "supportsEdit": true },
+          { "id": "qndg", "label": "心宝工具 · 全能打光", "category": "image", "supportsEdit": true },
+
+          { "id": "seedance-2.0-480p", "label": "全能视频S2 · 480p", "category": "video" },
+          { "id": "seedance-2.0-720p", "label": "全能视频S2 · 720p", "category": "video" },
+          { "id": "seedance-2.0-fast-480p", "label": "全能视频S2 Fast · 480p", "category": "video" },
+          { "id": "seedance-2.0-fast-720p", "label": "全能视频S2 Fast · 720p", "category": "video" },
+          { "id": "seedance-2.5-480p", "label": "全能视频S2.5 · 480p", "category": "video" },
+          { "id": "seedance-2.5-720p", "label": "全能视频S2.5 · 720p", "category": "video" },
+
+          { "id": "ty25-seedanceflash-2.5-480p", "label": "SD2.5 Flash 特价 · 480p", "category": "video" },
+          { "id": "ty25-seedanceflash-2.5-720p", "label": "SD2.5 Flash 特价 · 720p", "category": "video" },
+          { "id": "ty25-seedance-2.5-480p", "label": "SD2.5 Pro 特价 · 480p", "category": "video" },
+          { "id": "ty25-seedance-2.5-720p", "label": "SD2.5 Pro 特价 · 720p", "category": "video" },
+          { "id": "ty25-seedance-2.5-1080p", "label": "SD2.5 Pro 特价 · 1080p", "category": "video" },
+          { "id": "ty25-sd25proc-720p", "label": "SD2.5 Pro 特价(次·需参考图) · 720p", "category": "video" },
+          { "id": "ty-sd2fastc", "label": "SD2.0 Fast 特价(次)", "category": "video" },
+          { "id": "ty-sd2proc", "label": "SD2.0 Pro 特价(次)", "category": "video" },
+
+          { "id": "tyom-gemini-omni-1.2-flash-720p", "label": "O Flash 1.2(次) · 720p", "category": "video" },
+          { "id": "tyom-gemini-omni-1.2-flash-1080p", "label": "O Flash 1.2(次) · 1080p", "category": "video" },
+          { "id": "tyom-gemini-omni-1.2-flash-4k", "label": "O Flash 1.2(次) · 4K", "category": "video" },
+
+          { "id": "ty-minimaxh3", "label": "MiniMax H3(次) · 2K", "category": "video" },
+          { "id": "tyh3-minimaxh3v-768p", "label": "MiniMax H3V Pro(次) · 768p", "category": "video" },
+          { "id": "tyh3-minimaxh3v-2k", "label": "MiniMax H3V Pro(次) · 2K", "category": "video" },
+
+          { "id": "tyw3-wan3.0-720p", "label": "Wan 3.0 · 720p", "category": "video" },
+          { "id": "tyw3-wan3.0-1080p", "label": "Wan 3.0 · 1080p", "category": "video" },
+          { "id": "tyw3-wan3.0vip-720p", "label": "Wan 3.0 VIP · 720p", "category": "video" },
+          { "id": "tyw3-wan3.0vip-1080p", "label": "Wan 3.0 VIP · 1080p", "category": "video" },
+          { "id": "tyw3-wan3c-720p", "label": "Wan 3.0 特价(次) · 720p", "category": "video" },
+
+          { "id": "tyw3-wan4.0-480p", "label": "HappyWan 全参版 · 480p", "category": "video" },
+          { "id": "tyw3-wan4.0-720p", "label": "HappyWan 全参版 · 720p", "category": "video" },
+          { "id": "tyw3-wan4.0-1080p", "label": "HappyWan 全参版 · 1080p", "category": "video" },
+          { "id": "tyw3a-wan4.0-720p", "label": "HappyWan 图音版 · 720p", "category": "video" },
+          { "id": "tyw3a-wan4.0-1080p", "label": "HappyWan 图音版 · 1080p", "category": "video" },
+          { "id": "tyw3-wan4c-480p", "label": "HappyWan 特价(次) · 480p", "category": "video" },
+          { "id": "tyw3-wan4c-720p", "label": "HappyWan 特价(次) · 720p", "category": "video" },
+          { "id": "sdsp", "label": "心宝工具 · 深度视频", "category": "video" },
+
+          { "id": "tyau-seed-audio-1.5", "label": "Seed Audio 1.5 (配音/音效/作曲)", "category": "audio" }
+        ],
+        "uiParams": [
+          {
+            "key": "imageRatio",
+            "label": "图片比例",
+            "kind": "select",
+            "target": "size",
+            "appliesTo": ["image"],
+            "defaultValue": "1:1",
+            "visibleWhen": [
+              { "field": "model", "notIn": ["gqfd", "yjqz", "qwkt", "tmkt", "qndg", "seedream-5.5-office-size"] },
+              { "field": "geminiTask", "notEquals": "UPSCALE" }
+            ],
+            "options": [
+              { "value": "1:1", "label": "1:1" },
+              { "value": "3:2", "label": "3:2" },
+              { "value": "2:3", "label": "2:3" },
+              { "value": "4:3", "label": "4:3" },
+              { "value": "3:4", "label": "3:4" },
+              { "value": "4:5", "label": "4:5" },
+              { "value": "5:4", "label": "5:4" },
+              { "value": "16:9", "label": "16:9" },
+              { "value": "9:16", "label": "9:16" },
+              { "value": "21:9", "label": "21:9" },
+              { "value": "1:4", "label": "1:4 (长竖图)", "disabledWhen": [{ "field": "model", "notIn": ["gemini-3.1-flash-image-preview", "gemini-3.1-flash-image-preview-vip", "gemini-nano-banana-3", "gemini-nano-banana-3-vip"] }] },
+              { "value": "4:1", "label": "4:1 (超宽横幅)", "disabledWhen": [{ "field": "model", "notIn": ["gemini-3.1-flash-image-preview", "gemini-3.1-flash-image-preview-vip", "gemini-nano-banana-3", "gemini-nano-banana-3-vip"] }] },
+              { "value": "1:8", "label": "1:8 (超长竖图)", "disabledWhen": [{ "field": "model", "notIn": ["gemini-3.1-flash-image-preview", "gemini-3.1-flash-image-preview-vip", "gemini-nano-banana-3", "gemini-nano-banana-3-vip"] }] },
+              { "value": "8:1", "label": "8:1 (全景横幅)", "disabledWhen": [{ "field": "model", "notIn": ["gemini-3.1-flash-image-preview", "gemini-3.1-flash-image-preview-vip", "gemini-nano-banana-3", "gemini-nano-banana-3-vip"] }] }
+            ]
+          },
+          {
+            "key": "quality",
+            "label": "分辨率档位",
+            "kind": "select",
+            "target": "quality",
+            "appliesTo": ["image"],
+            "defaultValue": "2K",
+            "visibleWhen": [
+              { "field": "model", "notIn": ["seedream-5.5", "seedream-5.5-office", "seedream-5.5-office-size", "gqfd", "yjqz", "qwkt", "tmkt", "qndg"] }
+            ],
+            "options": [
+              { "value": "1K", "label": "1K" },
+              { "value": "2K", "label": "2K" },
+              { "value": "4K", "label": "4K" },
+              { "value": "8K", "label": "8K (NB3 专属)", "disabledWhen": [{ "field": "model", "notIn": ["gemini-nano-banana-3", "gemini-nano-banana-3-vip"] }] }
+            ]
+          },
+          {
+            "key": "geminiTask",
+            "label": "任务类型",
+            "kind": "select",
+            "target": "protocolParams",
+            "appliesTo": ["image"],
+            "defaultValue": "GENERATE",
+            "visibleWhen": [{ "field": "model", "in": ["gemini-nano-banana-3", "gemini-nano-banana-3-vip"] }],
+            "options": [
+              { "value": "GENERATE", "label": "常规生图 / 改图" },
+              { "value": "UPSCALE", "label": "单图高清放大 (UPSCALE)" }
+            ]
+          },
+          {
+            "key": "geminiBackground",
+            "label": "背景模式",
+            "kind": "select",
+            "target": "protocolParams",
+            "section": "advanced",
+            "appliesTo": ["image"],
+            "defaultValue": "AUTO",
+            "visibleWhen": [
+              { "field": "model", "in": ["gemini-nano-banana-3", "gemini-nano-banana-3-vip"] },
+              { "field": "geminiTask", "notEquals": "UPSCALE" }
+            ],
+            "options": [
+              { "value": "AUTO", "label": "自动 (AUTO)" },
+              { "value": "TRANSPARENT", "label": "透明背景 PNG" },
+              { "value": "OPAQUE", "label": "不透明 (OPAQUE)" }
+            ]
+          },
+          {
+            "key": "thinkingLevel",
+            "label": "思考强度",
+            "kind": "select",
+            "target": "protocolParams",
+            "section": "advanced",
+            "appliesTo": ["image"],
+            "defaultValue": "MEDIUM",
+            "visibleWhen": [
+              { "field": "model", "in": ["gemini-nano-banana-3", "gemini-nano-banana-3-vip"] },
+              { "field": "geminiTask", "notEquals": "UPSCALE" }
+            ],
+            "options": [
+              { "value": "MINIMAL", "label": "快速 (MINIMAL)" },
+              { "value": "MEDIUM", "label": "均衡 (MEDIUM)" },
+              { "value": "HIGH", "label": "深度 (HIGH)" }
+            ]
+          },
+          {
+            "key": "gptQuality",
+            "label": "GPT 画质档位",
+            "kind": "select",
+            "target": "protocolParams",
+            "appliesTo": ["image"],
+            "defaultValue": "medium",
+            "visibleWhen": [{ "field": "model", "in": ["gpt-image-2-oai", "gpt-image-2.6-sunburst-oai"] }],
+            "options": [
+              { "value": "low", "label": "低 (low)" },
+              { "value": "medium", "label": "中 (medium)" },
+              { "value": "high", "label": "高 (high)" }
+            ]
+          },
+          {
+            "key": "gptMaxQuality",
+            "label": "Sunburst 高阶画质",
+            "kind": "select",
+            "target": "protocolParams",
+            "appliesTo": ["image"],
+            "defaultValue": "xhigh",
+            "visibleWhen": [{ "field": "model", "equals": "gpt-image-2.6-sunburst-max-oai" }],
+            "options": [
+              { "value": "xhigh", "label": "超高 (xhigh)" },
+              { "value": "max", "label": "极致 (max)" }
+            ]
+          },
+          {
+            "key": "transparentBg",
+            "label": "透明背景 PNG",
+            "kind": "boolean",
+            "target": "protocolParams",
+            "section": "advanced",
+            "appliesTo": ["image"],
+            "defaultValue": false,
+            "visibleWhen": [{ "field": "model", "startsWith": "gpt-image-" }]
+          },
+          {
+            "key": "seedreamOfficeTier",
+            "label": "Office 分辨率档",
+            "kind": "select",
+            "target": "protocolParams",
+            "appliesTo": ["image"],
+            "defaultValue": "2K",
+            "visibleWhen": [{ "field": "model", "equals": "seedream-5.5-office" }],
+            "options": [
+              { "value": "1K", "label": "1K" },
+              { "value": "2K", "label": "2K" },
+              { "value": "3K", "label": "3K" }
+            ]
+          },
+          {
+            "key": "customPixelSize",
+            "label": "自由像素尺寸 (宽x高)",
+            "kind": "text",
+            "target": "protocolParams",
+            "appliesTo": ["image"],
+            "placeholder": "如 750x8000（留空用节点尺寸）",
+            "visibleWhen": [{ "field": "model", "equals": "seedream-5.5-office-size" }],
+            "help": "宽高 1–8192，总像素 921600–8294400，比例 1:16 至 16:1。"
+          },
+          {
+            "key": "denoiseStrength",
+            "label": "去噪强度",
+            "kind": "number",
+            "target": "protocolParams",
+            "appliesTo": ["image"],
+            "defaultValue": 0.5,
+            "min": 0,
+            "max": 1,
+            "step": 0.05,
+            "visibleWhen": [{ "field": "model", "equals": "yjqz" }]
+          },
+          {
+            "key": "denoisePortrait",
+            "label": "人像保护模式",
+            "kind": "boolean",
+            "target": "protocolParams",
+            "appliesTo": ["image"],
+            "defaultValue": false,
+            "visibleWhen": [{ "field": "model", "equals": "yjqz" }]
+          },
+          {
+            "key": "toolHighRes",
+            "label": "输出 2K 清晰度",
+            "kind": "boolean",
+            "target": "protocolParams",
+            "appliesTo": ["image"],
+            "defaultValue": false,
+            "visibleWhen": [{ "field": "model", "in": ["tmkt", "qndg"] }]
+          },
+          {
+            "key": "lightIntensity",
+            "label": "光照强度",
+            "kind": "number",
+            "target": "protocolParams",
+            "appliesTo": ["image"],
+            "defaultValue": 1,
+            "min": 0.1,
+            "max": 3,
+            "step": 0.1,
+            "visibleWhen": [{ "field": "model", "equals": "qndg" }]
+          },
+
+          {
+            "key": "seedanceMode",
+            "label": "Seedance 素材模式",
+            "kind": "select",
+            "target": "protocolParams",
+            "appliesTo": ["video"],
+            "defaultValue": "reference",
+            "visibleWhen": [{ "field": "model", "startsWith": "seedance-" }],
+            "options": [
+              { "value": "reference", "label": "全能参考 (图/视频/音频)" },
+              { "value": "first_last", "label": "首帧 / 首尾帧模式" }
+            ]
+          },
+          {
+            "key": "size",
+            "label": "视频比例",
+            "kind": "select",
+            "target": "size",
+            "appliesTo": ["video"],
+            "defaultValue": "16:9",
+            "visibleWhen": [{ "field": "model", "notEquals": "sdsp" }],
+            "options": [
+              { "value": "16:9", "label": "16:9" },
+              { "value": "9:16", "label": "9:16" },
+              { "value": "1:1", "label": "1:1" },
+              { "value": "4:3", "label": "4:3" },
+              { "value": "3:4", "label": "3:4" },
+              { "value": "21:9", "label": "21:9" }
+            ]
+          },
+          {
+            "key": "resolution",
+            "label": "分辨率",
+            "kind": "select",
+            "target": "resolution",
+            "appliesTo": ["video"],
+            "defaultValue": "720p",
+            "visibleWhen": [{ "field": "model", "in": ["ty-sd2fastc", "ty-sd2proc"] }],
+            "options": [
+              { "value": "480p", "label": "480p" },
+              { "value": "720p", "label": "720p" }
+            ]
+          },
+          {
+            "key": "seconds",
+            "label": "时长（秒）",
+            "kind": "integer",
+            "target": "seconds",
+            "appliesTo": ["video"],
+            "defaultValue": 5,
+            "min": 3,
+            "max": 45,
+            "visibleWhen": [{ "field": "model", "notEquals": "sdsp" }]
+          },
+          {
+            "key": "generateAudio",
+            "label": "同时生成音频",
+            "kind": "boolean",
+            "target": "protocolParams",
+            "appliesTo": ["video"],
+            "defaultValue": true,
+            "visibleWhen": [
+              { "field": "model", "notEquals": "sdsp" },
+              { "field": "model", "notEquals": "ty-minimaxh3" },
+              { "field": "model", "notStartsWith": "tyh3-" }
+            ]
+          },
+
+          {
+            "key": "audioMode",
+            "label": "Seed Audio 模式",
+            "kind": "select",
+            "target": "protocolParams",
+            "appliesTo": ["audio"],
+            "defaultValue": "music",
+            "options": [
+              { "value": "music", "label": "作曲 (music)" },
+              { "value": "voice_text", "label": "文本配音 (voice_text)" },
+              { "value": "voice_video", "label": "视频配音 (voice_video)" },
+              { "value": "voice_translation", "label": "翻译配音 (voice_translation)" },
+              { "value": "sound_fx", "label": "视频音效 (sound_fx)" }
+            ],
+            "help": "有视频时 @1 指视频、@2 起指参考音频；无视频时 @1 指第一段参考音频。需确保参考素材为公网 HTTPS 直链或开启本机 PicGo。"
+          },
+          {
+            "key": "audioDuration",
+            "label": "目标时长（秒）",
+            "kind": "integer",
+            "target": "seconds",
+            "appliesTo": ["audio"],
+            "defaultValue": 10,
+            "min": 2,
+            "max": 180,
+            "visibleWhen": [{ "field": "audioMode", "in": ["music", "voice_text"] }]
+          },
+          {
+            "key": "targetLanguage",
+            "label": "翻译目标语言",
+            "kind": "select",
+            "target": "protocolParams",
+            "appliesTo": ["audio"],
+            "defaultValue": "zh",
+            "visibleWhen": [{ "field": "audioMode", "equals": "voice_translation" }],
+            "options": [
+              { "value": "zh", "label": "简体中文 (zh)" },
+              { "value": "en", "label": "英语 (en)" },
+              { "value": "ja", "label": "日语 (ja)" },
+              { "value": "ko", "label": "韩语 (ko)" },
+              { "value": "fr", "label": "法语 (fr)" },
+              { "value": "de", "label": "德语 (de)" },
+              { "value": "es-ES", "label": "西班牙语 (es-ES)" },
+              { "value": "ru", "label": "俄语 (ru)" },
+              { "value": "ar", "label": "阿拉伯语 (ar)" },
+              { "value": "th", "label": "泰语 (th)" },
+              { "value": "vi", "label": "越南语 (vi)" },
+              { "value": "pt-BR", "label": "葡萄牙语-巴西 (pt-BR)" }
+            ]
+          }
+        ],
+        "validationRules": [
+          {
+            "when": [
+              { "field": "model", "in": ["gemini-nano-banana-3", "gemini-nano-banana-3-vip"] },
+              { "field": "geminiTask", "equals": "UPSCALE" }
+            ],
+            "minImages": 1,
+            "maxImages": 1,
+            "message": "全能图片3 高清放大（UPSCALE）模式必须且仅支持 1 张输入图片"
+          },
+          {
+            "when": [{ "field": "model", "in": ["gqfd", "yjqz", "qwkt", "tmkt", "qndg"] }],
+            "minImages": 1,
+            "message": "该心宝图像工具必须连接至少 1 张输入图片"
+          },
+          {
+            "when": [{ "field": "model", "equals": "ty25-sd25proc-720p" }],
+            "minImages": 1,
+            "message": "SD2.5 Pro 特价(次) 至少需要 1 张参考图"
+          },
+          {
+            "when": [{ "field": "model", "equals": "sdsp" }],
+            "minVideos": 1,
+            "message": "深度视频（sdsp）必须连接 1 段输入视频"
+          },
+          {
+            "when": [{ "field": "model", "startsWith": "tyw3a-" }],
+            "maxVideos": 0,
+            "message": "HappyWan 图音版不支持参考视频；请改用 HappyWan 全参版（tyw3-wan4.0-*）或特价版"
+          },
+          {
+            "when": [
+              { "field": "model", "equals": "tyau-seed-audio-1.5" },
+              { "field": "audioMode", "in": ["voice_video", "voice_translation", "sound_fx"] }
+            ],
+            "minVideos": 1,
+            "maxVideos": 1,
+            "message": "当前 Seed Audio 模式需要连接 1 段参考视频"
+          },
+          {
+            "when": [
+              { "field": "model", "equals": "tyau-seed-audio-1.5" },
+              { "field": "audioMode", "in": ["voice_video", "voice_text", "sound_fx"] }
+            ],
+            "minAudios": 1,
+            "maxAudios": 5,
+            "message": "当前 Seed Audio 模式需要连接 1–5 段参考音频"
+          }
+        ],
+        "pipelines": {
+          "image.generate": {
+            "method": "POST",
+            "endpoint": "https://async.xinbao-ai.com/v1/images/generations",
+            "endpointRules": [
+              {
+                "when": [{ "field": "model", "startsWith": "gemini-" }],
+                "endpoint": "https://async.xinbao-ai.com/v1beta/models/{{model}}:generateContent"
+              },
+              {
+                "when": [{ "field": "model", "in": ["gqfd", "yjqz", "qwkt", "tmkt", "qndg"] }],
+                "endpoint": "https://api.xinbao-ai.com/v1/videos"
+              }
+            ],
+            "bodyRules": [
+              {
+                "when": [
+                  { "field": "model", "in": ["gemini-nano-banana-3", "gemini-nano-banana-3-vip"] },
+                  { "field": "geminiTask", "equals": "UPSCALE" }
+                ],
+                "body": {
+                  "contents": [
+                    {
+                      "role": "user",
+                      "parts": [
+                        {
+                          "$spreadMedia": [
+                            {
+                              "from": "first_image",
+                              "itemTemplate": { "inlineData": { "mimeType": "{{mime}}", "data": "{{url}}" } }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "generationConfig": {
+                    "responseModalities": ["IMAGE"],
+                    "imageConfig": {
+                      "output": "url",
+                      "task": "UPSCALE",
+                      "imageSize": {
+                        "$if": [{ "field": "qualityUpper", "in": ["2K", "4K", "8K"] }],
+                        "$then": "{{qualityUpper}}",
+                        "$else": "4K"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "when": [{ "field": "model", "startsWith": "gemini-" }],
+                "body": {
+                  "contents": [
+                    {
+                      "role": "user",
+                      "parts": [
+                        { "text": "{{prompt}}" },
+                        {
+                          "$spreadMedia": [
+                            {
+                              "from": "images",
+                              "itemTemplate": { "inlineData": { "mimeType": "{{mime}}", "data": "{{url}}" } }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "generationConfig": {
+                    "responseModalities": ["IMAGE"],
+                    "imageConfig": {
+                      "output": "url",
+                      "aspectRatio": "{{ratio}}",
+                      "imageSize": "{{qualityUpper}}",
+                      "background": {
+                        "$if": [
+                          { "field": "model", "in": ["gemini-nano-banana-3", "gemini-nano-banana-3-vip"] },
+                          { "field": "geminiBackground", "in": ["TRANSPARENT", "AUTO", "OPAQUE"] }
+                        ],
+                        "$then": "{{params.geminiBackground}}"
+                      }
+                    },
+                    "thinkingConfig": {
+                      "$if": [{ "field": "model", "in": ["gemini-nano-banana-3", "gemini-nano-banana-3-vip"] }],
+                      "$then": { "thinkingLevel": "{{params.thinkingLevel}}" }
+                    }
+                  }
+                }
+              },
+              {
+                "when": [{ "field": "model", "equals": "gpt-image-2.6-sunburst-max-oai" }],
+                "body": {
+                  "model": "{{model}}",
+                  "prompt": "{{prompt}}",
+                  "image": { "$omitEmpty": "{{images}}" },
+                  "response_format": "url",
+                  "size": "{{pixelSize}}",
+                  "quality": "{{params.gptMaxQuality}}",
+                  "background": {
+                    "$if": [{ "field": "transparentBg", "equals": true }],
+                    "$then": "transparent"
+                  },
+                  "output_format": {
+                    "$if": [{ "field": "transparentBg", "equals": true }],
+                    "$then": "png"
+                  }
+                }
+              },
+              {
+                "when": [{ "field": "model", "in": ["gpt-image-2-oai", "gpt-image-2.6-sunburst-oai"] }],
+                "body": {
+                  "model": "{{model}}",
+                  "prompt": "{{prompt}}",
+                  "image": { "$omitEmpty": "{{images}}" },
+                  "response_format": "url",
+                  "size": "{{pixelSize}}",
+                  "quality": "{{params.gptQuality}}",
+                  "background": {
+                    "$if": [{ "field": "transparentBg", "equals": true }],
+                    "$then": "transparent"
+                  },
+                  "output_format": {
+                    "$if": [{ "field": "transparentBg", "equals": true }],
+                    "$then": "png"
+                  }
+                }
+              },
+              {
+                "when": [{ "field": "model", "startsWith": "gpt-image-" }],
+                "body": {
+                  "model": "{{model}}",
+                  "prompt": "{{prompt}}",
+                  "image": { "$omitEmpty": "{{images}}" },
+                  "response_format": "url",
+                  "size": "{{pixelSize}}",
+                  "background": {
+                    "$if": [{ "field": "transparentBg", "equals": true }],
+                    "$then": "transparent"
+                  },
+                  "output_format": {
+                    "$if": [{ "field": "transparentBg", "equals": true }],
+                    "$then": "png"
+                  }
+                }
+              },
+              {
+                "when": [{ "field": "model", "equals": "doubao-seedream-5-0" }],
+                "body": {
+                  "model": "doubao-seedream-5-0",
+                  "prompt": "{{prompt}},{{ratio}}",
+                  "response_format": "url",
+                  "n": 1,
+                  "size": {
+                    "$if": [{ "field": "qualityLower", "equals": "4k" }],
+                    "$then": "4k",
+                    "$else": "2k"
+                  },
+                  "watermark": false,
+                  "image": { "$omitEmpty": "{{images}}" }
+                }
+              },
+              {
+                "when": [{ "field": "model", "equals": "seedream-5.5" }],
+                "body": {
+                  "model": "seedream-5.5",
+                  "prompt": "{{prompt}}",
+                  "response_format": "url",
+                  "n": 1,
+                  "size": "2K",
+                  "aspect_ratio": "{{ratio}}",
+                  "watermark": false,
+                  "image": { "$omitEmpty": "{{images}}" }
+                }
+              },
+              {
+                "when": [{ "field": "model", "equals": "seedream-5.5-office" }],
+                "body": {
+                  "model": "seedream-5.5-office",
+                  "prompt": "{{prompt}}",
+                  "response_format": "url",
+                  "n": 1,
+                  "size": "{{params.seedreamOfficeTier}}",
+                  "aspect_ratio": "{{ratio}}",
+                  "watermark": false,
+                  "image": { "$omitEmpty": "{{images}}" }
+                }
+              },
+              {
+                "when": [{ "field": "model", "equals": "seedream-5.5-office-size" }],
+                "body": {
+                  "model": "seedream-5.5-office-size",
+                  "prompt": "{{prompt}}",
+                  "response_format": "url",
+                  "n": 1,
+                  "size": {
+                    "$if": [{ "field": "customPixelSize", "notEquals": "" }],
+                    "$then": "{{params.customPixelSize}}",
+                    "$else": "{{pixelSize}}"
+                  },
+                  "watermark": false,
+                  "image": { "$omitEmpty": "{{images}}" }
+                }
+              },
+              {
+                "when": [{ "field": "model", "equals": "gqfd" }],
+                "body": {
+                  "model": "gqfd",
+                  "prompt": ".",
+                  "instanceType": "plus",
+                  "nodeInfoList": [
+                    { "nodeId": "308", "fieldName": "image", "fieldValue": "{{firstImage}}" },
+                    { "nodeId": "306", "fieldName": "value", "fieldValue": "false" }
+                  ]
+                }
+              },
+              {
+                "when": [{ "field": "model", "equals": "yjqz" }],
+                "body": {
+                  "model": "yjqz",
+                  "prompt": ".",
+                  "instanceType": "plus",
+                  "nodeInfoList": [
+                    { "nodeId": "58", "fieldName": "image", "fieldValue": "{{firstImage}}" },
+                    { "nodeId": "104", "fieldName": "value", "fieldValue": "{{params.denoiseStrength | string}}" },
+                    { "nodeId": "105", "fieldName": "value", "fieldValue": "{{params.denoisePortrait | string}}" }
+                  ]
+                }
+              },
+              {
+                "when": [{ "field": "model", "equals": "qwkt" }],
+                "body": {
+                  "model": "qwkt",
+                  "prompt": ".",
+                  "nodeInfoList": [
+                    { "nodeId": "470", "fieldName": "image", "fieldValue": "{{firstImage}}" },
+                    { "nodeId": "506", "fieldName": "text", "fieldValue": "{{prompt}}" }
+                  ]
+                }
+              },
+              {
+                "when": [{ "field": "model", "equals": "tmkt" }],
+                "body": {
+                  "model": "tmkt",
+                  "prompt": ".",
+                  "nodeInfoList": [
+                    { "nodeId": "1", "fieldName": "image", "fieldValue": "{{firstImage}}" },
+                    { "nodeId": "76", "fieldName": "text", "fieldValue": "{{prompt}}" },
+                    { "nodeId": "83", "fieldName": "text", "fieldValue": "" },
+                    { "nodeId": "88", "fieldName": "value", "fieldValue": "{{params.toolHighRes | string}}" }
+                  ]
+                }
+              }
+            ],
+            "bodyTemplate": {
+              "model": "qndg",
+              "prompt": ".",
+              "nodeInfoList": [
+                { "nodeId": "29", "fieldName": "image", "fieldValue": "{{firstImage}}" },
+                { "nodeId": "43", "fieldName": "value", "fieldValue": "{{params.toolHighRes | string}}" },
+                { "nodeId": "37", "fieldName": "text", "fieldValue": "{{prompt}}" },
+                { "nodeId": "38", "fieldName": "text", "fieldValue": "" },
+                { "nodeId": "44", "fieldName": "value", "fieldValue": "{{params.lightIntensity | string}}" }
+              ]
+            },
+            "async": {
+              "taskIdPath": "id, task_id, taskId, data.id, data.task_id",
+              "pollUrlPath": "polling_url",
+              "pollEndpoint": "https://async.xinbao-ai.com/v1/tasks/{{taskId}}",
+              "pollEndpointRules": [
+                {
+                  "when": [{ "field": "model", "in": ["gqfd", "yjqz", "qwkt", "tmkt", "qndg"] }],
+                  "endpoint": "https://api.xinbao-ai.com/v1/videos/{{taskId}}"
+                }
+              ],
+              "statusPath": "data.status, status, data.state, state",
+              "pendingValues": ["accepted", "queued", "pending", "waiting"],
+              "runningValues": ["running", "in_progress", "processing"],
+              "succeededValues": ["succeeded", "success", "successful", "completed", "complete", "done", "finished"],
+              "failedValues": ["failed", "fail", "error", "canceled", "cancelled", "uncertain", "not_found"],
+              "errorPath": "error.message, data.error.message, fail_reason, failReason, message",
+              "intervalMs": 5000,
+              "timeoutMs": 1800000
+            },
+            "output": {
+              "kind": "image",
+              "urlPaths": [
+                "result.data[].url",
+                "data.result.data[].url",
+                "result.candidates[].content.parts[!thought].inlineData.data",
+                "candidates[].content.parts[!thought].inlineData.data",
+                "data.results[].url",
+                "results[].url",
+                "data.url",
+                "url"
+              ],
+              "defaultMime": "image/png"
+            }
+          },
+          "video.generate": {
+            "method": "POST",
+            "endpoint": "/v1/videos",
+            "bodyRules": [
+              {
+                "when": [{ "field": "model", "equals": "sdsp" }],
+                "body": {
+                  "model": "sdsp",
+                  "prompt": ".",
+                  "nodeInfoList": [
+                    { "nodeId": "1", "fieldName": "video", "fieldValue": "{{firstVideo}}" }
+                  ]
+                }
+              },
+              {
+                "when": [{ "field": "model", "startsWith": "seedance-" }],
+                "body": {
+                  "model": "{{model}}",
+                  "prompt": "{{prompt}}",
+                  "duration": { "$var": "seconds", "$transform": "int", "$default": 5 },
+                  "ratio": "{{ratio}}",
+                  "generate_audio": { "$var": "params.generateAudio", "$transform": "bool", "$default": true },
+                  "content": [
+                    {
+                      "$spreadMedia": [
+                        {
+                          "when": [{ "field": "seedanceMode", "equals": "first_last" }],
+                          "from": "first_image",
+                          "itemTemplate": { "type": "image_url", "role": "first_frame", "image_url": { "url": "{{url}}" } }
+                        },
+                        {
+                          "when": [{ "field": "seedanceMode", "equals": "first_last" }],
+                          "from": "second_image",
+                          "itemTemplate": { "type": "image_url", "role": "last_frame", "image_url": { "url": "{{url}}" } }
+                        },
+                        {
+                          "when": [{ "field": "seedanceMode", "notEquals": "first_last" }],
+                          "from": "images",
+                          "itemTemplate": { "type": "image_url", "role": "reference_image", "subject_type": "generic", "image_url": { "url": "{{url}}" } }
+                        },
+                        {
+                          "when": [{ "field": "seedanceMode", "notEquals": "first_last" }],
+                          "from": "videos",
+                          "itemTemplate": { "type": "video_url", "role": "reference_video", "video_url": { "url": "{{url}}" } }
+                        },
+                        {
+                          "when": [{ "field": "seedanceMode", "notEquals": "first_last" }],
+                          "from": "audios",
+                          "itemTemplate": { "type": "audio_url", "role": "reference_audio", "audio_url": { "url": "{{url}}" } }
+                        }
+                      ]
+                    },
+                    { "type": "text", "text": "{{prompt}}" }
+                  ]
+                }
+              }
+            ],
+            "bodyTemplate": {
+              "model": "{{model}}",
+              "prompt": "{{prompt}}",
+              "duration": { "$var": "seconds", "$transform": "int", "$default": 5 },
+              "aspect_ratio": "{{ratio}}",
+              "resolution": "{{modelResolution}}",
+              "reference_image_urls": { "$omitEmpty": "{{images}}" },
+              "reference_videos": {
+                "$if": [{ "field": "model", "notStartsWith": "tyw3a-" }],
+                "$then": { "$omitEmpty": "{{videos}}" }
+              },
+              "reference_audios": {
+                "$if": [{ "field": "model", "notStartsWith": "tyom-" }],
+                "$then": { "$omitEmpty": "{{audios}}" }
+              },
+              "audio": {
+                "$if": [
+                  { "field": "model", "notEquals": "ty-minimaxh3" },
+                  { "field": "model", "notStartsWith": "tyh3-" }
+                ],
+                "$then": { "$var": "params.generateAudio", "$transform": "bool", "$default": true }
+              }
+            },
+            "async": {
+              "taskIdPath": "id, task_id, taskId, video_id, videoId, data.id, data.task_id",
+              "pollEndpoint": "/v1/videos/{{taskId}}",
+              "statusPath": "data.status, status, data.state, state",
+              "pendingValues": ["accepted", "queued", "pending", "waiting"],
+              "runningValues": ["running", "in_progress", "processing"],
+              "succeededValues": ["succeeded", "success", "successful", "completed", "complete", "done", "finished"],
+              "failedValues": ["failed", "fail", "error", "canceled", "cancelled", "expired"],
+              "errorPath": "error.message, data.error.message, fail_reason, failReason, data.fail_reason, message",
+              "intervalMs": 5000,
+              "timeoutMs": 1800000
+            },
+            "output": {
+              "kind": "video",
+              "urlPaths": [
+                "data.video_url",
+                "video_url",
+                "data.videoUrl",
+                "videoUrl",
+                "data.result_url",
+                "result_url",
+                "data.url",
+                "url",
+                "data.content.video_url",
+                "content.video_url",
+                "data.output.video_url",
+                "output.video_url",
+                "data.detail.video_url",
+                "detail.video_url",
+                "data.results[].url",
+                "results[].url"
+              ],
+              "defaultMime": "video/mp4"
+            }
+          },
+          "audio.generate": {
+            "method": "POST",
+            "endpoint": "/v1/videos",
+            "bodyTemplate": {
+              "model": "{{model}}",
+              "mode": "{{params.audioMode}}",
+              "prompt": "{{prompt}}",
+              "reference_videos": {
+                "$if": [{ "field": "audioMode", "in": ["voice_video", "voice_translation", "sound_fx"] }],
+                "$then": { "$omitEmpty": "{{videos}}" }
+              },
+              "reference_audios": {
+                "$if": [{ "field": "audioMode", "in": ["voice_video", "voice_text", "sound_fx"] }],
+                "$then": { "$omitEmpty": "{{audios}}" }
+              },
+              "duration": {
+                "$if": [{ "field": "audioMode", "in": ["voice_text", "music"] }],
+                "$then": { "$var": "seconds", "$transform": "int", "$default": 10 }
+              },
+              "target_language": {
+                "$if": [{ "field": "audioMode", "equals": "voice_translation" }],
+                "$then": "{{params.targetLanguage}}"
+              }
+            },
+            "async": {
+              "taskIdPath": "id, task_id, taskId, data.id, data.task_id",
+              "pollEndpoint": "/v1/videos/{{taskId}}",
+              "statusPath": "data.status, status, data.state, state",
+              "pendingValues": ["accepted", "queued", "pending", "waiting"],
+              "runningValues": ["running", "in_progress", "processing"],
+              "succeededValues": ["succeeded", "success", "successful", "completed", "complete", "done", "finished"],
+              "failedValues": ["failed", "fail", "error", "canceled", "cancelled", "expired"],
+              "errorPath": "error.message, data.error.message, fail_reason, failReason, message",
+              "intervalMs": 5000,
+              "timeoutMs": 1800000
+            },
+            "output": {
+              "kind": "audio",
+              "urlPaths": [
+                "audio_url",
+                "data.audio_url",
+                "url",
+                "data.url",
+                "video_url",
+                "data.video_url",
+                "result_url",
+                "data.result_url",
+                "metadata.url",
+                "data.metadata.url"
+              ],
+              "defaultMime": "audio/mpeg"
+            }
+          }
+        }
+      }
+    },
+    {
+      "schemaVersion": 2,
       "id": "community.fal-video",
       "version": "1.0.0",
       "minEngineVersion": 2,
