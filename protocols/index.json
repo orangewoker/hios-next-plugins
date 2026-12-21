@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-21",
+  "protocols": [
+    {
+      "schemaVersion": 2,
+      "id": "community.fal-video",
+      "version": "1.0.0",
+      "minEngineVersion": 2,
+      "label": "fal.ai 视频队列",
+      "summary": "基于 fal.ai Queue API 的声明式视频生成协议（API Key 直接填 fal Key，自动跟随 status_url 与 response_url）。",
+      "author": "HIOS 官方",
+      "tags": ["队列", "视频", "fal.ai"],
+      "runtimeProtocol": "declarative",
+      "categories": ["video", "task"],
+      "auth": {
+        "type": "bearer",
+        "header": "Authorization",
+        "prefix": "Key "
+      },
+      "operations": {},
+      "modelProfiles": {},
+      "declarative": {
+        "baseUrlPlaceholder": "https://queue.fal.run",
+        "hostPatterns": ["queue.fal.run"],
+        "defaultModelCategory": "video",
+        "staticModels": [
+          { "id": "fal-ai/kling-video/v2/master/text-to-video", "label": "Kling v2 Master (文生视频)", "category": "video" },
+          { "id": "fal-ai/wan/v2.2/text-to-video", "label": "Wan 2.2 (文生视频)", "category": "video" }
+        ],
+        "uploads": [{ "mode": "inline-data-url", "appliesTo": ["image"] }],
+        "uiParams": [
+          {
+            "key": "size",
+            "label": "画幅比例",
+            "kind": "select",
+            "target": "size",
+            "defaultValue": "16:9",
+            "options": [
+              { "value": "16:9", "label": "16:9" },
+              { "value": "9:16", "label": "9:16" },
+              { "value": "1:1", "label": "1:1" }
+            ]
+          },
+          {
+            "key": "seconds",
+            "label": "时长",
+            "kind": "select",
+            "target": "seconds",
+            "defaultValue": "5",
+            "options": [
+              { "value": "5", "label": "5 秒" },
+              { "value": "10", "label": "10 秒" }
+            ]
+          }
+        ],
+        "pipelines": {
+          "video.generate": {
+            "method": "POST",
+            "endpoint": "/{{model}}",
+            "bodyTemplate": {
+              "prompt": "{{prompt}}",
+              "aspect_ratio": "{{size}}",
+              "duration": { "$var": "seconds", "$transform": "string", "$default": "5" },
+              "image_url": { "$omitEmpty": "{{firstImage}}" }
+            },
+            "async": {
+              "taskIdPath": "request_id",
+              "pollUrlPath": "status_url",
+              "statusPath": "status",
+              "pendingValues": ["IN_QUEUE"],
+              "runningValues": ["IN_PROGRESS"],
+              "succeededValues": ["COMPLETED"],
+              "failedValues": ["FAILED"],
+              "resultUrlPath": "response_url",
+              "intervalMs": 4000,
+              "timeoutMs": 1200000
+            },
+            "output": {
+              "kind": "video",
+              "urlPaths": ["video.url", "data.video.url"],
+              "defaultMime": "video/mp4"
+            }
+          }
+        }
+      }
+    },
+    {
+      "schemaVersion": 2,
+      "id": "community.kling-official",
+      "version": "1.0.0",
+      "minEngineVersion": 2,
+      "label": "可灵 Kling 官方视频",
+      "summary": "可灵官方直连协议（路由 API Key 填写 AccessKey:SecretKey，自动签发 HS256 JWT，支持首尾帧与 std/pro 模式）。",
+      "author": "HIOS 官方",
+      "tags": ["官方直连", "视频", "JWT"],
+      "runtimeProtocol": "declarative",
+      "categories": ["video", "task"],
+      "auth": {
+        "type": "jwt-hs256",
+        "header": "Authorization",
+        "prefix": "Bearer "
+      },
+      "operations": {},
+      "modelProfiles": {},
+      "declarative": {
+        "baseUrlPlaceholder": "https://api-beijing.klingai.com",
+        "hostPatterns": ["*.klingai.com"],
+        "defaultModelCategory": "video",
+        "staticModels": [
+          { "id": "kling-v2-master", "category": "video" },
+          { "id": "kling-v2-1", "category": "video" },
+          { "id": "kling-v1-6", "category": "video" }
+        ],
+        "uploads": [{ "mode": "inline-base64", "appliesTo": ["image"] }],
+        "uiParams": [
+          {
+            "key": "mode",
+            "label": "生成模式",
+            "kind": "select",
+            "target": "protocolParams",
+            "defaultValue": "std",
+            "options": [
+              { "value": "std", "label": "标准模式 (std)" },
+              { "value": "pro", "label": "高品质模式 (pro)" }
+            ]
+          },
+          {
+            "key": "size",
+            "label": "比例",
+            "kind": "select",
+            "target": "size",
+            "defaultValue": "16:9",
+            "options": [
+              { "value": "16:9", "label": "16:9" },
+              { "value": "9:16", "label": "9:16" },
+              { "value": "1:1", "label": "1:1" }
+            ]
+          },
+          {
+            "key": "seconds",
+            "label": "时长",
+            "kind": "select",
+            "target": "seconds",
+            "defaultValue": "5",
+            "options": [
+              { "value": "5", "label": "5 秒" },
+              { "value": "10", "label": "10 秒" }
+            ]
+          },
+          {
+            "key": "negative_prompt",
+            "label": "负向提示词",
+            "kind": "text",
+            "target": "protocolParams",
+            "section": "advanced",
+            "placeholder": "不希望出现的元素（可选）"
+          }
+        ],
+        "pipelines": {
+          "video.generate": {
+            "method": "POST",
+            "endpoint": "/v1/videos/text2video",
+            "bodyTemplate": {
+              "model_name": "{{model}}",
+              "prompt": "{{prompt}}",
+              "negative_prompt": { "$omitEmpty": "{{params.negative_prompt}}" },
+              "mode": "{{params.mode}}",
+              "aspect_ratio": "{{size}}",
+              "duration": { "$var": "seconds", "$transform": "string", "$default": "5" },
+              "image": { "$omitEmpty": "{{firstImage}}" },
+              "image_tail": { "$omitEmpty": "{{secondImage}}" }
+            },
+            "errorCheck": {
+              "codePath": "code",
+              "successValues": [0],
+              "messagePath": "message"
+            },
+            "async": {
+              "taskIdPath": "data.task_id",
+              "pollEndpoint": "/v1/videos/text2video/{{taskId}}",
+              "statusPath": "data.task_status",
+              "pendingValues": ["submitted"],
+              "runningValues": ["processing"],
+              "succeededValues": ["succeed"],
+              "failedValues": ["failed"],
+              "errorPath": "data.task_status_msg",
+              "intervalMs": 5000,
+              "timeoutMs": 1200000
+            },
+            "output": {
+              "kind": "video",
+              "urlPaths": ["data.task_result.videos[].url"],
+              "defaultMime": "video/mp4"
+            }
+          }
+        }
+      }
+    },
+    {
+      "schemaVersion": 2,
+      "id": "community.async-video-relay",
+      "version": "1.0.0",
+      "minEngineVersion": 2,
+      "label": "通用异步视频中转站",
+      "summary": "适用于提交返回 task_id、GET 轮询状态并提取 video_url 的异步视频中转站，可直接安装或复制微调。",
+      "author": "HIOS 官方",
+      "tags": ["中转站", "视频", "异步模板"],
+      "runtimeProtocol": "declarative",
+      "categories": ["video", "task"],
+      "auth": {
+        "type": "bearer",
+        "header": "Authorization",
+        "prefix": "Bearer "
+      },
+      "operations": {},
+      "modelProfiles": {},
+      "declarative": {
+        "baseUrlPlaceholder": "https://api.example.com",
+        "defaultModelCategory": "video",
+        "staticModels": [{ "id": "my-video-v1", "category": "video" }],
+        "verify": { "endpoint": "/v1/models", "method": "GET", "okStatuses": [200] },
+        "uploads": [{ "mode": "inline-data-url", "appliesTo": ["image", "audio"] }],
+        "uiParams": [
+          {
+            "key": "size",
+            "label": "画面比例",
+            "kind": "select",
+            "target": "size",
+            "defaultValue": "16:9",
+            "options": [
+              { "value": "16:9", "label": "16:9" },
+              { "value": "9:16", "label": "9:16" },
+              { "value": "1:1", "label": "1:1" }
+            ]
+          },
+          {
+            "key": "resolution",
+            "label": "分辨率",
+            "kind": "select",
+            "target": "resolution",
+            "defaultValue": "720p",
+            "options": [
+              { "value": "480p", "label": "480p" },
+              { "value": "720p", "label": "720p" },
+              { "value": "1080p", "label": "1080p" }
+            ]
+          },
+          {
+            "key": "seconds",
+            "label": "时长（秒）",
+            "kind": "integer",
+            "target": "seconds",
+            "defaultValue": 5,
+            "min": 2,
+            "max": 30
+          }
+        ],
+        "pipelines": {
+          "video.generate": {
+            "method": "POST",
+            "endpoint": "/v1/video/generations",
+            "bodyTemplate": {
+              "model": "{{model}}",
+              "prompt": "{{prompt}}",
+              "aspect_ratio": "{{size}}",
+              "resolution": "{{resolution}}",
+              "duration": { "$var": "seconds", "$transform": "int" },
+              "image_urls": { "$omitEmpty": "{{images}}" }
+            },
+            "async": {
+              "taskIdPath": "task_id",
+              "pollEndpoint": "/v1/video/tasks/{{taskId}}",
+              "statusPath": "status",
+              "succeededValues": ["succeeded", "completed", "done"],
+              "failedValues": ["failed", "error", "canceled"],
+              "errorPath": "error.message",
+              "intervalMs": 4000,
+              "timeoutMs": 1200000
+            },
+            "output": {
+              "kind": "video",
+              "urlPaths": ["video_url", "output.video_url", "data.video_url"],
+              "lastFrameUrlPath": "output.last_frame_url",
+              "defaultMime": "video/mp4"
+            }
+          }
+        }
+      }
+    },
+    {
+      "schemaVersion": 2,
+      "id": "community.async-image-relay",
+      "version": "1.0.0",
+      "minEngineVersion": 2,
+      "label": "通用非标生图 / 改图协议",
+      "summary": "适用于自定义字段与风格参数的非标生图/改图平台，可直接安装或复制微调。",
+      "author": "HIOS 官方",
+      "tags": ["中转站", "生图", "改图"],
+      "runtimeProtocol": "declarative",
+      "categories": ["image"],
+      "auth": {
+        "type": "bearer",
+        "header": "Authorization",
+        "prefix": "Bearer "
+      },
+      "operations": {},
+      "modelProfiles": {},
+      "declarative": {
+        "baseUrlPlaceholder": "https://api.example.com",
+        "defaultModelCategory": "image",
+        "staticModels": [{ "id": "my-image-v1", "category": "image", "supportsEdit": true }],
+        "uploads": [{ "mode": "inline-data-url", "appliesTo": ["image"] }],
+        "uiParams": [
+          {
+            "key": "style",
+            "label": "画面风格",
+            "kind": "select",
+            "target": "protocolParams",
+            "section": "advanced",
+            "defaultValue": "auto",
+            "options": [
+              { "value": "auto", "label": "自动" },
+              { "value": "cinematic", "label": "电影感" },
+              { "value": "anime", "label": "二次元" }
+            ]
+          }
+        ],
+        "pipelines": {
+          "image.generate": {
+            "method": "POST",
+            "endpoint": "/v1/images/generate",
+            "bodyTemplate": {
+              "model": "{{model}}",
+              "prompt": "{{prompt}}",
+              "size": "{{size}}",
+              "n": { "$var": "count", "$transform": "int", "$default": 1 },
+              "style": { "$omitEmpty": "{{params.style}}" },
+              "reference_images": { "$omitEmpty": "{{images}}" }
+            },
+            "output": {
+              "kind": "image",
+              "urlPaths": ["data[].url", "images[].url", "output.url"],
+              "base64Paths": ["data[].b64_json", "images[].b64_json"],
+              "defaultMime": "image/png"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
