@@ -350,5 +350,18 @@
       "ranges": ".relight-range",
       "primary": ".mini-pill.primary"
     }
+  },
+  "dieline-studio": {
+    "controls": "button.hios-control:not(.tabs > button):not(.node-switch > button),.die-modal .scan-folder,.die-modal .template-choice,input.hios-control[type=number],input.hios-control[type=text],input.hios-control[type=search],.die-select-trigger,textarea.hios-control",
+    "glass": {
+      "buttons": "button.hios-control:not(.tabs > button):not(.node-switch > button),.die-modal .scan-folder,.die-select-trigger",
+      "fields": "input.hios-control[type=number],input.hios-control[type=text],input.hios-control[type=search],textarea.hios-control",
+      "primary": "button.hios-primary",
+      "panels": ".hios-panel",
+      "ranges": "input.hios-setting[type=range]",
+      "switches": ".studio input.studio-switch[type=checkbox]",
+      "menus": ".studio-menu,.die-select-menu",
+      "options": ".studio-menu .export-option,.die-select-menu .die-select-option,.die-modal .template-choice"
+    }
   }
 }

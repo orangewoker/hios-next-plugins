@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "dieline-studio",
+  "name": "刀模工坊",
+  "version": "0.1.0",
+  "description": "面向平面设计的参数化刀模排版、实时 3D 折叠/软包/服饰样机预览与 AI 开放刀模工作台。",
+  "author": "HIOS Next",
+  "permissions": ["canvas", "filesystem", "agent"],
+  "capabilities": [
+    {
+      "id": "dieline.design",
+      "title": "刀模与样机设计",
+      "description": "参数化盒型、包装袋与服饰印花排版、实时 3D 渲染与 1:1 矢量刀模导出。"
+    }
+  ],
+  "contributes": {
+    "apps": [
+      {
+        "id": "dieline-studio",
+        "title": "刀模工坊",
+        "description": "2D 刀模排版、3D 折叠/样机预览与 AI 开放模板工作台",
+        "entry": "runtime/app.html",
+        "icon": "assets/icon.svg",
+        "category": "design"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "dieline.studio",
+      "title": "刀模工坊",
+      "description": "接入主视觉、条码与参数覆盖，输出 3D 渲染图、2D 展开刀模与矢量文件。",
+      "rendererEntry": "runtime/index.html",
+      "inputs": [
+        { "id": "artwork", "title": "主视觉图稿", "type": "image", "multiple": true },
+        { "id": "barcode", "title": "条码 / 二维码", "type": "image" },
+        { "id": "overrides", "title": "参数 / 文案 JSON", "type": "text" },
+        { "id": "template", "title": "外部刀模 / GLB", "type": "file" }
+      ],
+      "outputs": [
+        { "id": "render3d", "title": "3D 效果图", "type": "image" },
+        { "id": "dieline2d", "title": "2D 刀模图", "type": "image" },
+        { "id": "vector", "title": "矢量刀模", "type": "file" },
+        { "id": "project", "title": "工坊工程", "type": "file" }
+      ],
+      "hidePortLabels": false,
+      "defaultSize": { "width": 720, "height": 540 },
+      "defaultData": {
+        "schema": 1,
+        "templateId": "builtin.box.tuck-straight",
+        "viewMode": "split"
+      }
+    }
+  ],
+  "fileAssociations": [
+    {
+      "extensions": ["hiosdie", "hiospack"],
+      "mimeTypes": ["application/x-hios-dieline", "application/x-hios-pack"],
+      "nodeId": "dieline.studio"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ HIOS Next 官方与社区插件统一仓库。每个插件独立放在 `plugins/
 
 | 插件 | 版本 | 安装 URL |
 | --- | --- | --- |
+| 刀模工坊（应用 + 画布节点） | 0.1.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/dieline-studio`（面向平面与包装设计的参数化刀模排版、实时 3D 折叠/软包/服饰样机预览、HIOS AI 生图/画布联动、Adobe PS 分层 PSD 与 AI 1:1 SVG 双向回传、智能本地烫金/UV/击凸工艺、6 套摄影棚 HDR 布光预设与开放 AI 造模工作台） |
 | 重打光（画布 3D 物理布光节点） | 0.1.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/relight-studio`（离线 3D 实时物理布光编辑器，支持人像/产品/室内三类白模与最多 3 盏独立灯光，编译去假全局光的物理重打光英文/中文提示词，并一键输出 3D 白模布光参考图到画布） |
 | Codex CLI（应用 + AI 路由 + DSH 联动） | 0.1.1 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/codex-cli`（需 HIOS Next ≥ 5.3.1；复用本机 Codex CLI 登录态将对话与看图模型接入 AI 路由与 DSH，支持按需开启 Fast 加速，无需填写 API Key） |
 | Google 页面（应用 + Chrome 扩展多站调度） | 0.2.4 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/flow-page`（需 HIOS Next ≥ 5.3.2 与 Chrome 116+；通过配套 Chrome MV3 扩展 1.1.11 将 Gemini、AI Studio 与 Flow 接入 HIOS，按网站独立调度对话、生图和视频任务，保留旧版 Flow 配对记录与画布路由） |
@@ -71,6 +72,7 @@ plugins/
 - `plugins/barcode-studio` 含由 DXOS barcode 发布代码重构的部分，适用其目录内 `LICENSE` 和 `THIRD_PARTY_NOTICES.md`；不将仓库根 MIT 许可自动扩展至该第三方来源代码。
 - `plugins/sculta-3d` 基于开源项目 `wrong-nebula/sculta` 与 `bbylw/sculta-cn`（`GPL-3.0-or-later`）适配构建，适用其目录内 `LICENSE` 和 `THIRD_PARTY_NOTICES.txt`；作为独立可选的免费开源插件由用户自行选择安装，公开完整对应源码，严禁用于商业售卖或打包获利，不将仓库根 MIT 许可自动扩展至该目录。
 - `plugins/relight-studio` 内置离线打包的 Three.js（`MIT License`）渲染子集，人像中性白模几何衍生自 MakeHuman `base.obj`（`CC0 1.0 Public Domain`）。
+- `plugins/dieline-studio` 内置离线打包的 Three.js（`MIT`）、React（`MIT`）、ag-psd（`MIT`）、Zod（`MIT`）、Zustand（`MIT`）、lucide-react（`ISC`）、saxes / xmlchars（`ISC`）与 clipper2-ts（`BSL-1.0`），许可正文见其目录内 `assets/*-LICENSE.txt`。
 
 
 ## 提示词
