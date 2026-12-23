@@ -3,6 +3,15 @@
   "pluginId": "dieline-studio",
   "versions": [
     {
+      "version": "0.2.1",
+      "ref": "dieline-studio-v0.2.1",
+      "releasedAt": "2026-12-23",
+      "notes": [
+        "全面升级导出保存体验：折叠/360° 旋转视频（MP4/WebM）、4K 透明底/棚拍渲染图、四视角拼图、PS 分层 .psd、AI 1:1 .svg、分层 SVG、印刷 PDF、.hiosdie.json 模板与 .hiospack 工程全部统一接入系统原生「另存为」通道（支持自由选择保存目录、修改文件名、按格式过滤及取消保存提示；客户端升级至支持插件 file-save 通道的主程序版本后自动启用，旧版主程序与独立浏览器自动兼容回退）。",
+        "录制 6 秒折叠 / 旋转视频期间新增进度提示，并在导出完成或取消时清晰反馈保存结果。"
+      ]
+    },
+    {
       "version": "0.2.0",
       "ref": "dieline-studio-v0.2.0",
       "releasedAt": "2026-12-22",

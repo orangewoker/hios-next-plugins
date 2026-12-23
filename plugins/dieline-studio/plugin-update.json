@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "dieline-studio",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "files": [
     {
       "path": "README.md",
@@ -41,32 +41,32 @@
     {
       "path": "plugin.json",
       "size": 2197,
-      "sha256": "5d6dbd8c7590f24d6b94c07b6e54c1e60486ef03a69eede550860eb44f531648"
+      "sha256": "5d6276fc2dfdba60db267e4df1245ccd54cb3b85bce3426cbf1d2b2f726e8367"
     },
     {
       "path": "runtime/app.html",
       "size": 1155,
-      "sha256": "a9f47d29d4bab30a655b2f5b7659dce3131ea03357fc609e815389b54a2833c3"
+      "sha256": "ea6b9708b12ece127e3f8da39ace474959258ab09c7703a1b01fedb8b7a29f2a"
     },
     {
-      "path": "runtime/assets/AiTemplateModal-BKG1SJ3M.js",
+      "path": "runtime/assets/AiTemplateModal-X_tSoGie.js",
       "size": 54001,
-      "sha256": "578136e438d5a450c53d883946cb41909bcd57edecf9e8cd7b5d7cc2ae1fb596"
+      "sha256": "d540a062322ffdb3bf3d1c2989748fe8aaf5f60a279a8a7ee470877afeeae403"
     },
     {
-      "path": "runtime/assets/PreviewCanvas3D-DzXy5Uyt.js",
+      "path": "runtime/assets/PreviewCanvas3D-DwATA8RC.js",
       "size": 4012,
-      "sha256": "5e15bf69fdeb7863071f44826a8d6014c9beb62e7a331682d6369f231246ede2"
+      "sha256": "972c12b7c74c540d5b3564e88cbcb9588b97ea7ff595b387274670db5b318bea"
     },
     {
-      "path": "runtime/assets/TemplateLibraryModal-KEbYeovC.js",
+      "path": "runtime/assets/TemplateLibraryModal-D-m09Epi.js",
       "size": 5529,
-      "sha256": "6fac3e43a07ddd3dabea84adccb406f2c8e3c993f1c514df720d3d18bb9029eb"
+      "sha256": "4049e7b5a2071cfce96ba419fae494b5be93e467c3ecb4e3e3ed6ae92516df39"
     },
     {
-      "path": "runtime/assets/TemplateTrial-CfSnj9Hw.js",
-      "size": 7559,
-      "sha256": "b548be13e8c0bbe4e8a5931a712ac21242e130d4c23ca7a0e1d2fd7fede96ac6"
+      "path": "runtime/assets/TemplateTrial-9fm9D3qa.js",
+      "size": 7667,
+      "sha256": "e7b2c8bc3b8212d92fd534b0c6b1244b0c3cef4a93a2a6b8fb3bf571b597fc7c"
     },
     {
       "path": "runtime/assets/ag-psd-K5PSW9cV.js",
@@ -94,19 +94,19 @@
       "sha256": "4c81dcd54e7e877a79145c4c6fde30ac0e8d857f412b73f48f6970e5d7eab938"
     },
     {
-      "path": "runtime/assets/main-D-GHTYlQ.js",
-      "size": 313531,
-      "sha256": "b616f62adb576adf3c7963e1465368dac389b134dd7d1550d3a893e044680ba0"
-    },
-    {
       "path": "runtime/assets/main-DyyRaobW.css",
       "size": 33177,
       "sha256": "dc9ad30ef0df6013174faa2f1e2ad4ba522765f0030b75254c913b9cfe89aa8d"
     },
     {
-      "path": "runtime/assets/mediaExporter-8krB7Qkf.js",
+      "path": "runtime/assets/main-wCuPQuOY.js",
+      "size": 315685,
+      "sha256": "6c06c103e1d26aa36c3bc4e156fc2858620566fe1f6a5cae8a5df3b3baaee62d"
+    },
+    {
+      "path": "runtime/assets/mediaExporter-B9VJZliM.js",
       "size": 2740,
-      "sha256": "116e4734c61d393020e41f6326c93322f680ff30e522a002f9ebd9c0cbf1abf2"
+      "sha256": "ca7e21944bc401fb6d0f980a7413a3b59c3168ff58b1fdbdf251e7bcec333ae1"
     },
     {
       "path": "runtime/assets/react-2DjJV2TQ.js",
@@ -114,9 +114,9 @@
       "sha256": "2fa023ab319bfa6fe1b409955a144d392c0d012bf9ceda95c0a1c1bd6a83e43f"
     },
     {
-      "path": "runtime/assets/sceneManager-CtpT1X-5.js",
+      "path": "runtime/assets/sceneManager-DNbvI6PS.js",
       "size": 59908,
-      "sha256": "3e95b42c79900c26768c86faae1ba348ffdb0ae65bb1145a57b6e79d23224eac"
+      "sha256": "45fd2d9ac9162ab6d6fc087551850febcf3e5c7a45320d4e40794e8898816a7e"
     },
     {
       "path": "runtime/assets/three-core-BylDomXJ.js",
@@ -131,7 +131,7 @@
     {
       "path": "runtime/index.html",
       "size": 1171,
-      "sha256": "7d5ae210f559d1a9c7f0810a9891f38a8c971b7bf32ace83c97a47ba16c42700"
+      "sha256": "6f7cca03aec0836982828be01cce9fadc7b88ec7815b78b385c04021e8038fd1"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -160,8 +160,8 @@
     },
     {
       "path": "versions.json",
-      "size": 3014,
-      "sha256": "59e763e93ea2cc832f12de95a83b0ad55cd31427bc7e3e47309132fc1608c180"
+      "size": 3795,
+      "sha256": "0386266c1810b1c144b0be7b546dafd2f346e919c77acdfffbe244899ec305eb"
     }
   ]
 }
