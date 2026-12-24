@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "dieline-studio",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "files": [
     {
       "path": "README.md",
@@ -36,32 +36,32 @@
     {
       "path": "plugin.json",
       "size": 2197,
-      "sha256": "01c115e8fa01654fd79f4a5bcfcdb9b16f828d3412a1ce9a4f35483a4e46a93f"
+      "sha256": "b9b3a3afa4b8dc4e01a4a159e33c119299e42d6cc7541dd1d8651fccced1d647"
     },
     {
       "path": "runtime/app.html",
       "size": 1155,
-      "sha256": "d658243035712d6d9508d6114c742db7b2c390f037bb10b4425eb49975ecfbd2"
+      "sha256": "e2f5c7bf9264a5fc0a3d67347063d15424e84f24479ef0113884bf331ce3b79f"
     },
     {
-      "path": "runtime/assets/AiTemplateModal-Dy6zh31x.js",
+      "path": "runtime/assets/AiTemplateModal-DUMoGdID.js",
       "size": 24236,
-      "sha256": "05e775cae361784d2de00a1b5a88253a7bc633b754f7eb178478728d542a8f48"
+      "sha256": "b42bb55377e6f7789ad5aaffc3d9304aee23f96012f3247c00f6de982bdd20ff"
     },
     {
-      "path": "runtime/assets/PreviewCanvas3D-_qicjccG.js",
-      "size": 4105,
-      "sha256": "7594d9a2676cefdf2a9e93870a76e98cdb91153437a323604e8954702697973e"
+      "path": "runtime/assets/PreviewCanvas3D-D42-alPP.js",
+      "size": 4749,
+      "sha256": "cd7a2ac2825b830715f0a2291815b6677e60f50c9ce9aa8e89eb9309f8b03e13"
     },
     {
-      "path": "runtime/assets/TemplateLibraryModal-CKTy6umQ.js",
+      "path": "runtime/assets/TemplateLibraryModal-Cll3nSEB.js",
       "size": 5931,
-      "sha256": "d3ba1d4ba14ec85ec48ad39829963c0d48be135bab07c403ce484f3e5c37ae0d"
+      "sha256": "c2d4fda3b69130788184f2bb51cab12d407f9c0cdf7f980b8a865535ac9cf044"
     },
     {
-      "path": "runtime/assets/TemplateTrial-C7eDY6Gf.js",
-      "size": 7716,
-      "sha256": "80eb9492c3406675968f11d705e239ba5d61d66c7c6c9eb634525679706a8d94"
+      "path": "runtime/assets/TemplateTrial-BEf74Pdl.js",
+      "size": 8050,
+      "sha256": "f96be152e54ad9b0c8951cfa6a5c6a51dba14aec0c81e9ba9a1ada15fdfe525c"
     },
     {
       "path": "runtime/assets/ag-psd-K5PSW9cV.js",
@@ -89,9 +89,9 @@
       "sha256": "4c81dcd54e7e877a79145c4c6fde30ac0e8d857f412b73f48f6970e5d7eab938"
     },
     {
-      "path": "runtime/assets/main-DBHllmJN.js",
-      "size": 638271,
-      "sha256": "9fafbd957739ccf5507a4768f2b390d8604aa0cb1f621dd0d54deeeb72096e22"
+      "path": "runtime/assets/main-B9oAv9Kt.js",
+      "size": 647987,
+      "sha256": "2232223e7bf0ee0dd67fa6dc8ec703a9d502d8186945e515a0ba7bc44f4ab3f7"
     },
     {
       "path": "runtime/assets/main-asvNVjLB.css",
@@ -99,9 +99,9 @@
       "sha256": "9d18ebd092a3d4ae41037120c4028d4a28235e8b688d7a843c115ac8e967b15b"
     },
     {
-      "path": "runtime/assets/mediaExporter-DN3pQ4E0.js",
+      "path": "runtime/assets/mediaExporter-C_IpY_0a.js",
       "size": 2862,
-      "sha256": "78af284d1ec96743d3f539ed98a78f2f5e4493c364dd7a1736acd793b8fa3a4b"
+      "sha256": "ba145adfa35a162802c7d45561a3f1db51974915fdea78add49d4a1181afc169"
     },
     {
       "path": "runtime/assets/react-2DjJV2TQ.js",
@@ -109,9 +109,9 @@
       "sha256": "2fa023ab319bfa6fe1b409955a144d392c0d012bf9ceda95c0a1c1bd6a83e43f"
     },
     {
-      "path": "runtime/assets/sceneManager-Da9m2uY3.js",
-      "size": 108786,
-      "sha256": "20646a08694e4a4e8f5b864f8bcdbf7496581319fbb41ba1f9707899c93661db"
+      "path": "runtime/assets/sceneManager-BZ2_WTRV.js",
+      "size": 112469,
+      "sha256": "5d10e585c1c1f1bf00f1331d176c70738fb7ab64e0c0752e10b972dd4407d119"
     },
     {
       "path": "runtime/assets/three-core-XSFdR2jF.js",
@@ -126,7 +126,7 @@
     {
       "path": "runtime/index.html",
       "size": 1171,
-      "sha256": "eab39fc890016918b12f99b141e83deab9c4c66f41785ffc3ea7887d9dae23d4"
+      "sha256": "8bb592a4883e5b14c2b3991df6215fbb45d03a205ea4df167833695a4d41d681"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -155,8 +155,8 @@
     },
     {
       "path": "versions.json",
-      "size": 21368,
-      "sha256": "11d2173658acfd8500a5bdfa4870d1b066d51cdfd243dac73849ee3be1e90604"
+      "size": 22781,
+      "sha256": "9d4ae4650c629d3f753a0893d2be1fbf955b2202e71cd56a5a5b470c889193e7"
     }
   ]
 }
