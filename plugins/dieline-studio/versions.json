@@ -3,6 +3,14 @@
   "pluginId": "dieline-studio",
   "versions": [
     {
+      "version": "0.5.3",
+      "ref": "dieline-studio-v0.5.3",
+      "releasedAt": "2026-12-24",
+      "notes": [
+        "修复冰咖啡透明冷饮杯 3D 细节：咖啡液面紧贴透明内杯壁与弧形杯底消除侧壁空隙，透明 PET 外壁与宽边扣盖改为单面渲染消除双层半透重影并降低罩面雾度，使琥珀冰美式色彩更深邃通透。"
+      ]
+    },
+    {
       "version": "0.5.2",
       "ref": "dieline-studio-v0.5.2",
       "releasedAt": "2026-12-24",
