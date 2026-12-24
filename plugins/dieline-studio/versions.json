@@ -3,6 +3,16 @@
   "pluginId": "dieline-studio",
   "versions": [
     {
+      "version": "0.6.0",
+      "ref": "dieline-studio-v0.6.0",
+      "releasedAt": "2026-12-24",
+      "notes": [
+        "导出「分层 SVG · 刀线与工艺」全面升级为纯矢量直通管线：导入的外部 `.svg` 矢量图稿改为双轨保留（3D 实时贴图仍走高清光栅，SVG 导出直接解析原始矢量路径），无论平直摆放还是开启「圆台极坐标弯弧（warpArc）」，均直接输出可在 Adobe Illustrator / CorelDRAW / Inkscape 中自由编辑锚点与改色的纯矢量 `<path>`（不再转为 `<image>` 位图），烫金 / 局部 UV / 击凸专色版同步输出纯矢量 `#111111` 路径。",
+        "内置自适应 de Casteljau 细分与圆台极坐标精确雅可比切线弯弧算法：支持多分组嵌套 `<g>`、`<style>`/`<![CDATA[...]]>` 样式表、内联样式、矩阵变换以及 `<path>`/`<rect>`/`<circle>`/`<ellipse>`/`<polygon>`/`<polyline>`/`<line>` 全图形原语，自动保持 C¹ 切线连续、禁止直线弯弧产生默认黑底填充，并在遇到滤镜/渐变/遮罩/位图等特殊 SVG 时平滑回退至 300 DPI 无损位图。",
+        "同步增强 `.hiospack` 工程持久化与弧形刀模出血裁切：`svgSource` 随工程完整保存/还原，重新打开工程导出仍保持纯矢量；使用 Clipper2 精确合并面板与出血外轮廓，消除弧形刀模开启出血时导出 SVG 裁切路径在部分矢量软件中异常消失或出现细缝的问题。"
+      ]
+    },
+    {
       "version": "0.5.9",
       "ref": "dieline-studio-v0.5.9",
       "releasedAt": "2026-12-24",
