@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "dieline-studio",
   "name": "刀模工坊",
-  "version": "0.5.7",
+  "version": "0.5.8",
   "description": "面向平面设计的参数化刀模排版、实时 3D 折叠/软包/服饰样机预览与 AI 开放刀模工作台。",
   "author": "HIOS Next",
   "permissions": ["canvas", "filesystem", "agent"],

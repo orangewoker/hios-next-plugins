@@ -3,6 +3,14 @@
   "pluginId": "dieline-studio",
   "versions": [
     {
+      "version": "0.5.8",
+      "ref": "dieline-studio-v0.5.8",
+      "releasedAt": "2026-12-24",
+      "notes": [
+        "修复导入外部 SVG 矢量图稿时报错「The image argument is a canvas element with a width or height of 0」的问题（保留光栅化后的离屏画布缓存直至图层回收，确保 2D 展开图、3D 实时预览与圆台极坐标弯弧均可稳定渲染）。"
+      ]
+    },
+    {
       "version": "0.5.7",
       "ref": "dieline-studio-v0.5.7",
       "releasedAt": "2026-12-24",
