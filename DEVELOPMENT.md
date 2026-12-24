@@ -196,3 +196,56 @@ PhotoCraft 0.4.0 分层使用 `pipeline:local-layers/v1`，由通用视觉和图
 ## 液态玻璃材质发布
 
 控件材质使用显式选择器接入。详见 `sdk/plugin-ui/GLASS.md`；同步后运行 `node scripts/check-plugin-ui.mjs` 与 `node --test tests/plugin-glass.test.mjs`。每插件递增版本并重建暂存字节增量清单。
+
+## 通用宿主能力协议 v2（HIOS Next ≥ 5.5.2，App 与 Node 双端统一）
+
+从 HIOS Next `5.5.2` 起，应用宿主（`hios-plugin-app/v1`）与节点宿主（`hios-plugin-node/v1`）共用同一套能力分发层与 `init.payload.features` 能力清单（`protocolVersion: 2`）。新插件优先检测 `features` 后直接调用以下标准消息，无需修改主程序或增加按插件 ID 特判的 IPC：
+
+### 1. 文件存储、另存为、批量导出与目录扫描（`filesystem`）
+
+- **`file-store`**：上限提升至 **256 MiB**，支持 `bytes` 或 UTF-8 `text`，支持常见图片 / 视频 / 音频 / PDF / ZIP / JSON / Markdown / CSV / 3D（GLB/STEP/3MF/STL/OBJ）/ 字体（WOFF2/TTF/OTF）及 `application/x-*` MIME。
+- **`file-save`（`features.fileSave`）**：弹出系统原生「另存为」框（支持 `bytes` 或 `text`、最高 256 MiB、`filters`），不向 iframe 泄露磁盘绝对路径，返回 `{ saved, canceled, name, openToken }`；发送 `{ action: 'open', openToken }` 可在系统文件管理器中打开所在目录。
+- **`file-save-batch`（`features.fileSaveBatch`）**：支持用户选择一次目录后批量落盘多文件：
+  - `{ action: 'choose', title? }` → `{ canceled, token }`
+  - `{ action: 'write', token, name, bytes | text, subpath?, overwrite? }` → `{ saved, name }`（`subpath` 仅允许安全相对子目录）
+  - `{ action: 'open', token }` → 打开目标文件夹
+  - 一次性快捷模式：`{ items: [{ name, bytes | text, subpath? }], title?, openAfter? }` → `{ canceled, savedCount, names, token }`
+- **`file-open`（`features.fileOpen`）**：原生文件选择框（`title`、`multiple`、`filters`、`importAsAsset`），单文件上限 64 MiB、总计 256 MiB；`importAsAsset: true` 时直接导入为 `hios-asset://` 地址，否则返回二进制 `bytes`，不泄露本机路径。
+- **`resource-directory` 目录扫描（`features.resourceDirectoryScan`）**：对已授权目录发送 `{ action: 'list-entries', id, prefix?, extensions?, maxDepth?, maxEntries?, includeDirectories? }`（别名 `scan`），直接返回相对路径清单 `entries: [{ path, name, size, modifiedAt, isDirectory }]`（自动跳过符号链接与点开头隐藏文件，无需用户二次选目录或手写 `index.json`）。
+
+### 2. 全栈 AI 与泛化 DSH（`agent`）
+
+- **`ai-request`**：
+  - `catalog` 返回完整模型与 `modes`（`text`、`vision`、`tools`、`generate`、`edit`、`video`、`audio`、`psd`）及 `protocols` 开关。
+  - **`text-complete` / `cancel-text`（`features.aiText`）**：纯文本与多模态看图对话（无需伪造 `tools`），支持 `systemPrompt`、`history`、`temperature` 与最多 8 张本地 `hios-asset://` 图片（单张 ≤ 16 MiB），并发上限 4。
+  - **视频 / 音频异步长任务（`features.aiVideo` / `features.aiAudio`）**：`action: 'start'` 新增 `kind: 'video' | 'audio'`，复用 `status` / `cancel` 轮询协议，自动持久化生成结果并返回 `{ url, name, mime }`；每插件并发任务上限提升至 4。
+  - **泛化 `dsh-*`（`features.aiDsh`）**：任意声明 `agent` 权限的插件均可使用 `dsh-catalog` / `dsh-start` / `dsh-poll` / `dsh-stop` / `dsh-complete` / `dsh-check`，自动按 `plugin:<pluginId>` 隔离会话。
+
+### 3. 调用本插件自有 MCP 后端（`process` 或 `network`，`features.selfMcp`）
+
+- 插件在 `plugin.json`（`schemaVersion: 2`）的 `contributes.mcpServers` 中声明 Node/Python STDIO（需 `process`）或 HTTP（需 `network`）MCP 服务后，前端 iframe 可直接发送 `mcp-request`（应答 `mcp-result`），宿主严格限定仅允许访问**本插件自己声明的 MCP 服务**，自动注入安全工作区 `_context: { root, baseUrl }`：
+  - `{ requestId, action: 'list' }`
+  - `{ requestId, action: 'connect' | 'disconnect', serverId }`
+  - `{ requestId, action: 'call', serverId, toolName, args? }`（或 `toolId: "mcp:<pluginId>.<serverId>:<toolName>"`）
+  - `{ requestId, action: 'read-resource', serverId, uri }` / `{ requestId, action: 'get-prompt', serverId, name, args? }`
+
+### 4. 系统加密凭据存储与网络增强（`network`）
+
+- **`secret-store`（`features.secretStore`，需 `network` 或 `filesystem`）**：按 `(账户, pluginId)` 隔离并使用系统安全存储加密（Windows DPAPI / macOS Keychain），卸载插件自动清理。支持 `set` / `has` / `list` / `delete`，**永不向 iframe 回传明文**。
+- **`network-request`（`features.networkBinary`）**：
+  - 在 `headers` 值、URL 查询参数（以及显式设 `injectSecrets: true` 时的 `body`）中使用 `{{secret:KEY}}` 占位符，由宿主在发起请求前自动解密注入。
+  - 支持 `responseType: 'text' | 'base64' | 'binary'`（二进制响应上限 64 MiB）与 `timeoutMs`（1–180 秒）。
+- **`open-external`（`features.openExternal`）**：发送 `{ requestId, url }`（仅限 `http(s)://`）用系统默认浏览器打开外部文档或网页。
+
+### 5. 画布、素材库与系统剪贴板（`canvas`）
+
+- **`asset-read`（`features.assetRead`）**：App 与 Node 双端统一支持，上限提升至 **64 MiB**，可读取节点连线素材、本插件 `file-store` 资产及（App 端）本地素材库资产。
+- **`assets-list`（`features.assetsList`）**：列出当前账户素材库摘要（`id / name / kind / mime / url / width / height / createdAt`），支持 `kind` 与 `limit` 筛选，不暴露本机路径。
+- **`send-to-canvas`（App 端 `features.sendToCanvas`）**：将图片/媒体/文本直接写入素材库并派发到画布工作区。
+- **`clipboard-write`（`features.clipboard`，需 `canvas` 或 `filesystem`）**：宿主级写入系统剪贴板，支持 `{ text }`（≤ 2 MiB）或 `{ imageBytes | imageDataUrl }`（≤ 32 MiB PNG/JPEG/WebP），兼容 Windows 与 macOS 原生剪贴板。
+
+### 6. 节点自定义超时与状态容量
+
+- `plugin.json` 的 `nodes[]` 支持声明 `timeoutMs`（整数 `5000`–`3600000`，即 5 秒–60 分钟，`features.nodeTimeout`），取代按插件 ID 硬编码超时。
+- 画布节点 JSON `state` 体积上限由 256 KB 提升至 **2 MiB**（大型二进制仍应使用 `file-store`）。
+
