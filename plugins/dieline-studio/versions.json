@@ -3,6 +3,14 @@
   "pluginId": "dieline-studio",
   "versions": [
     {
+      "version": "0.5.1",
+      "ref": "dieline-studio-v0.5.1",
+      "releasedAt": "2026-12-24",
+      "notes": [
+        "新增「不限贴图区域 · 全幅铺满」开关（可在左侧「图稿」面板顶部及 2D 展开刀模右上角工具栏一键切换）：开启后立即解除单面边界裁切、内缩安全区与定位印花框限制（服饰/袋类自动切换全幅满印 AOP），新导入图片默认保持比例直接等比铺满整张刀模，任意图层均可跨面自由拖拽、缩放与旋转，2D 画布、3D 实时渲染、SVG/PDF/PSD 导出及 .hiospack 工程保存全链路同步生效。"
+      ]
+    },
+    {
       "version": "0.5.0",
       "ref": "dieline-studio-v0.5.0",
       "releasedAt": "2026-12-24",

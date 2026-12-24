@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "dieline-studio",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "files": [
     {
       "path": "README.md",
@@ -41,32 +41,32 @@
     {
       "path": "plugin.json",
       "size": 2197,
-      "sha256": "1f28efbe498f680c6661a453661fd0b0248b968bf78cb97501adc0b37d0dad77"
+      "sha256": "82ca47fb5b46fd2f83f006cf5f044bf604223afda97bba3f6ee629e3d67daf51"
     },
     {
       "path": "runtime/app.html",
       "size": 1155,
-      "sha256": "e0671edb8f03a8a91ddddd0a1c74c2e9f97b9f9cdca981e192dced1535e99f69"
+      "sha256": "80ac0f1179ff550bbd42b74b105d0ddb7772b129433fb77e9e24532f93668207"
     },
     {
-      "path": "runtime/assets/AiTemplateModal-D0oY5c7i.js",
+      "path": "runtime/assets/AiTemplateModal-B_o7Pfie.js",
       "size": 54001,
-      "sha256": "0340e66fbc51331c98a70b99893f738d6dcdc463194813fbc41c8e8b5e43d590"
+      "sha256": "56ea550efd7ed41de7d012667704b68a55449ba4ddb631f037291783676dd8bb"
     },
     {
-      "path": "runtime/assets/PreviewCanvas3D-DtZf8b4Q.js",
-      "size": 3976,
-      "sha256": "53cd6b34ed06ce918c25116f390da94cd759f98c88ce043b7ddf7b69e10c1cce"
+      "path": "runtime/assets/PreviewCanvas3D-COUMuipT.js",
+      "size": 3998,
+      "sha256": "aa75949b3c532653704014bf468839ae377f5c315ef334984d6620d678b819a2"
     },
     {
-      "path": "runtime/assets/TemplateLibraryModal-DQVxqUPn.js",
+      "path": "runtime/assets/TemplateLibraryModal-CPF8gsju.js",
       "size": 5868,
-      "sha256": "c1431b4c032c0de60360f8c271cb186ba8df191289bd04df0a60a212d1a9e16e"
+      "sha256": "0e41a43c52c5c110b3e791fad15dd9c98606e5be72c8c5c981713a47634499a0"
     },
     {
-      "path": "runtime/assets/TemplateTrial-WvfkQx1K.js",
+      "path": "runtime/assets/TemplateTrial-C2KGK5Nh.js",
       "size": 7711,
-      "sha256": "ea7bb1cc2a4dd4ccb1fe82adfdef8b18aad81aa8296cb644a28d30aa6ee3415c"
+      "sha256": "3ae3c49ac1449fab07ec0f0b75107fb212e0b8371ea8a140db024e749cef7f85"
     },
     {
       "path": "runtime/assets/ag-psd-K5PSW9cV.js",
@@ -99,14 +99,14 @@
       "sha256": "bca00c3596b420a1dffb7d5258065f341bd544c2dc1a0597bce52f5444161995"
     },
     {
-      "path": "runtime/assets/main-D5QVmd6w.js",
-      "size": 504461,
-      "sha256": "5ee044af3f3c04a2ee06c2c25980758ab7dd83704646b42505c34755b71969b5"
+      "path": "runtime/assets/main-BtH56fbw.js",
+      "size": 505972,
+      "sha256": "22f806729d9452946714c830e90ac60d01eaa6ddc79c554e2cd5f047ecf7a59e"
     },
     {
-      "path": "runtime/assets/mediaExporter-CJhnuLWZ.js",
+      "path": "runtime/assets/mediaExporter-B8jBMSSX.js",
       "size": 2862,
-      "sha256": "e72ad12fb73c755f90c503be663472ec986808900444b4988eb8664254f15015"
+      "sha256": "b8020478cbc9a1faf06e682e045d1fb04843a84b86ee0f2a565956b69c3d579e"
     },
     {
       "path": "runtime/assets/react-2DjJV2TQ.js",
@@ -114,9 +114,9 @@
       "sha256": "2fa023ab319bfa6fe1b409955a144d392c0d012bf9ceda95c0a1c1bd6a83e43f"
     },
     {
-      "path": "runtime/assets/sceneManager-B534D1q5.js",
+      "path": "runtime/assets/sceneManager-DYsS9R0O.js",
       "size": 73524,
-      "sha256": "3b471311fad07ff87a6808f0f19ba659dc0fba15ae61f66282afe46447170070"
+      "sha256": "b92e2f9c5d0c0fa2b9450a23abf3eefd1659431b1453cabc04921cfe4912331d"
     },
     {
       "path": "runtime/assets/three-core-El0gZRn4.js",
@@ -131,7 +131,7 @@
     {
       "path": "runtime/index.html",
       "size": 1171,
-      "sha256": "5c90b84127e8c826cf04c4097fee4626d492a62fa28d64674f0314423e601360"
+      "sha256": "aaa33b54aeac8b4bd51965efdfab0f1c44fd415619094c8baae90c3a200c2c84"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -160,8 +160,8 @@
     },
     {
       "path": "versions.json",
-      "size": 9480,
-      "sha256": "c5be224f3a47d539b216930dae9365486211f789d8b9aa07c8ed3e1af812387a"
+      "size": 10125,
+      "sha256": "8000c29cb1cf9a83e48637c175e566d5c8daab98e688c4823fc982049ff08658"
     }
   ]
 }
