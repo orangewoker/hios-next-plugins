@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginId": "dieline-studio",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "files": [
     {
       "path": "README.md",
@@ -36,32 +36,32 @@
     {
       "path": "plugin.json",
       "size": 2197,
-      "sha256": "6d61f8f0b1dc70d70b0efa3c6b7a99129d804aa2fd4ed4bc19e41fc34c002700"
+      "sha256": "48c1c542cfb7d1329f19f870f0bd618969088598cf0d052549bb20c48b11873c"
     },
     {
       "path": "runtime/app.html",
       "size": 1155,
-      "sha256": "a1a2b16105e337e7def81ff6280fe115cca25beee78f5e5f20647a047946333a"
+      "sha256": "44f4921368acbaea0411f7c2047c15e856e3eac3a9080623e6dd85eb31559c3b"
     },
     {
-      "path": "runtime/assets/AiTemplateModal-CTvjl0aC.js",
+      "path": "runtime/assets/AiTemplateModal-CQHZ563I.js",
       "size": 24236,
-      "sha256": "53bca78c268ac65c0ef73a28f25189a5e4f4d94c3ac77f08b93edbd169f833f7"
+      "sha256": "f95282cc922497c21be6d46900806ec2ba8ac4920affa35e0fd1e8d102a9d830"
     },
     {
-      "path": "runtime/assets/PreviewCanvas3D-CcOl0jsS.js",
+      "path": "runtime/assets/PreviewCanvas3D-KIrv7xH3.js",
       "size": 3998,
-      "sha256": "6e5057996fc155fdd47a2953603e177714f56945f6cfbf636ba16d6b92b1e98c"
+      "sha256": "11cb51d4cbac23bf31319715fdbe8004b16493ee7ba745af29960a3725796451"
     },
     {
-      "path": "runtime/assets/TemplateLibraryModal-CRYyizUe.js",
+      "path": "runtime/assets/TemplateLibraryModal-B4P9ZDzR.js",
       "size": 5931,
-      "sha256": "6d27bbb7bf37ad9f0f6708bf8baa9f85dcca279197dfe9e8ed227a69e0b8d689"
+      "sha256": "02dea9776429eec87f0ee39599cfd445763cf4dd478c7142f1c1c49ce0419eb5"
     },
     {
-      "path": "runtime/assets/TemplateTrial-B5Ji1cFZ.js",
+      "path": "runtime/assets/TemplateTrial-D35n_L2r.js",
       "size": 7716,
-      "sha256": "40796e52213af3c7164d0dc6cbeaf95bbf9a640231ebf81170c9b13e0717242c"
+      "sha256": "1d298dd8b95bbed83959d1f0955d2941d9c5c9ba7b7229433ab443d8a15a6936"
     },
     {
       "path": "runtime/assets/ag-psd-K5PSW9cV.js",
@@ -89,9 +89,9 @@
       "sha256": "4c81dcd54e7e877a79145c4c6fde30ac0e8d857f412b73f48f6970e5d7eab938"
     },
     {
-      "path": "runtime/assets/main-DqBnzOg7.js",
-      "size": 590618,
-      "sha256": "27e16d32f78e6e52f07c1f9827de1e57dd6297f7383110ffa45bf1cd9ed1ea43"
+      "path": "runtime/assets/main-DJ6FHQ2x.js",
+      "size": 595428,
+      "sha256": "f1596012ca195de81366a1c96abc09edb2dd5267af82ce24321a74ef4823e2fc"
     },
     {
       "path": "runtime/assets/main-vR9-eTkI.css",
@@ -99,9 +99,9 @@
       "sha256": "75b5a26fc033a2db24913e29de14747f7e53095b8a1c69ef1878b259f0730ba5"
     },
     {
-      "path": "runtime/assets/mediaExporter-CH49ppIm.js",
+      "path": "runtime/assets/mediaExporter-BIrLcKId.js",
       "size": 2862,
-      "sha256": "0ae6f09ea0afaef64bf5f8e48f9842f4d38580440e6d90def6e908e99d7243db"
+      "sha256": "56d9f21cbc820fbd17e7d9974040f04a47fd6888a372115cd08fda63b0bea859"
     },
     {
       "path": "runtime/assets/react-2DjJV2TQ.js",
@@ -109,9 +109,9 @@
       "sha256": "2fa023ab319bfa6fe1b409955a144d392c0d012bf9ceda95c0a1c1bd6a83e43f"
     },
     {
-      "path": "runtime/assets/sceneManager-DvfcAysr.js",
+      "path": "runtime/assets/sceneManager-Dr4X5BKI.js",
       "size": 79989,
-      "sha256": "959b88e1af0b248ab501905c3e0db1beb80cde2ec23cfc5a3ac1ce50ac74edb1"
+      "sha256": "b4ceada2b96f340d13a807507a8e454f1685aa4b95d9a773e217ec74e8b2c9aa"
     },
     {
       "path": "runtime/assets/three-core-CwlFWhk6.js",
@@ -126,7 +126,7 @@
     {
       "path": "runtime/index.html",
       "size": 1171,
-      "sha256": "df4e492cf2c1a5629e0ad41e3594b3b1ec349751dd20179bb964cbfe19fdabe1"
+      "sha256": "54ccb44b442fe5070e395b08662e56d86517dc3ccb70f8409e44dffb10e1ff51"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -155,8 +155,8 @@
     },
     {
       "path": "versions.json",
-      "size": 18229,
-      "sha256": "b9f0fdc8ef13c00d33e4bebb89c71a01b1b493da070e43b0e84963da83aa8202"
+      "size": 19344,
+      "sha256": "807d15fd5884ae251764907cf55e8cd5f31f2ff3339deda7246d90c579c2071b"
     }
   ]
 }
