@@ -3,6 +3,16 @@
   "pluginId": "dieline-studio",
   "versions": [
     {
+      "version": "0.6.5",
+      "ref": "dieline-studio-v0.6.5",
+      "releasedAt": "2026-12-25",
+      "notes": [
+        "原生兼容 Adobe Illustrator 勾选「保留 Illustrator 编辑功能」直接存储的 SVG 文件：在严格安全拦截前精准清洗无害的 Adobe `ns_*` DTD 命名空间实体、仅含 `<i:aipgfRef>`/`<i:pgfRef>` 的私有 `<foreignObject>` 外壳与末尾 `<i:aipgf>`/`<i:pgf>` 二进制工程块（自动瘦身且彻底解决误报「包含脚本或外部链接」的问题），同时继续严厉拦截未知实体注入、脚本、HTML `<foreignObject>` 与外部网络链接。",
+        "纯矢量解析器、2D 刀模纯矢量视口与分层 SVG 矢量导出全面升级支持 `<defs>`、`<use>` 图形复用、`<clipPath>`（含嵌套剪切蒙版、`clip-rule` 及内部 `<use>` 引用）与 `<switch>`：彻底解决 Illustrator 带剪切蒙版花纹的 SVG 导入后被降级为位图的问题，支持蒙版自动去重与画布外冗余色板瓦片智能剔除。",
+        "开启「圆台极坐标弯弧（warpArc）」时，SVG 内部 `<clipPath>` 剪切蒙版同步进行雅可比精确弯弧变换，2D 无限放大与分层 SVG 导出全程保持 100% 纯矢量可编辑路径（0 位图）。"
+      ]
+    },
+    {
       "version": "0.6.3",
       "ref": "dieline-studio-v0.6.3",
       "releasedAt": "2026-12-24",
