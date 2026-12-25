@@ -3,6 +3,15 @@
   "pluginId": "dieline-studio",
   "versions": [
     {
+      "version": "0.6.6",
+      "ref": "dieline-studio-v0.6.6",
+      "releasedAt": "2026-12-25",
+      "notes": [
+        "新增符合 Adobe（Illustrator / Photoshop）操作习惯的 2D 刀模画布快捷复制：`Alt + 拖动`（macOS `Option + 拖动`）原位克隆图层并直接拖出副本（悬停显示复制光标 `copy`，仅点击不拖不误复制，支持拖到一半按 `Alt` 克隆，整个复制+移动合并为 1 步 `Ctrl+Z` 原子撤销）；`Alt + Shift + 拖动` 支持锁定水平/垂直对齐复制（圆台弯弧 `warpArc` 下沿同心圆弧/径向精准滑移）；`Ctrl + 拖动` 临时关闭参考线吸附。",
+        "同步补齐平面设计常用复制方式：支持 `Ctrl+D` / `Ctrl+J` 快捷再制、`Ctrl+C` / `Ctrl+V` 同面及跨面板复制粘贴，并在图层列表选中项工具栏新增一键复制按钮；克隆图层共享底层图像与纯矢量 SVG 源码缓存，零卡顿且完整保留纯矢量渲染、弯弧与工艺属性。"
+      ]
+    },
+    {
       "version": "0.6.5",
       "ref": "dieline-studio-v0.6.5",
       "releasedAt": "2026-12-25",
