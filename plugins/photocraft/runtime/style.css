@@ -7,6 +7,11 @@ button:focus-visible,select:focus-visible{outline:2px solid #82bdff;outline-offs
 button:disabled{opacity:.45;cursor:default}
 .primary{background:#327fdf;border-color:#327fdf;color:white}.primary:hover{background:#3e91f4}
 .stage{position:relative;min-height:0;overflow:hidden;background:#282828}#photocraft_canvas{position:absolute;inset:0;display:block;width:100%;height:100%;outline:0;touch-action:none}.loading{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px;background:#25272b;text-align:center}
+.stopped{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px;background:rgba(37,39,43,.94);color:#edf2f7;text-align:center}
+.stopped h2,.stopped p{margin:0;max-width:460px;line-height:1.5}
+.stopped #photocraft_stopped_detail{color:#b9b9b9;font-size:12px;overflow-wrap:anywhere}
+body[data-theme="light"] .stopped{background:rgba(240,240,240,.94);color:#222}
+body[data-theme="light"] .stopped #photocraft_stopped_detail{color:#555}
 [hidden]{display:none!important}
 .ai-toolbar{--ai-bg:#535353;--ai-control:#4b4b4b;--ai-hover:#606060;--ai-border:#686868;--ai-text:#dedede;--ai-muted:#b9b9b9;position:relative;min-width:0;padding:6px 9px 2px;background:var(--ai-bg);color:var(--ai-text);border-top:1px solid #3c3c3c;font:12px Inter,"Microsoft YaHei",sans-serif}
 .ai-toolbar-row{display:flex;align-items:center;gap:7px;min-height:28px;flex-wrap:nowrap}

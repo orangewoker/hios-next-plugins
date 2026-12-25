@@ -3,6 +3,16 @@
   "pluginId": "photocraft",
   "versions": [
     {
+      "version": "0.6.0",
+      "ref": "photocraft-v0.6.0",
+      "releasedAt": "2026-12-25",
+      "notes": [
+        "同步升级原作者 storytold/photocraft 稳定版至 v0.24.6（2026-12-10），并内置完整简体中文汉化（补全 4,096 条缺失词条、修复工作区菜单/选择与蒙版/属性快速操作/上下文任务栏英文残留）。",
+        "支持 HEIC/HEIF、RAW、Affinity（.af/.afphoto/.afdesign/.afpub）、GIMP XCF 等更多格式与上游新工具/滤镜/图层树改进。",
+        "适配新版主题同步与 served_fonts 字体栈，新增 WASM 内存不足/异常停止保护页，并采用 gzip 流式压缩分发 WASM（约 34 MB）。"
+      ]
+    },
+    {
       "version": "0.5.10",
       "ref": "photocraft-v0.5.10",
       "releasedAt": "2026-12-16",
@@ -96,22 +106,6 @@
       "notes": [
         "升级原作者 PhotoCraft v0.16.0 稳定版，保留 HIOS AI、文档保存与画布输出。",
         "应用与画布节点工具栏、下拉菜单跟随宿主主题。"
-      ]
-    },
-    {
-      "version": "0.4.3",
-      "ref": "photocraft-v0.4.3",
-      "releasedAt": "2026-10-26",
-      "notes": [
-        "feat(photocraft): v0.4.3 GPU preferences and actual renderer status"
-      ]
-    },
-    {
-      "version": "0.4.2",
-      "ref": "photocraft-v0.4.2",
-      "releasedAt": "2026-10-25",
-      "notes": [
-        "feat(ui): unify plugin surfaces with versioned UI kit"
       ]
     },
     {

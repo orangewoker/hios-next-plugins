@@ -1,6 +1,15 @@
 import { configureGraphics } from './graphics.js';
 // The same real WASM editor runs in both hosts. Only the outer protocol differs.
 import { installSelectMenus } from './select-menu.js';
+// HIOS manages iframe lifecycle, auto-save drafts, and reload/navigation; suppress
+// upstream's standalone-tab beforeunload prompt so switching views never aborts navigation.
+if (typeof window !== 'undefined' && typeof EventTarget === 'function') {
+  const rawAddEventListener = EventTarget.prototype.addEventListener;
+  window.addEventListener = function(type, listener, options) {
+    if (type === 'beforeunload') return;
+    return rawAddEventListener.call(this, type, listener, options);
+  };
+}
 installSelectMenus();
 // eframe runs a frame synchronously in pointerdown, before the browser's
 // default focus action. Focus first so the initial click after toolbar/iframe
@@ -73,6 +82,14 @@ function poll() {
   } catch (e) { fail(e); }
 }
 const ticker = setInterval(poll, 100);
+async function loadWasm() {
+  const url = new URL('./web/photocraft-web_bg.wasm.bin', import.meta.url);
+  if (typeof Response !== 'function' || typeof DecompressionStream !== 'function') return url;
+  const response = await fetch(url);
+  if (!response.ok || !response.body) throw new Error(`读取 PhotoCraft WebAssembly 失败：HTTP ${response.status}`);
+  const inflated = response.body.pipeThrough(new DecompressionStream('gzip'));
+  return new Response(inflated, { headers: { 'Content-Type': 'application/wasm' } });
+}
 async function start(graphics) {
   if (starting) return starting;
   starting = (async () => {
@@ -80,7 +97,7 @@ async function start(graphics) {
     status('正在加载 PhotoCraft WebAssembly…');
     try {
       bindings = await import('./web/photocraft-web.js');
-      await bindings.default({ module_or_path: new URL('./web/photocraft-web_bg.wasm', import.meta.url) });
+      await bindings.default({ module_or_path: await loadWasm() });
       if (!bindings.hios_request) throw new Error('运行时缺少 HIOS 适配器，请重新安装完整的 PhotoCraft 插件');
       const deadline = Date.now() + 90000;
       while (!runtimeReady) {
@@ -112,7 +129,7 @@ async function readSource(source) {
   const bytes = new Uint8Array(await response.arrayBuffer());
   if (!bytes.length || bytes.length > MAX_BYTES) throw new Error('输入文件为空或超过 64 MB');
   const mime = response.headers.get('content-type')?.split(';')[0];
-  const ext = ({ 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/vnd.adobe.photoshop': 'psd' })[mime] || 'png';
+  const ext = ({ 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/heic': 'heic', 'image/heif': 'heif', 'image/tiff': 'tif', 'image/svg+xml': 'svg', 'image/vnd.adobe.photoshop': 'psd' })[mime] || 'png';
   const name = source?.name || `画布输入.${ext}`;
   return { bytes, name };
 }
@@ -135,7 +152,7 @@ async function syncInputs(payload) {
 function importFile(file) {
   // Layered projects retain their editable document structure; raster images in
   // a canvas node are placed into the current project, never opened as new tabs.
-  const op = isNode && !/\.(?:psd|psb|pcraft|ora|kra|krz|pdn)$/i.test(file.name) ? 'import-layer' : 'open';
+  const op = isNode && !/\.(?:psd|psb|psdt|pcraft|ora|kra|krz|pdn|xcf|af|afdesign|afphoto|afpub)$/i.test(file.name) ? 'import-layer' : 'open';
   return request(op, file.name, file.bytes);
 }
 async function theme(value) {
@@ -270,12 +287,14 @@ addEventListener('fullscreenchange', () => {
 $('reload').onclick = async () => {
   try { await saveDocument(); location.reload(); } catch (e) { fail(new Error(`保存未完成，未重新加载：${e.message}`)); }
 };
+const stoppedReload = $('stoppedReload');
+if (stoppedReload) stoppedReload.onclick = () => location.reload();
 $('webgl').onclick = () => { const url = new URL(location.href); url.searchParams.set('webgl', '1'); location.href = url.href; };
 addEventListener('pagehide', () => {
   clearInterval(ticker); clearTimeout(saveTimer); clearTimeout(aiTimer);
   for (const pending of [...requests.values(), ...hostRequests.values()]) clearTimeout(pending.timer);
 });
-post('ready', { version: '0.3.0' });
+post('ready', { version: '0.6.0' });
 
 // All model access is mediated by HIOS. No route credentials enter this plugin.
 function aiHost(payload) {

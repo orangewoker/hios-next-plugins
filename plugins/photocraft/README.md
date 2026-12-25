@@ -1,19 +1,6 @@
 # PhotoCraft for HIOS Next
 
-## 0.5.6 实色控件与下拉修复
-
-- 恢复实色圆角按钮、输入框和面板，移除液态玻璃高光、透明与模糊；保留现有滑块。
-- 下拉菜单改为不透明独立浮层材质，隔离选项与普通按钮样式，区分选中和悬停状态。
-
-
-## 0.5.5 液态玻璃更新
-
-- 按钮、输入框、设置滑块、开关与菜单统一为液态玻璃材质，适配深色、浅色及彩色宿主主题。
-- 保留原有编辑、定位、时间轴及输出流程；尊重减少动态效果和高对比度设置。
-- 此次统一 HTML 工具栏与菜单，WASM 引擎内部自绘控件保持不变。
-
-
-可选安装的 PhotoCraft Rust/WASM 编辑器插件，不内置、不随 HIOS 安装包分发，不依赖远程网站、外部 exe 或界面截图。上游：[storytold/photocraft](https://github.com/storytold/photocraft)，固定版本 `b1794c6e0608ccfc887213dcf58398977c5cb75e`。
+可选安装的 PhotoCraft Rust/WASM 编辑器插件，不内置、不随 HIOS 安装包分发，不依赖远程网站、外部 exe 或界面截图。上游：[storytold/photocraft](https://github.com/storytold/photocraft)，固定版本 `v0.24.6`（`3d66f4ef4448acd3ff969884df052d4b8cacf2f7`）与 `storytold/craft-i18n`（`e56d26244bbac099bfd42e23fb12f78a4be418a7`）。
 
 ## 安装与卸载
 
@@ -23,7 +10,7 @@
 https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/photocraft
 ```
 
-安装后才会在应用列表与画布节点菜单出现。可在插件管理停用、启用、检查更新或卸载。约 41 MB 的 WASM 和字体只保存在插件安装目录，不增加 HIOS 安装包体积。需要包含 `file-store` 和 `ai-request` 协议的 HIOS Next 主程序更新；旧版宿主若不支持该协议，无法保存文档或完成画布输出。
+安装后才会在应用列表与画布节点菜单出现。可在插件管理停用、启用、检查更新或卸载。约 44 MB 的压缩 WASM 和字体只保存在插件安装目录，不增加 HIOS 安装包体积。需要包含 `file-store` 和 `ai-request` 协议的 HIOS Next 主程序更新；旧版宿主若不支持该协议，无法保存文档或完成画布输出。
 
 ## 使用
 
@@ -56,7 +43,7 @@ https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/photocraft
 
 ## 构建运行时
 
-插件仓库包含已构建的 `web/photocraft-web.js` 和 `web/photocraft-web_bg.wasm`，用户安装不需要 Rust。HIOS 的前端、Electron 和 Tauri 发布构建都不构建、不检查、不携带 PhotoCraft 运行资源。
+插件仓库包含已构建的 `web/photocraft-web.js` 和流式 gzip 压缩后的 `web/photocraft-web_bg.wasm.bin`（启动时在浏览器内通过 `DecompressionStream` 边解压边编译），用户安装不需要 Rust。HIOS 的前端、Electron 和 Tauri 发布构建都不构建、不检查、不携带 PhotoCraft 运行资源。
 
 重新构建需要 Git、Rust 1.95+、`wasm32-unknown-unknown` 和 Trunk 0.21.14：
 
@@ -99,3 +86,10 @@ HIOS 适配文件：`LICENSE`（MIT）。PhotoCraft：`LICENSE-MIT` 或 `LICENSE
 - 升级原作者 storytold/photocraft 稳定版 v0.16.0（2026-10-25）。
 - 保留 HIOS AI、文档保存和画布输出桥接。
 - 应用与画布节点底部工具栏、下拉菜单跟随宿主主题。
+
+## 0.6.0 更新
+
+- 升级原作者 storytold/photocraft 稳定版 v0.24.6（2026-12-10），在 `craft-i18n` 官方词库基础上叠加 `scripts/photocraft/zh-hans-overlay.tsv` 补全 4,096 条简体中文词条，并修复工作区列表、选择与蒙版、属性快速操作等按钮未随语言切换的问题。
+- 适配新版 `LayerTree`、`AppTheme` 主题同步、`served_fonts` 字体注册与 WASM 异常停止保护页（`#photocraft_stopped`）。
+- 扩展文件打开与分层文档识别，支持 HEIC/HEIF、RAW、Affinity（`.af`/`.afphoto`/`.afdesign`/`.afpub`）和 GIMP `.xcf` 等上游格式。
+- 使用 `wasm-opt -Oz` 优化并采用 gzip 流式压缩分发 WASM（约 34 MB），保留全部 HIOS AI、画布输出与自动保存桥接。

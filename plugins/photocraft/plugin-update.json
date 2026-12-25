@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "pluginId": "photocraft",
-  "version": "0.5.10",
+  "version": "0.6.0",
   "files": [
     {
       "path": "ATTRIBUTION.md",
-      "size": 26844,
-      "sha256": "f9c076102d8e7cfd92ee035960cbf70ad0fdf5b8a3649150f4b6fde5e9d1a42d"
+      "size": 27498,
+      "sha256": "abc43a8ea34bebd60f89f6dae2e7d9d90416b486b2619d17d1eca58447c6052b"
     },
     {
       "path": "LICENSE",
@@ -25,13 +25,18 @@
     },
     {
       "path": "NOTICE",
-      "size": 1646,
-      "sha256": "25a69f3364a0d7fea0ea486a9def19c3dc1af51608ec1218911a1a24069b4454"
+      "size": 15559,
+      "sha256": "1c7f55355e7d821f9ae1071639d6d58f57480d65128715d409f0da79acff6d64"
     },
     {
       "path": "README.md",
-      "size": 8454,
-      "sha256": "63a42c5c4004ed4abcd23c328d3c7027e5eed31480c5721733ee468d406fe997"
+      "size": 8789,
+      "sha256": "3eec6fa9f87ef49ae500a8d90ce5452763d294420c704cc17ed6730f96a28e30"
+    },
+    {
+      "path": "THIRD_PARTY/assets/app-icon/LICENSE.txt",
+      "size": 586,
+      "sha256": "a5cf25f3f3c2fe2c6d294db04f1bfea7259ac21e8edde5c7fabaa4c379e94795"
     },
     {
       "path": "THIRD_PARTY/assets/dict/LICENSE-SCOWL.txt",
@@ -74,14 +79,19 @@
       "sha256": "04268daec181d192ff99530d1af65cb30bfc6a315e1567332a14892a5b3c4c56"
     },
     {
-      "path": "THIRD_PARTY/crates/ui-egui/src/i18n/LICENSE-translations.txt",
-      "size": 2256,
-      "sha256": "29b9fe048f00085d503fd088f9b22a3fc1256c47426cbda65b169a252479b698"
+      "path": "THIRD_PARTY/licenses/jpeg-encoder-0.6.1/LICENSE-APACHE",
+      "size": 10701,
+      "sha256": "85a884980abd6032fc6b5439ba918ab16db9ac9051b5cf18db9c27c587df07c0"
+    },
+    {
+      "path": "THIRD_PARTY/licenses/jpeg-encoder-0.6.1/LICENSE-MIT",
+      "size": 1088,
+      "sha256": "4d022727ea392ebba2fe5e9a5f78c610a0eae506b491f3db29c78b6d430d6503"
     },
     {
       "path": "app/index.html",
-      "size": 4761,
-      "sha256": "78278cf8fac5152fbc067d3bab335d2e3f5c967f7c05fc2cefa3c078e358b098"
+      "size": 5246,
+      "sha256": "5e3c1051fbbfaf032a99882572b8cac7bf55740b3472be8d0880b2fbcd9dac32"
     },
     {
       "path": "assets/icon.svg",
@@ -125,18 +135,18 @@
     },
     {
       "path": "plugin.json",
-      "size": 1938,
-      "sha256": "2b0045ae3efd48e4f3c5cbd2365eb8c2a9cda49e7b1a51d90c10d9924286920a"
+      "size": 1937,
+      "sha256": "1cd4ca1aa5f7902cb1d86ef0163a25a749f6d121359f7f0fc70c985391853a48"
     },
     {
       "path": "runtime/index.html",
-      "size": 4765,
-      "sha256": "431be771351d9b92dd5b9c698e9b9dfa359831d7f6993bea1b4aa58b076f121d"
+      "size": 5250,
+      "sha256": "693d68986dd1beb3a117cbc89e5292db090ca40b659c571d0f864d7ad66a8a5e"
     },
     {
       "path": "runtime/style.css",
-      "size": 7571,
-      "sha256": "298f2716bf546003213b7b3aa347704c2d8e1a01caa0b0e4c1094ccc99fc02c4"
+      "size": 8084,
+      "sha256": "6cb1fedac2bc4fc87db46440dde453c4d16d9577367e74b53c37afc5c694c3b7"
     },
     {
       "path": "runtime/theme.css",
@@ -150,8 +160,8 @@
     },
     {
       "path": "shared.js",
-      "size": 26705,
-      "sha256": "105809e63175a1c3c1d41fecb852febf8aa54c5aa3fcfe592da12b99ca67decf"
+      "size": 27924,
+      "sha256": "4c28dc7073faf4da3d3d4a70303833a4d4d8c62951c77b9360d7cd20912e1a70"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -195,28 +205,28 @@
     },
     {
       "path": "versions.json",
-      "size": 6984,
-      "sha256": "14617a66585571b1f5c97ccbc5621b8dd61ef81a0ea5d309ee696d746ae4777a"
+      "size": 7284,
+      "sha256": "9974b66422ab61abbc2313f226e318b8fe78552948b9c1e81f26dc9983b4e41f"
     },
     {
       "path": "web/build.json",
-      "size": 197,
-      "sha256": "906ef79d6768e9bef1284a250928afb4e3220484bb11ae84c259648320b83e70"
-    },
-    {
-      "path": "web/index.html",
-      "size": 2252,
-      "sha256": "74b6f2d181bcde224952142174134de3fcc8e46b6663418b791a487f31c00765"
+      "size": 591,
+      "sha256": "19bdec0260e63634870810497466cc351b831be4b656cd086ef466166cb9f93b"
     },
     {
       "path": "web/photocraft-web.js",
-      "size": 170700,
-      "sha256": "a1383597c67cfdde1ea4526ea520a10e2fbf9c90dcc0b164fe108e3bdfacb53f"
+      "size": 189461,
+      "sha256": "8bc59b9fff318342639a5d77f48c3b1dbdcf47928d933876c995d92aa78bfe82"
     },
     {
-      "path": "web/photocraft-web_bg.wasm",
-      "size": 32213088,
-      "sha256": "d6f2102c308dcd84395d4f561f1b5c34aded5e69648be0024f9c3dd98544494a"
+      "path": "web/photocraft-web_bg.wasm.bin",
+      "size": 35284405,
+      "sha256": "d8f057f59fdf8fc57a747bd028988f3b05e018aa5d237175eb4dfb46be3cc07a"
+    },
+    {
+      "path": "web/snippets/eframe-d31a8450ea12dfc1/inline0.js",
+      "size": 280,
+      "sha256": "22a98f9d0c5a0532d291bdc9a3050439420b3d11143b4568fcfd3c66fff36995"
     }
   ]
 }

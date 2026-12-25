@@ -1,6 +1,14 @@
 {
-  "upstream": "b1794c6e0608ccfc887213dcf58398977c5cb75e",
-  "adapter": 3,
-  "sha256": "d6f2102c308dcd84395d4f561f1b5c34aded5e69648be0024f9c3dd98544494a",
-  "builtAt": "2026-10-28T07:40:51.658Z"
+  "upstream": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+  "upstreamVersion": "0.24.6",
+  "craftI18n": "e56d26244bbac099bfd42e23fb12f78a4be418a7",
+  "zhOverlaySha256": "21fcbe9bcef63e7e23e8fefb6c4037bb95d19ae5ce0e5f08f89f5d13aa623ca9",
+  "adapter": 5,
+  "wasmFile": "photocraft-web_bg.wasm.bin",
+  "wasmEncoding": "gzip",
+  "sha256": "65c5f69ba082f1525593e5bfbc416ddc9dee0c7c811c1b1ed3b1fd469897b85b",
+  "compressedSha256": "d8f057f59fdf8fc57a747bd028988f3b05e018aa5d237175eb4dfb46be3cc07a",
+  "rawBytes": 86832347,
+  "compressedBytes": 35284405,
+  "builtAt": "2026-12-25T03:28:00.276Z"
 }

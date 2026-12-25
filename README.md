@@ -21,7 +21,7 @@ HIOS Next 官方与社区插件统一仓库。每个插件独立放在 `plugins/
 | 效果控制器（画布提示词节点） | 1.0.6 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/effect-controller`（本地生成提示词；已验证 HIOS Next 3.6.6，无需额外主程序更新） |
 | 条形码工作室（应用 + 画布节点） | 0.1.7 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/barcode-studio` |
 | 3D 导演台 | 0.1.17 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/director3d`（DSH 与完整功能需要包含导演台 DSH 桥接的新版 HIOS） |
-| PhotoCraft 图像编辑器 | 0.5.10 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/photocraft`（需支持 `file-store` 和 `ai-request` 协议的 HIOS Next 主程序更新） |
+| PhotoCraft 图像编辑器 | 0.6.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/photocraft`（基于上游 PhotoCraft v0.24.6 与完整简体中文汉化，采用流式 gzip 压缩分发 WASM；需支持 `file-store` 和 `ai-request` 协议的 HIOS Next 主程序更新） |
 | DLSS 5 图片增强 | 0.1.10 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/dlss5-image`（需 HIOS Next 桌面版 ≥ 2.6.3） |
 | 图片对比 | 0.3.14 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/image-compare` |
 | 拼图 | 0.2.12 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/puzzle-grid` |
