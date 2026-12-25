@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="panoBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1b2638"/>
+      <stop offset="100%" stop-color="#12161e"/>
+    </linearGradient>
+    <linearGradient id="panoHorizon" x1="12" y1="32" x2="52" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4da3ff"/>
+      <stop offset="55%" stop-color="#7cd4ff"/>
+      <stop offset="100%" stop-color="#ffae57"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#panoBg)"/>
+  <circle cx="32" cy="32" r="20" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.6"/>
+  <ellipse cx="32" cy="32" rx="10.5" ry="20" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.4"/>
+  <ellipse cx="32" cy="32" rx="20" ry="7.2" stroke="url(#panoHorizon)" stroke-width="2.2"/>
+  <path d="M16 22.5C21 25 26.5 26 32 26C37.5 26 43 25 48 22.5" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M16 41.5C21 39 26.5 38 32 38C37.5 38 43 39 48 41.5" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="43.5" cy="27.5" r="3.2" fill="#ffd28c"/>
+  <circle cx="43.5" cy="27.5" r="6" fill="#ffae57" fill-opacity="0.24"/>
+</svg>

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "panorama-viewer",
+  "name": "全景查看器",
+  "version": "0.1.0",
+  "description": "离线实时 WebGL 全景图查看节点，自动识别 360° 球面（2:1）与手机柱面全景，支持节点内沉浸环视、全屏展开、180° 接缝检查、参考线与截取当前透视视角输出到画布。",
+  "author": "HIOS Next",
+  "homepage": "https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/panorama-viewer",
+  "permissions": [
+    "canvas",
+    "filesystem"
+  ],
+  "capabilities": [
+    {
+      "id": "panorama.viewer",
+      "title": "全景图交互查看与视角截取",
+      "description": "支持连接上游全景图节点或加载本地全景图，提供 360° 球面、柱面全景、小星球、平面展开查看、全屏预览与截取透视视角到画布，完全离线本地运行。",
+      "icon": "assets/icon.svg",
+      "settings": false
+    }
+  ],
+  "nodes": [
+    {
+      "id": "panorama.viewer",
+      "title": "全景查看器",
+      "description": "实时查看 360° 球面与手机柱面全景图，支持全屏环视、接缝检查与截取当前视角输出到画布。",
+      "rendererEntry": "runtime/index.html",
+      "inputs": [
+        {
+          "id": "image",
+          "title": "全景图",
+          "type": "image"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "view",
+          "title": "视角截图",
+          "type": "image"
+        }
+      ],
+      "defaultSize": {
+        "width": 680,
+        "height": 460
+      },
+      "defaultData": {}
+    }
+  ],
+  "fileAssociations": []
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>全景查看器 · Panorama Viewer</title>
+  <link rel="stylesheet" href="./styles.css">
+<!-- hios-ui:start --><link rel="stylesheet" href="../shared/hios-ui.css"><link rel="stylesheet" href="../shared/hios-adapter.css"><link rel="stylesheet" href="../shared/hios-glass.css"><script src="../shared/hios-ui.js" data-plugin-id="panorama-viewer"></script><script src="../shared/hios-glass.js" data-ranges=".pano-range"></script><!-- hios-ui:end -->
+</head>
+<body>
+  <div class="pano-shell" id="app">
+    <main class="pano-stage" id="stage" tabindex="0" aria-label="全景图交互视口，拖动环视，滚轮缩放视角">
+      <canvas class="pano-canvas" id="panoCanvas"></canvas>
+
+      <!-- Top Floating HUD -->
+      <div class="hud-top" id="hudTop">
+        <div class="hud-left">
+          <div class="mode-seg" id="modeSeg" role="group" aria-label="全景投影模式"></div>
+          <span class="spec-badge" id="specBadge" hidden></span>
+        </div>
+        <div class="hud-right">
+          <button type="button" class="hud-btn" id="btnGrid" aria-pressed="false" title="显示地平线、方位网格与 180° 接缝参考线 (G)">参考线</button>
+          <button type="button" class="hud-btn" id="btnSeam" title="跳转至 ±180° 背面接缝处检查拼接效果 (S)">检缝 180°</button>
+          <button type="button" class="hud-btn" id="btnAutoRotate" aria-pressed="false" title="开启或暂停缓慢自动漫游 (Space)">漫游</button>
+          <button type="button" class="hud-btn" id="btnReset" title="复位初始视角 (R / 0)">复位</button>
+          <button type="button" class="hud-btn hud-expand" id="btnExpand" title="在全屏大窗口中沉浸查看全景">⛶ 全屏</button>
+        </div>
+      </div>
+
+      <!-- Empty / Drop Overlay -->
+      <div class="empty-overlay" id="emptyOverlay">
+        <div class="empty-card">
+          <svg class="empty-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="22" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.6"/>
+            <ellipse cx="32" cy="32" rx="11" ry="22" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.4"/>
+            <ellipse cx="32" cy="32" rx="22" ry="8" stroke="var(--hios-accent, #007aff)" stroke-width="2.2"/>
+          </svg>
+          <strong>连接上游全景图节点，或打开本地全景图</strong>
+          <p>自动识别 360° 球面（2:1）渲染图与手机横扫柱面全景，支持拖动环视、全屏预览与截取透视视角</p>
+          <div class="empty-actions">
+            <button type="button" class="pano-btn primary" id="btnOpenEmpty">选择本地全景图</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drag-over highlight -->
+      <div class="drop-overlay" id="dropOverlay" hidden>
+        <span>松开即可加载全景图</span>
+      </div>
+
+      <!-- Transient status toast -->
+      <div class="toast-pill" id="toastPill" role="status" aria-live="polite" hidden></div>
+    </main>
+
+    <!-- Compact Bottom Control Bar -->
+    <footer class="control-bar" id="controlBar">
+      <div class="bar-left">
+        <span class="readout" id="readout">等待全景图输入</span>
+        <label class="span-control" id="spanControl" hidden title="调整柱面全景水平覆盖角，双击滑块恢复自动估算">
+          <span class="span-label">覆盖角</span>
+          <input type="range" class="pano-range" id="rangeSpan" min="60" max="360" step="1" value="210">
+          <span class="span-val" id="valSpan">210°</span>
+        </label>
+      </div>
+      <div class="bar-right">
+        <span class="source-pill" id="sourcePill" hidden></span>
+        <button type="button" class="pano-btn" id="btnOpenFile" title="打开或更换本地全景图">本地打开</button>
+        <select class="pano-select" id="selectAspect" aria-label="截取视角画幅比例" title="截取视角输出画幅比例"></select>
+        <button type="button" class="pano-btn primary" id="btnCapture" disabled title="将当前透视视角高分辨率截取并发送到画布">截取视角 ↗</button>
+      </div>
+    </footer>
+
+    <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/avif,image/*" hidden>
+  </div>
+  <script type="module" src="./node.js"></script>
+</body>
+</html>

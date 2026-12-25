@@ -1,0 +1,500 @@
+/* Panorama Viewer — offline WebGL 360° & cylindrical panorama viewer (HIOS Next theme-native). */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--hios-surface, #1d1f24);
+  color: var(--hios-text, #eef1f5);
+  font-family: var(--hios-font, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif);
+  font-size: 12px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.pano-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--hios-surface, #1d1f24);
+}
+
+/* Main interactive WebGL viewport */
+.pano-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: #121418;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+:root[data-theme="light"] .pano-stage {
+  background: #e9ecf1;
+}
+
+.pano-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.pano-stage.is-empty {
+  cursor: default;
+}
+
+.pano-stage.is-flat {
+  cursor: crosshair;
+}
+
+.pano-stage.is-flat.is-dragging {
+  cursor: grabbing;
+}
+
+.pano-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Floating top HUD */
+.hud-top {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.hud-left,
+.hud-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  pointer-events: auto;
+}
+
+.mode-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 10px;
+  background: rgba(18, 21, 27, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme="light"] .mode-seg {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+}
+
+.mode-seg button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(240, 244, 250, 0.82);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+:root[data-theme="light"] .mode-seg button {
+  color: #3b4453;
+}
+
+.mode-seg button:hover:not(:disabled) {
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .mode-seg button:hover:not(:disabled) {
+  color: #111827;
+}
+
+.mode-seg button[aria-pressed="true"] {
+  background: var(--hios-accent, #007aff);
+  color: var(--hios-accent-contrast, #ffffff);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.24);
+}
+
+.spec-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: rgba(242, 245, 250, 0.9);
+  background: rgba(18, 21, 27, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  white-space: nowrap;
+}
+
+:root[data-theme="light"] .spec-badge {
+  color: #334155;
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+}
+
+.hud-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(18, 21, 27, 0.84);
+  color: rgba(244, 247, 252, 0.92);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+}
+
+:root[data-theme="light"] .hud-btn {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #1f2937;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+.hud-btn:hover:not(:disabled) {
+  background: rgba(36, 42, 54, 0.94);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+:root[data-theme="light"] .hud-btn:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.26);
+}
+
+:root[data-theme] .hud-btn[aria-pressed="true"] {
+  background: var(--hios-accent, #007aff);
+  border-color: var(--hios-accent, #007aff);
+  color: var(--hios-accent-contrast, #ffffff);
+}
+
+.hud-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Empty & Drag-drop overlays */
+.empty-overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--hios-surface, #1d1f24) 92%, transparent);
+}
+
+.empty-overlay[hidden] {
+  display: none;
+}
+
+.empty-card {
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--hios-control, #272a30);
+  border: 1px dashed var(--hios-border, #3e434d);
+}
+
+.empty-icon {
+  width: 44px;
+  height: 44px;
+  color: var(--hios-text-secondary, #9aa2b1);
+}
+
+.empty-card strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--hios-text, #f0f2f6);
+}
+
+.empty-card p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--hios-text-secondary, #98a0ae);
+}
+
+.empty-actions {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drop-overlay {
+  position: absolute;
+  z-index: 9;
+  inset: 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  border: 2px dashed var(--hios-accent, #007aff);
+  background: color-mix(in srgb, var(--hios-accent, #007aff) 18%, rgba(15, 18, 24, 0.72));
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.drop-overlay[hidden] {
+  display: none;
+}
+
+.toast-pill {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #f4f7fc;
+  background: rgba(18, 22, 29, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.toast-pill.is-error {
+  border-color: color-mix(in srgb, var(--hios-negative, #e05260) 65%, transparent);
+  color: #ffd5da;
+}
+
+.toast-pill[hidden] {
+  display: none;
+}
+
+/* Bottom control bar */
+.control-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--hios-surface, #22242a);
+  border-top: 1px solid var(--hios-border, #353841);
+  min-width: 0;
+}
+
+.bar-left,
+.bar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.readout {
+  font-size: 11px;
+  color: var(--hios-text-secondary, #9ea5b2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 310px;
+}
+
+.span-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--hios-control, #2b2e35);
+  border: 1px solid var(--hios-border, #3b3f4a);
+}
+
+.span-control[hidden] {
+  display: none;
+}
+
+.span-label {
+  font-size: 10.5px;
+  color: var(--hios-text-secondary, #a2a9b6);
+  white-space: nowrap;
+}
+
+.pano-range {
+  width: 78px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--hios-accent, #007aff);
+  cursor: pointer;
+}
+
+.span-val {
+  min-width: 32px;
+  text-align: right;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--hios-text, #eef1f5);
+}
+
+.source-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  color: var(--hios-positive, #34b876);
+  background: color-mix(in srgb, var(--hios-positive, #34b876) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--hios-positive, #34b876) 30%, transparent);
+  white-space: nowrap;
+}
+
+.source-pill[hidden] {
+  display: none;
+}
+
+.pano-btn {
+  appearance: none;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--hios-border, #3b3f4a);
+  background: var(--hios-control, #2b2e35);
+  color: var(--hios-text, #eef1f5);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pano-select {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--hios-border, #3b3f4a);
+  background: var(--hios-control, #2b2e35);
+  color: var(--hios-text, #eef1f5);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pano-select option {
+  background: var(--hios-surface, #22242a);
+  color: var(--hios-text, #eef1f5);
+}
+
+.pano-btn:hover:not(:disabled),
+.pano-select:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--hios-accent, #007aff) 55%, var(--hios-border, #3b3f4a));
+}
+
+.pano-btn.primary {
+  background: var(--hios-accent, #007aff);
+  border-color: var(--hios-accent, #007aff);
+  color: var(--hios-accent-contrast, #ffffff);
+}
+
+.pano-btn.primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.pano-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Spacious typography & spacing when opened in host PluginExpandedView fullscreen */
+:root[data-expanded="true"] .hud-top {
+  top: 14px;
+  left: 16px;
+  right: 16px;
+}
+
+:root[data-expanded="true"] .mode-seg button,
+:root[data-expanded="true"] .hud-btn {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+:root[data-expanded="true"] .control-bar {
+  padding: 10px 16px;
+}
+
+:root[data-expanded="true"] .pano-btn,
+:root[data-expanded="true"] .pano-select {
+  height: 32px;
+  padding: 0 13px;
+  font-size: 12px;
+}
+
+:root[data-expanded="true"] .pano-select {
+  padding-right: 26px;
+}
+
+:root[data-expanded="true"] .pano-range {
+  width: 120px;
+}
+
+:root[data-expanded="true"] .readout {
+  max-width: 520px;
+  font-size: 12px;
+}
+
+@media (max-width: 560px) {
+  .spec-badge,
+  .source-pill {
+    display: none !important;
+  }
+  .readout {
+    max-width: 180px;
+  }
+}

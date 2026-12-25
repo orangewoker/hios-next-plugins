@@ -363,5 +363,16 @@
       "menus": ".studio-menu,.die-select-menu",
       "options": ".studio-menu .export-option,.die-select-menu .die-select-option,.die-modal .template-choice"
     }
+  },
+  "panorama-viewer": {
+    "controls": ".pano-btn,.pano-select",
+    "css": ":root body .pano-range{height:18px!important}:root body .pano-range::-webkit-slider-runnable-track{height:4px!important}:root body .pano-range::-webkit-slider-thumb{width:14px!important;height:14px!important;margin-top:-5px!important;border-radius:999px!important}",
+    "glass": {
+      "buttons": ".pano-btn",
+      "fields": ".pano-select",
+      "ranges": ".pano-range",
+      "bars": ".control-bar",
+      "primary": ".pano-btn.primary"
+    }
   }
 }

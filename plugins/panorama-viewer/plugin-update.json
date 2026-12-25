@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "panorama-viewer",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 2136,
+      "sha256": "7a907317102426459d536bcc990987ce863911836a5372314dfe8204e8402540"
+    },
+    {
+      "path": "assets/icon.svg",
+      "size": 1349,
+      "sha256": "a73f1c794c96804aaed00348870ba4c097a5d7463cfdce33e8c66741054c0946"
+    },
+    {
+      "path": "plugin.json",
+      "size": 1610,
+      "sha256": "1b97e309056a3102f4c40f7b3cee9f0a95e596fa33402c35504ec3f5b56b3d3f"
+    },
+    {
+      "path": "runtime/index.html",
+      "size": 4505,
+      "sha256": "7b3f3aae23617f4b506854c6219dd02ab66af5b84a296a07042998bc58113ea5"
+    },
+    {
+      "path": "runtime/node.js",
+      "size": 34278,
+      "sha256": "5052a07e216f525dab38c8aed3d92f6ac24dc87e1f0967e3d685ddaaf2483c0d"
+    },
+    {
+      "path": "runtime/panorama-gl.js",
+      "size": 27288,
+      "sha256": "c81794335688d04a38c6a97d966e03c7f2f4f61227c3465da3b79d19bcfc1eb9"
+    },
+    {
+      "path": "runtime/styles.css",
+      "size": 9988,
+      "sha256": "c65738eb1c91696e240dcc2841def37125a3adee6209647331826bf72b59039d"
+    },
+    {
+      "path": "shared/hios-adapter.css",
+      "size": 484,
+      "sha256": "8bf86d7ebd1b95295b5707e76b3d92cc9083836121add35753a077da54e56d48"
+    },
+    {
+      "path": "shared/hios-glass.css",
+      "size": 6346,
+      "sha256": "a8cd02287c7f87a8c6df82f38ebba67e9e8dfb1c3e5192ac1db6a9bf3144a3e3"
+    },
+    {
+      "path": "shared/hios-glass.js",
+      "size": 2710,
+      "sha256": "c82e33ee7120cfebf3bbbb26c7338e84294f98010b0473f3209873252fa368e6"
+    },
+    {
+      "path": "shared/hios-ui.css",
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
+    },
+    {
+      "path": "shared/hios-ui.js",
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
+    },
+    {
+      "path": "shared/panorama-math.js",
+      "size": 15298,
+      "sha256": "8358976ee1d5c9e5be48f4260089624300e32ce2a3361afb4120818fb0deb2a1"
+    },
+    {
+      "path": "versions.json",
+      "size": 1064,
+      "sha256": "ae595bb859c009f54b5cd80c027e6f764c9244cbb150d75977c62dec38b812e2"
+    }
+  ]
+}

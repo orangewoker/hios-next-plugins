@@ -1,0 +1,3 @@
+/* Opt-in adapter: panorama-viewer. Never targets canvas, SVG, media or positioning handles. */
+:root body :is(.pano-btn,.pano-select) { border-radius:var(--hios-radius-control); box-shadow:var(--hios-shadow-button); }
+:root body .pano-range{height:18px!important}:root body .pano-range::-webkit-slider-runnable-track{height:4px!important}:root body .pano-range::-webkit-slider-thumb{width:14px!important;height:14px!important;margin-top:-5px!important;border-radius:999px!important}
