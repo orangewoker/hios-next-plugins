@@ -6,7 +6,7 @@ HIOS Next 官方与社区插件统一仓库。每个插件独立放在 `plugins/
 
 | 插件 | 版本 | 安装 URL |
 | --- | --- | --- |
-| 刀模工坊（应用 + 画布节点） | 0.6.6 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/dieline-studio`（面向平面与包装设计的参数化刀模排版、内置 46 款常用盒型/盆栽花艺提篮/圆纸筒/花盆腰封/冷热咖啡杯/玻璃与易拉罐生态瓶/翻盖亚克力微景观盒/软袋/PP 编织袋/帆布袋与服饰刀模、支持直印与独立纸质腰封自由切换、模板库默认 3D 预览与全品类一键动画播放、商拍级菲涅尔玻璃与冰饮微景观 3D 渲染/透明窗膜/圆台扇形腰封/极坐标纯矢量弯弧匹配/编织袋与帆布垂坠褶皱演示、2D 视口无限清晰纯矢量 SVG 渲染、全材质与容器主体自定义颜色、HIOS AI 生图/画布联动、Adobe PS 分层 PSD 与 AI 1:1 纯矢量 SVG 双向回传、智能本地烫金/UV/击凸工艺、6 套摄影棚 HDR 布光预设与开放 AI 造模工作台） |
+| 刀模工坊（应用 + 画布节点） | 0.6.7 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/dieline-studio`（面向平面与包装设计的参数化刀模排版、内置 46 款常用盒型/盆栽花艺提篮/圆纸筒/花盆腰封/冷热咖啡杯/玻璃与易拉罐生态瓶/翻盖亚克力微景观盒/软袋/PP 编织袋/帆布袋与服饰刀模、支持直印与独立纸质腰封自由切换、耳标与粘扣透明随形异形模切与 3D 实时立体挤出切边、模板库默认 3D 预览与全品类一键动画播放、商拍级菲涅尔玻璃与冰饮微景观 3D 渲染/透明窗膜/圆台扇形腰封/极坐标纯矢量弯弧匹配/编织袋与帆布垂坠褶皱演示、2D 视口无限清晰纯矢量 SVG 渲染、全材质与容器主体自定义颜色、HIOS AI 生图/画布联动、Adobe PS 分层 PSD 与 AI 1:1 纯矢量 SVG 双向回传、智能本地烫金/UV/击凸工艺、6 套摄影棚 HDR 布光预设与开放 AI 造模工作台） |
 | 重打光（画布 3D 物理布光节点） | 0.1.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/relight-studio`（离线 3D 实时物理布光编辑器，支持人像/产品/室内三类白模与最多 3 盏独立灯光，编译去假全局光的物理重打光英文/中文提示词，并一键输出 3D 白模布光参考图到画布） |
 | Codex CLI（应用 + AI 路由 + DSH 联动） | 0.1.1 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/codex-cli`（需 HIOS Next ≥ 5.3.1；复用本机 Codex CLI 登录态将对话与看图模型接入 AI 路由与 DSH，支持按需开启 Fast 加速，无需填写 API Key） |
 | Google 页面（应用 + Chrome 扩展多站调度） | 0.2.4 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/flow-page`（需 HIOS Next ≥ 5.3.2 与 Chrome 116+；通过配套 Chrome MV3 扩展 1.1.11 将 Gemini、AI Studio 与 Flow 接入 HIOS，按网站独立调度对话、生图和视频任务，保留旧版 Flow 配对记录与画布路由） |
