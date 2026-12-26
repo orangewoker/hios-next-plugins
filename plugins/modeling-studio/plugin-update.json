@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "modeling-studio",
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "README.md",
+      "size": 1656,
+      "sha256": "706e07d2608ff4ef31b7ad6c9e793bc7ac8baadcf3c4df8d07613463cd10d990"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "size": 803,
+      "sha256": "7065df2566dde532f564c99160c2b0663e0f19db5b3f0a82f2770151d8686900"
+    },
+    {
+      "path": "app/app.css",
+      "size": 20674,
+      "sha256": "55f7c2123b4d349e653759e706ae6502eced58f0e6c73dde2f4d6910eec1dd57"
+    },
+    {
+      "path": "app/app.js",
+      "size": 686939,
+      "sha256": "bd7a653e5865148be1d8624f7e07dee2d09a705048d20c858af09cc15c4c6763"
+    },
+    {
+      "path": "app/index.html",
+      "size": 8192,
+      "sha256": "a944ce6f026356bf8d96648169cd942a2fdb0889e3dd09257e91e857fb9bbdc9"
+    },
+    {
+      "path": "assets/icon.svg",
+      "size": 1188,
+      "sha256": "0272b27349f38f16dca532791b10c5dc1ea6adcff580229e06e4da9aef360185"
+    },
+    {
+      "path": "assets/sculta.wasm",
+      "size": 1303392,
+      "sha256": "ecc2059dc9b40a2a5a0be4de0147a12227dbd45405714ecfccac6bb23f4513d3"
+    },
+    {
+      "path": "bridge/hios_sketchup_bridge.rb",
+      "size": 704,
+      "sha256": "3ed626c9030fb38100245e45467ffe724a9de36c573a36b161c9c1a8d3bd1eba"
+    },
+    {
+      "path": "bridge/hios_sketchup_bridge/main.rb",
+      "size": 30530,
+      "sha256": "97bb4edfb0760326325d2de71b165d3caa4956585e5671d86543c77c91b95493"
+    },
+    {
+      "path": "engine/blender-engine.mjs",
+      "size": 7915,
+      "sha256": "3b7fe565926980ea3ea85ecb5f91608023fb0a5b380518767d950cf851c6db3e"
+    },
+    {
+      "path": "engine/blender-server.mjs",
+      "size": 2937,
+      "sha256": "a2f4e9786cc0fdcd83b6a241df09e8960c61c74cf5ebe69516916b6070b9e8cf"
+    },
+    {
+      "path": "engine/modeling_kit.py",
+      "size": 1281,
+      "sha256": "608a3c765b6f807023d75c69e24bcd694b5878629e622b807f614ef338b0ebda"
+    },
+    {
+      "path": "engine/runner.py",
+      "size": 4690,
+      "sha256": "367d79dfccd9ab8654e23a93eaff592a5ab9903207c8714d273b4573c45486e1"
+    },
+    {
+      "path": "engine/sculta-cli.mjs",
+      "size": 12636,
+      "sha256": "91057d67ebbded552b67493106a9bb6ddb2581e1b54e14f13592753da4bff44a"
+    },
+    {
+      "path": "engine/sculta-mcp.mjs",
+      "size": 20302,
+      "sha256": "e4ec34c3c166e8e4b0e3bd4d353ab7380902b3d63fc1ab687b85c740252d76fb"
+    },
+    {
+      "path": "engine/sketchup-client.mjs",
+      "size": 20746,
+      "sha256": "5d25609660e64bdd89026237ac3b847f866a24c190e92c56fed8372feb2a22a0"
+    },
+    {
+      "path": "engine/sketchup-server.mjs",
+      "size": 29965,
+      "sha256": "20a192ef3d5843d9899afc23520cd87a01a1080a7d50e7521fbb22e19d55b214"
+    },
+    {
+      "path": "plugin.json",
+      "size": 3585,
+      "sha256": "151b6eb016867f5d49d44a72368d384bbf1c5bfec02067d1a0b0457a3c872439"
+    },
+    {
+      "path": "runtime/index.html",
+      "size": 941,
+      "sha256": "69d996ec24060ea7913fc0e9aaf826556b4289d2f8fe9fd8cd25d42d10924347"
+    },
+    {
+      "path": "runtime/style.css",
+      "size": 409,
+      "sha256": "b18159386ecf0721a103a5cedbfc3b26eefd53766a09c78acd66c2d6bdfe2860"
+    },
+    {
+      "path": "shared/hios-adapter.css",
+      "size": 853,
+      "sha256": "51b94178adcda9df1c3ef211059055ad4d49afa2800131a5cf06f50ef2ffcd6f"
+    },
+    {
+      "path": "shared/hios-glass.css",
+      "size": 7026,
+      "sha256": "0af374777e593b04571db5970ec249fdc323f80d7df98264b3221e4c5f3babaf"
+    },
+    {
+      "path": "shared/hios-glass.js",
+      "size": 2710,
+      "sha256": "c82e33ee7120cfebf3bbbb26c7338e84294f98010b0473f3209873252fa368e6"
+    },
+    {
+      "path": "shared/hios-ui.css",
+      "size": 2903,
+      "sha256": "3eb5f99b764c7ffb517048e5269e8e32ed47508cd0ad151c9242f860a628213e"
+    },
+    {
+      "path": "shared/hios-ui.js",
+      "size": 2649,
+      "sha256": "e23bc8c0e9774fefc295e26ef37e8f70f656ddf373ea3a0de0645cc2a6f5f2c3"
+    },
+    {
+      "path": "skills/blender/SKILL.md",
+      "size": 2721,
+      "sha256": "eda89778bef89bdeaa866a196fad629ec701d496e8d445bc5977e7ecd3970f52"
+    },
+    {
+      "path": "skills/sculta/SKILL.md",
+      "size": 9424,
+      "sha256": "ecbaeaa9d86170aa056a97925961c2766b6d2c819d7de647e9484fd0f6929e62"
+    },
+    {
+      "path": "skills/sketchup/SKILL.md",
+      "size": 3098,
+      "sha256": "f335092fec76b8bf5581eaccbbe065ae3e891a29ac70a19d61fdb5e52ca99eb9"
+    },
+    {
+      "path": "src/sculta/ai-modeler.ts",
+      "size": 11086,
+      "sha256": "8cfc9aa413074bf05e817b8e222fd217905da9fb38b027e15418c6d90fa805ab"
+    },
+    {
+      "path": "src/sculta/app/app.css",
+      "size": 11244,
+      "sha256": "3ddfd2f76d2c4f5a56027a56e3a77bf8babda02d620a1a6ffc147300e2ed4c39"
+    },
+    {
+      "path": "src/sculta/app/app.ts",
+      "size": 36408,
+      "sha256": "98dfd2e09dd039871d71c4a152a264e9d79d6268915f8c4e961a3b22d07da6a1"
+    },
+    {
+      "path": "src/sculta/app/index.html",
+      "size": 7846,
+      "sha256": "a4e22de74a3e4e258f599c5187bab4afd0f3452119cb3007dc1ad5533ce00cbe"
+    },
+    {
+      "path": "src/sculta/dsh-client.ts",
+      "size": 22201,
+      "sha256": "3f3458d089324f55ecfc6ede05be52e47c09b30042726de76b0f5697d1a9c313"
+    },
+    {
+      "path": "src/sculta/engine-cli.mjs",
+      "size": 6155,
+      "sha256": "08ed41a61ea82d1066b022ce772902450c03556a69d2d047663e2944719bdef0"
+    },
+    {
+      "path": "src/sculta/highlight.ts",
+      "size": 2787,
+      "sha256": "27d90b7bbe795b7a85cfc8b39dee04f4bb9e699b13432cee28ce7011ac28dbc0"
+    },
+    {
+      "path": "src/sculta/mcp-server.mjs",
+      "size": 14553,
+      "sha256": "f35cac6245b7bc63dbd8ef777763e791579eb6ef23fac1d6d2672babbecb2808"
+    },
+    {
+      "path": "src/sculta/output-plan.ts",
+      "size": 5874,
+      "sha256": "8027685debb973579b46426736d89f85ffb49f382c1d9fe31e9107a98d8665ce"
+    },
+    {
+      "path": "src/sculta/presets.ts",
+      "size": 4554,
+      "sha256": "5d1fe87e7e596410f7ac90d9d4ab6255dbf6be09ffe4f85a778748d92a56bac8"
+    },
+    {
+      "path": "src/sculta/runtime/index.html",
+      "size": 5381,
+      "sha256": "20686ad8c02186015836a1b571f9a67c4d996eedb05bd0cbfcd8c4af953bcce2"
+    },
+    {
+      "path": "src/sculta/runtime/node.css",
+      "size": 5191,
+      "sha256": "2b1b684cab98db52a6da850db25637ce726c193bf02c0e6bd3107bfd3a558df4"
+    },
+    {
+      "path": "src/sculta/runtime/node.ts",
+      "size": 31400,
+      "sha256": "dfccb2fb1dae65a9e7c2c1e8df0c16544bc6c0ed12c02fc4263cbcd79672449a"
+    },
+    {
+      "path": "src/sculta/sculta-client.ts",
+      "size": 5018,
+      "sha256": "9af000fef32417ca7ac26ef498f310027db1e7f12c73e5d857a033f7ce47809c"
+    },
+    {
+      "path": "src/sculta/select.ts",
+      "size": 6605,
+      "sha256": "a0b608ea447c223f0b5b7a74d7518c52d8fb68597a79a4366940113078aee82c"
+    },
+    {
+      "path": "src/sculta/styles-shared.css",
+      "size": 13976,
+      "sha256": "ee0b8ebdba70e84cc0c97e407ce3c18d60361590b9eb797e9c11c46491ee967f"
+    },
+    {
+      "path": "src/sculta/viewer.ts",
+      "size": 8558,
+      "sha256": "8896336208dac3aaba7c1808e4ffa2d9d04a0a4b7db9bc820896b0c39a085bf9"
+    },
+    {
+      "path": "versions.json",
+      "size": 788,
+      "sha256": "543a152db516bc7bbf686dd750f6e4781081397d07347134766033bbac7db054"
+    }
+  ]
+}

@@ -1,5 +1,0 @@
-/* Opt-in adapter: sculta-3d. Never targets canvas, SVG, media or positioning handles. */
-:root body :is(.sc-btn,.sculta-select-trigger) { border-radius:var(--hios-radius-control); box-shadow:var(--hios-shadow-button); }
-[hidden]{display:none!important}
-:root[data-theme]{--sc-bg:var(--hios-background);--sc-surface:var(--hios-surface);--sc-control:var(--hios-control);--sc-muted:var(--hios-muted,var(--hios-control));--sc-border:var(--hios-border);--sc-text:var(--hios-text);--sc-text-2:var(--hios-text-secondary);--sc-accent:var(--hios-accent);--sc-accent-contrast:var(--hios-accent-contrast,#fff);--sc-positive:var(--hios-positive,#15803d);--sc-warning:var(--hios-warning,#b45309);--sc-negative:var(--hios-negative,#dc2626)}
-:root * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--sc-text-2) 42%, transparent) transparent; }

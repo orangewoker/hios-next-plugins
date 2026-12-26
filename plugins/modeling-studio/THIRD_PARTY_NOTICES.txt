@@ -1,0 +1,11 @@
+Modeling Studio Plugin for HIOS Next (Blender + SketchUp + Sculta CAD)
+License: GNU General Public License v3.0 or later (GPL-3.0-or-later)
+Notice: Free open-source optional plugin provided with full corresponding source.
+        Users install on demand at zero cost; do not repackage for commercial sale or profit.
+        Any redistribution or derivative work must comply with GPL-3.0-or-later and publish source.
+
+Includes / derived from:
+- Sculta / sculta-3d (https://github.com/wrong-nebula/sculta) — GPL-3.0-or-later
+- sculta-cn (https://github.com/bbylw/sculta-cn) — GPL-3.0-or-later (Chinese docs, presets & syntax highlighting)
+- three.js (https://threejs.org) — MIT License
+- HIOS Blender & SketchUp bridge engines — distributed under GPL-3.0-or-later as part of this combined plugin.

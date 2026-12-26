@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "id": "modeling-studio",
+  "name": "3D 建模",
+  "version": "1.0.0",
+  "icon": "assets/icon.svg",
+  "description": "【开源免费 · GPL-3.0-or-later 协议】一体化 3D 建模插件，融合 Blender（产品/家具/材质）、SketchUp 本机联动（建筑/室内场景与底图）与 Sculta CAD（离线 Rust WASM 精密零件与工程蓝图）三大引擎。源码公开，供用户按需免费安装，严禁用于商业售卖或打包获利。需 HIOS Next ≥ 5.6.3。",
+  "author": "HIOS Next (开源社区适配，含 GPL-3.0-or-later 组件 wrong-nebula/sculta & bbylw/sculta-cn)",
+  "homepage": "https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/modeling-studio",
+  "permissions": [
+    "agent",
+    "process",
+    "filesystem",
+    "canvas"
+  ],
+  "capabilities": [
+    {
+      "id": "modeling-studio.model",
+      "title": "3D 建模（Blender / SketchUp / Sculta CAD）",
+      "description": "在画布统一「3D 建模」节点中手动选择 Blender、SketchUp 或 Sculta CAD 引擎，搭配 DSH 完成建模、多视角预览、工程蓝图与多格式导出。"
+    }
+  ],
+  "contributes": {
+    "apps": [
+      {
+        "id": "sculta-3d",
+        "title": "Sculta 3D 工作台",
+        "description": "纯 Rust WASM 离线 3D / CAD 参数化建模工作台：代码编辑、棚拍渲染、工程蓝图、3D 预览与多格式导出",
+        "entry": "app/index.html",
+        "icon": "assets/icon.svg",
+        "category": "creative"
+      }
+    ],
+    "skills": [
+      {
+        "id": "modeling-blender",
+        "path": "skills/blender/SKILL.md"
+      },
+      {
+        "id": "modeling-sketchup",
+        "path": "skills/sketchup/SKILL.md"
+      },
+      {
+        "id": "modeling-sculta",
+        "path": "skills/sculta/SKILL.md",
+        "enabledByDefault": true
+      }
+    ],
+    "mcpServers": [
+      {
+        "id": "blender",
+        "name": "Blender 建模引擎",
+        "transport": "stdio",
+        "entry": "engine/blender-server.mjs",
+        "runtime": "node"
+      },
+      {
+        "id": "sketchup",
+        "name": "SketchUp 建模引擎",
+        "transport": "stdio",
+        "entry": "engine/sketchup-server.mjs",
+        "runtime": "node"
+      },
+      {
+        "id": "sculta",
+        "name": "Sculta CAD 引擎",
+        "transport": "stdio",
+        "entry": "engine/sculta-mcp.mjs",
+        "runtime": "node"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "modeling-studio.model",
+      "title": "3D 建模",
+      "description": "统一 3D 建模画布节点：手动选择 Blender、SketchUp 或 Sculta CAD，搭配 DSH 建模并导出模型与底图。",
+      "rendererEntry": "runtime/index.html",
+      "inputs": [
+        {
+          "id": "prompt",
+          "title": "建模描述",
+          "type": "text"
+        },
+        {
+          "id": "reference",
+          "title": "参考图片",
+          "type": "image",
+          "multiple": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "model",
+          "title": "模型文件",
+          "type": "file"
+        },
+        {
+          "id": "preview",
+          "title": "预览图",
+          "type": "image"
+        },
+        {
+          "id": "blueprint",
+          "title": "工程图纸 SVG",
+          "type": "file"
+        },
+        {
+          "id": "script",
+          "title": "建模脚本",
+          "type": "text"
+        }
+      ],
+      "hidePortLabels": true,
+      "defaultSize": {
+        "width": 640,
+        "height": 480
+      },
+      "defaultData": {}
+    }
+  ]
+}

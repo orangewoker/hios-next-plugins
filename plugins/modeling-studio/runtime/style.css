@@ -1,0 +1,20 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--hios-surface);
+  color: var(--hios-text);
+  font: 13px/1.6 var(--hios-font, system-ui, sans-serif);
+}
+.studio-fallback {
+  height: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+}
+.studio-fallback p {
+  max-width: 340px;
+  color: var(--hios-text-secondary);
+  margin: 0;
+}

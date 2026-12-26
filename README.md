@@ -6,16 +6,14 @@ HIOS Next 官方与社区插件统一仓库。每个插件独立放在 `plugins/
 
 | 插件 | 版本 | 安装 URL |
 | --- | --- | --- |
+| 3D 建模（Blender / SketchUp / Sculta CAD） | 1.0.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/modeling-studio`（【开源免费 · GPL-3.0-or-later】需 HIOS Next ≥ 5.6.3；将原 3D 建模 / SketchUp 建模 / Sculta 3D 合并为一体化建模插件，一个画布「3D 建模」节点按需切换 Blender、本机 SketchUp 与离线 Rust WASM Sculta CAD 三大引擎，含 Sculta 3D 独立工作台，源码公开供用户免费安装，严禁商业售卖） |
 | 全景查看器（画布 WebGL 全景节点） | 0.1.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/panorama-viewer`（离线实时 WebGL 全景图查看节点，自动识别 360° 球面（2:1）渲染图与手机柱面全景，支持节点内沉浸环视、全屏展开、180° 接缝检查、水平参考线、小星球/平面展开切换与截取高分辨率透视视角输出到画布） |
 | 刀模工坊（应用 + 画布节点） | 0.6.8 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/dieline-studio`（面向平面与包装设计的参数化刀模排版、内置 46 款常用盒型/盆栽花艺提篮/圆纸筒/花盆腰封/冷热咖啡杯/玻璃与易拉罐生态瓶/翻盖亚克力微景观盒/软袋/PP 编织袋/帆布袋与服饰刀模、支持直印与独立纸质腰封自由切换、耳标与粘扣透明随形异形模切与 3D 实时立体挤出切边、模板库默认 3D 预览与全品类一键动画播放、商拍级菲涅尔玻璃与冰饮微景观 3D 渲染/透明窗膜/圆台扇形腰封/极坐标纯矢量弯弧匹配/编织袋与帆布垂坠褶皱演示、2D 视口无限清晰纯矢量 SVG 渲染、全材质与容器主体自定义颜色、HIOS AI 生图/画布联动、Adobe PS 分层 PSD 与 AI 1:1 纯矢量 SVG 双向回传、智能本地烫金/UV/击凸工艺、6 套摄影棚 HDR 布光预设与开放 AI 造模工作台） |
 | 重打光（画布 3D 物理布光节点） | 0.1.0 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/relight-studio`（离线 3D 实时物理布光编辑器，支持人像/产品/室内三类白模与最多 3 盏独立灯光，编译去假全局光的物理重打光英文/中文提示词，并一键输出 3D 白模布光参考图到画布） |
 | Codex CLI（应用 + AI 路由 + DSH 联动） | 0.1.1 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/codex-cli`（需 HIOS Next ≥ 5.3.1；复用本机 Codex CLI 登录态将对话与看图模型接入 AI 路由与 DSH，支持按需开启 Fast 加速，无需填写 API Key） |
 | Google 页面（应用 + Chrome 扩展多站调度） | 0.2.4 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/flow-page`（需 HIOS Next ≥ 5.3.2 与 Chrome 116+；通过配套 Chrome MV3 扩展 1.1.11 将 Gemini、AI Studio 与 Flow 接入 HIOS，按网站独立调度对话、生图和视频任务，保留旧版 Flow 配对记录与画布路由） |
-| Sculta 3D（应用 + 画布节点 + DSH 技能） | 0.2.2 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/sculta-3d`（【开源免费 · GPL-3.0-or-later】基于 `wrong-nebula/sculta` 与 `bbylw/sculta-cn` 构建，由用户按需自行选择安装，严禁用于商业售卖获利；离线参数化 CAD / 机械零件建模与工程蓝图，接入 DSH 原生模型与实时思考过程展示，写实/奇幻概念图转高模建议使用混元 3D） |
-| SketchUp 建模（画布节点） | 0.1.5 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/sketchup-studio`（DSH 驱动本机多版本 SketchUp 建模与修改，支持材质/纯白模/线框+阴影底图与 3D 模型文件节点输出） |
 | 网页账号代理 | 0.8.1 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/doubao-account`（需 HIOS Next ≥ 4.8.6；支持 Muse、Gemini 与 Google Flow 网页账号接入 AI 路由） |
 | 随机组合提示词 | 0.1.3 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/random-prompt-composer`（七类共2100条标签；默认折叠、主题下拉菜单、锁定、种子复现、LLM深化系统提示词） |
-| 3D 建模 | 0.3.9 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/modeling-3d`（需 HIOS Next ≥ 4.2.8；DSH + 本机 Blender，参考图建模与主题工作台，无 AI 权重下载） |
 | 调色（应用 + 画布节点） | 0.3.4 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/color-grade`（本地 AI 多人五官、磨皮、液化、参考图追色与景深；内置离线模型） |
 | Breeze TTS 语音工坊（应用 + 画布节点） | 0.2.7 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/breeze-tts`（需 HIOS Next ≥ 3.8.8；本机 Q8_0 或局域网远程连接，模型另行下载） |
 | 模特（人物 / 服装 / 姿势参考图库） | 0.3.7 | `https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/model-gallery`（需 HIOS ≥ 3.8.1；插件与素材独立下载，已有图库直接复用） |
@@ -70,7 +68,7 @@ plugins/
 ## 第三方来源许可
 
 - `plugins/barcode-studio` 含由 DXOS barcode 发布代码重构的部分，适用其目录内 `LICENSE` 和 `THIRD_PARTY_NOTICES.md`；不将仓库根 MIT 许可自动扩展至该第三方来源代码。
-- `plugins/sculta-3d` 基于开源项目 `wrong-nebula/sculta` 与 `bbylw/sculta-cn`（`GPL-3.0-or-later`）适配构建，适用其目录内 `LICENSE` 和 `THIRD_PARTY_NOTICES.txt`；作为独立可选的免费开源插件由用户自行选择安装，公开完整对应源码，严禁用于商业售卖或打包获利，不将仓库根 MIT 许可自动扩展至该目录。
+- `plugins/modeling-studio` 整合了开源项目 `wrong-nebula/sculta` 与 `bbylw/sculta-cn`（`GPL-3.0-or-later`）及 Blender / SketchUp 建模引擎，适用其目录内 `LICENSE` 和 `THIRD_PARTY_NOTICES.txt`；作为独立可选的免费开源插件由用户自行选择安装，公开完整对应源码，严禁用于商业售卖或打包获利，不将仓库根 MIT 许可自动扩展至该目录（原独立 `sculta-3d` 历史版本源码亦保留于 Git 历史标签中）。
 - `plugins/relight-studio` 内置离线打包的 Three.js（`MIT License`）渲染子集，人像中性白模几何衍生自 MakeHuman `base.obj`（`CC0 1.0 Public Domain`）。
 - `plugins/dieline-studio` 内置离线打包的 Three.js（`MIT`）、React（`MIT`）、ag-psd（`MIT`）、Zod（`MIT`）、Zustand（`MIT`）、lucide-react（`ISC`）、saxes / xmlchars（`ISC`）与 clipper2-ts（`BSL-1.0`），许可正文见其目录内 `assets/*-LICENSE.txt`。
 

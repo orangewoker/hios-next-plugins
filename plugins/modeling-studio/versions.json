@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "modeling-studio",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "ref": "modeling-studio-v1.0.0",
+      "releasedAt": "2026-12-26",
+      "notes": [
+        "首次发布：将原 Blender「3D建模」、本机「SketchUp 建模」与离线「Sculta 3D」三款建模插件正式合并为单一开源插件「3D 建模（modeling-studio）」。",
+        "配合 HIOS Next ≥ 5.6.3 画布原生统一「3D 建模」卡片与 DSH `canvas_modeling` 工具，安装一个插件即可自由切换 Blender / SketchUp / Sculta CAD 三大引擎，并无缝兼容旧画布里的既有建模节点。",
+        "保留完整的 Sculta 3D 离线参数化 CAD 工作台应用，并按 GPL-3.0-or-later 公开全部对应源码。"
+      ]
+    }
+  ]
+}
