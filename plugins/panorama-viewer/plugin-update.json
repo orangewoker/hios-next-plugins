@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "pluginId": "panorama-viewer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "files": [
     {
       "path": "README.md",
-      "size": 2136,
-      "sha256": "7a907317102426459d536bcc990987ce863911836a5372314dfe8204e8402540"
+      "size": 2862,
+      "sha256": "dff3fb4368d89a4e9dea6a4518f02bae8f836b6bb3db50ea8d6b1decaade49cb"
     },
     {
       "path": "assets/icon.svg",
@@ -15,18 +15,23 @@
     },
     {
       "path": "plugin.json",
-      "size": 1610,
-      "sha256": "1b97e309056a3102f4c40f7b3cee9f0a95e596fa33402c35504ec3f5b56b3d3f"
+      "size": 2078,
+      "sha256": "6c5fa81cff6e1e1aad07b09a3db6b26e2a73a8c21f212d429820e805613150d3"
     },
     {
       "path": "runtime/index.html",
-      "size": 4505,
-      "sha256": "7b3f3aae23617f4b506854c6219dd02ab66af5b84a296a07042998bc58113ea5"
+      "size": 11887,
+      "sha256": "fb3d555e2fb353a3ff03d724953d1495b65ed88baf3d56ca736cbb3d39151845"
     },
     {
       "path": "runtime/node.js",
-      "size": 34278,
-      "sha256": "5052a07e216f525dab38c8aed3d92f6ac24dc87e1f0967e3d685ddaaf2483c0d"
+      "size": 69156,
+      "sha256": "6e1c6259f56c6907f77b683014796e9f45732aed852b988b56eef02692227c52"
+    },
+    {
+      "path": "runtime/panorama-ai.js",
+      "size": 7454,
+      "sha256": "2174e1b9e661e500aa518e9b15b55dfe531d90065d64e959e2441799395c96a1"
     },
     {
       "path": "runtime/panorama-gl.js",
@@ -34,9 +39,14 @@
       "sha256": "c81794335688d04a38c6a97d966e03c7f2f4f61227c3465da3b79d19bcfc1eb9"
     },
     {
+      "path": "runtime/panorama-stitch-gl.js",
+      "size": 22563,
+      "sha256": "e5c3e262526483d21f70fd40e5c02f1c50fcaf84777e522eb096b5cedfb15621"
+    },
+    {
       "path": "runtime/styles.css",
-      "size": 9988,
-      "sha256": "c65738eb1c91696e240dcc2841def37125a3adee6209647331826bf72b59039d"
+      "size": 20131,
+      "sha256": "45d19c4575eed4065a76134bbfb807c4ade750a777522b49c6b4ca90464de263"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -45,8 +55,8 @@
     },
     {
       "path": "shared/hios-glass.css",
-      "size": 6346,
-      "sha256": "a8cd02287c7f87a8c6df82f38ebba67e9e8dfb1c3e5192ac1db6a9bf3144a3e3"
+      "size": 6432,
+      "sha256": "fb772886b5b5b71f3866a291fbae1c57e1964f1ae1010339d596fd511549793a"
     },
     {
       "path": "shared/hios-glass.js",
@@ -65,13 +75,23 @@
     },
     {
       "path": "shared/panorama-math.js",
-      "size": 15298,
-      "sha256": "8358976ee1d5c9e5be48f4260089624300e32ce2a3361afb4120818fb0deb2a1"
+      "size": 17057,
+      "sha256": "3aa22377d159d5c89a9cb473838d800b633daeee4a83009f79242c585cee58f1"
+    },
+    {
+      "path": "shared/panorama-stitch.js",
+      "size": 25739,
+      "sha256": "6344439d48284d7b9c2013ff7a606b91e9b002542da587438baa248cec593ac5"
+    },
+    {
+      "path": "tests/panorama-stitch.test.mjs",
+      "size": 9134,
+      "sha256": "b1b47f8e4f8d68eae2d44b0b0ee008f76cfd7cf26b7e82aaf1a2c367fd56a125"
     },
     {
       "path": "versions.json",
-      "size": 1064,
-      "sha256": "ae595bb859c009f54b5cd80c027e6f764c9244cbb150d75977c62dec38b812e2"
+      "size": 2236,
+      "sha256": "dbfde43ffd772f3edfd77d8caed4d56635ab8ae30debb84f001614e95db4bf8a"
     }
   ]
 }

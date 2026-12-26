@@ -49,6 +49,33 @@ export function createDefaultState() {
     localAssetUrl: '',
     localAssetName: '',
     sourceSignature: '',
+    aiMode: 'from-base', // 'from-base' (7 calls) | 'upscale' (6 calls)
+    aiResolution: '8k',  // '4k' | '8k'
+    aiModelKey: '',
+    aiPrompt: '',
+    aiResultUrl: '',
+    aiPrevUrl: '',
+    aiResultMeta: null,  // { width, height, mode, resolution, faceFov, sourceSignature, faces: [{ id, url }] }
+    viewLayer: 'result', // 'result' | 'original'
+  };
+}
+
+function normalizeAiResultMeta(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const faces = Array.isArray(raw.faces)
+    ? raw.faces
+        .filter((f) => f && typeof f.id === 'string' && typeof f.url === 'string' && f.url.trim())
+        .slice(0, 6)
+        .map((f) => ({ id: f.id.slice(0, 16), url: f.url.trim().slice(0, 320) }))
+    : [];
+  return {
+    width: Math.max(0, Math.round(Number(raw.width) || 0)),
+    height: Math.max(0, Math.round(Number(raw.height) || 0)),
+    mode: raw.mode === 'upscale' ? 'upscale' : 'from-base',
+    resolution: raw.resolution === '4k' ? '4k' : '8k',
+    faceFov: Number(clamp(raw.faceFov, 90, 130, 108).toFixed(1)),
+    sourceSignature: typeof raw.sourceSignature === 'string' ? raw.sourceSignature.slice(0, 240) : '',
+    faces,
   };
 }
 
@@ -69,6 +96,14 @@ export function normalizeState(raw) {
     localAssetUrl: typeof raw.localAssetUrl === 'string' ? raw.localAssetUrl.trim() : '',
     localAssetName: typeof raw.localAssetName === 'string' ? raw.localAssetName.trim().slice(0, 160) : '',
     sourceSignature: typeof raw.sourceSignature === 'string' ? raw.sourceSignature.slice(0, 240) : '',
+    aiMode: raw.aiMode === 'upscale' ? 'upscale' : 'from-base',
+    aiResolution: raw.aiResolution === '4k' ? '4k' : '8k',
+    aiModelKey: typeof raw.aiModelKey === 'string' ? raw.aiModelKey.slice(0, 240) : '',
+    aiPrompt: typeof raw.aiPrompt === 'string' ? raw.aiPrompt.slice(0, 4000) : '',
+    aiResultUrl: typeof raw.aiResultUrl === 'string' ? raw.aiResultUrl.trim().slice(0, 320) : '',
+    aiPrevUrl: typeof raw.aiPrevUrl === 'string' ? raw.aiPrevUrl.trim().slice(0, 320) : '',
+    aiResultMeta: normalizeAiResultMeta(raw.aiResultMeta),
+    viewLayer: raw.viewLayer === 'original' ? 'original' : 'result',
   };
 }
 

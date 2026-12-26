@@ -16,6 +16,10 @@
       <div class="hud-top" id="hudTop">
         <div class="hud-left">
           <div class="mode-seg" id="modeSeg" role="group" aria-label="全景投影模式"></div>
+          <div class="compare-seg" id="compareSeg" role="group" aria-label="原图与高清成图对比" hidden>
+            <button type="button" data-layer="result" aria-pressed="true" title="查看 AI 生成的高清全景图">高清成图</button>
+            <button type="button" data-layer="original" aria-pressed="false" title="切换回原图对比（保持视角不变）">原图</button>
+          </div>
           <span class="spec-badge" id="specBadge" hidden></span>
         </div>
         <div class="hud-right">
@@ -27,6 +31,116 @@
         </div>
       </div>
 
+      <!-- AI 4K/8K Panorama Render & Local Patch Studio Drawer -->
+      <aside class="ai-drawer" id="aiDrawer" hidden aria-label="AI 高清全景工作台">
+        <header class="ai-drawer-head">
+          <div class="ai-tabs" role="tablist">
+            <button type="button" role="tab" class="ai-tab" id="tabAiRender" data-tab="render" aria-selected="true">一键高清全景</button>
+            <button type="button" role="tab" class="ai-tab" id="tabAiPatch" data-tab="patch" aria-selected="false">转到哪修哪</button>
+          </div>
+          <button type="button" class="ai-close" id="btnAiClose" aria-label="关闭 AI 面板" title="关闭">✕</button>
+        </header>
+
+        <!-- Tab 1: One-click 4K/8K Seamless Panorama -->
+        <div class="ai-drawer-body" id="paneAiRender">
+          <div class="ai-field">
+            <span class="ai-label">渲染方式</span>
+            <div class="ai-mode-cards" id="aiModeCards" role="radiogroup" aria-label="全景渲染方式">
+              <button type="button" class="ai-mode-card" data-ai-mode="from-base" aria-checked="true">
+                <strong>底图一步出高清</strong>
+                <small>先锁全屋光影，再 6 面细化（7 次生图）</small>
+              </button>
+              <button type="button" class="ai-mode-card" data-ai-mode="upscale" aria-checked="false">
+                <strong>已有全景提清晰度</strong>
+                <small>已有 2K 效果图直接 6 面精修（6 次生图）</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="ai-row-2">
+            <label class="ai-field ai-grow">
+              <span class="ai-label">生图模型</span>
+              <div class="ai-select-row">
+                <select class="pano-select ai-select" id="selectAiModel" aria-label="选择 AI 生图模型"></select>
+                <button type="button" class="pano-btn ai-icon-btn" id="btnRefreshModels" title="刷新 HIOS 模型列表">↻</button>
+              </div>
+            </label>
+            <div class="ai-field ai-res-field">
+              <span class="ai-label">输出清晰度</span>
+              <div class="ai-res-seg" id="aiResSeg" role="group" aria-label="输出清晰度">
+                <button type="button" data-res="4k" aria-pressed="false" title="每面 1K → 4096×2048 清晰全景">4K</button>
+                <button type="button" data-res="8k" aria-pressed="true" title="每面 2K → 8192×4096 真 8K 超清全景">8K</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-field">
+            <div class="ai-label-row">
+              <span class="ai-label">画面要求</span>
+              <span class="ai-upstream-badge" id="aiUpstreamPromptBadge" hidden>已接入上游提示词</span>
+            </div>
+            <div class="ai-presets" id="aiPresets"></div>
+            <textarea class="ai-textarea" id="inputAiPrompt" rows="2" placeholder="可选：描述想要的氛围或材质，例如「晴朗午后自然光，写实室内摄影，木纹和地砖细腻真实」"></textarea>
+          </div>
+
+          <div class="ai-progress" id="aiProgress" hidden>
+            <div class="ai-progress-top">
+              <span id="aiProgressText">准备中…</span>
+              <span id="aiProgressPct">0%</span>
+            </div>
+            <div class="ai-progress-bar"><div class="ai-progress-fill" id="aiProgressFill"></div></div>
+          </div>
+
+          <div class="ai-error" id="aiError" hidden role="alert"></div>
+
+          <div class="ai-actions">
+            <button type="button" class="pano-btn primary ai-run-btn" id="btnAiStart">开始生成 8K 全景</button>
+            <button type="button" class="pano-btn ai-cancel-btn" id="btnAiCancel" hidden>取消</button>
+          </div>
+
+          <div class="ai-result-section" id="aiResultSection" hidden>
+            <div class="ai-result-head">
+              <strong id="aiResultSummary">已完成 8K 全景</strong>
+              <div class="ai-result-btns">
+                <button type="button" class="pano-btn primary" id="btnSendPanoToCanvas" title="将高清全景图作为图片节点输出到画布">发到画布 ↗</button>
+                <button type="button" class="pano-btn" id="btnSavePanoDisk" title="将高清全景图保存到本地电脑">保存原图</button>
+              </div>
+            </div>
+            <div class="ai-faces-head">
+              <span>6 面明细（不满意哪面可单独重跑）</span>
+            </div>
+            <div class="ai-faces-grid" id="aiFacesGrid"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Point-and-Fix Local Perspective Patch -->
+        <div class="ai-drawer-body" id="paneAiPatch" hidden>
+          <p class="ai-patch-guide">在左侧拖动全景，把<strong>想修的位置或接缝</strong>转到画面正中央，然后点击修补，修完会自动无痕贴回全景图。</p>
+          <div class="ai-patch-target" id="aiPatchTarget">当前对准：正前 0° · 俯仰 0° · 视角 75°</div>
+          <label class="ai-field">
+            <span class="ai-label">生图模型</span>
+            <select class="pano-select ai-select" id="selectPatchModel" aria-label="选择局部修补模型"></select>
+          </label>
+          <label class="ai-field">
+            <span class="ai-label">修补说明（可选）</span>
+            <textarea class="ai-textarea" id="inputPatchPrompt" rows="3" placeholder="留空则自动修复画面瑕疵与拼缝；也可输入具体要求，例如「把中间的椅子修规整」「消除天花板接缝痕迹」"></textarea>
+          </label>
+          <div class="ai-progress" id="patchProgress" hidden>
+            <div class="ai-progress-top">
+              <span id="patchProgressText">正在修补当前视角…</span>
+              <span id="patchProgressPct"></span>
+            </div>
+            <div class="ai-progress-bar"><div class="ai-progress-fill is-indeterminate" id="patchProgressFill"></div></div>
+          </div>
+          <div class="ai-error" id="patchError" hidden role="alert"></div>
+          <div class="ai-actions">
+            <button type="button" class="pano-btn primary ai-run-btn" id="btnPatchRun">修补当前视角</button>
+            <button type="button" class="pano-btn" id="btnPatchUndo" hidden title="撤销上一次局部修补">撤销修补</button>
+            <button type="button" class="pano-btn ai-cancel-btn" id="btnPatchCancel" hidden>取消</button>
+          </div>
+        </div>
+      </aside>
+
       <!-- Empty / Drop Overlay -->
       <div class="empty-overlay" id="emptyOverlay">
         <div class="empty-card">
@@ -36,7 +150,7 @@
             <ellipse cx="32" cy="32" rx="22" ry="8" stroke="var(--hios-accent, #007aff)" stroke-width="2.2"/>
           </svg>
           <strong>连接上游全景图节点，或打开本地全景图</strong>
-          <p>自动识别 360° 球面（2:1）渲染图与手机横扫柱面全景，支持拖动环视、全屏预览与截取透视视角</p>
+          <p>自动识别 360° 球面（2:1）与柱面全景，支持拖动环视、一键 AI 生成 4K/8K 无缝全景、局部修补与视角截取</p>
           <div class="empty-actions">
             <button type="button" class="pano-btn primary" id="btnOpenEmpty">选择本地全景图</button>
           </div>
@@ -65,6 +179,8 @@
       <div class="bar-right">
         <span class="source-pill" id="sourcePill" hidden></span>
         <button type="button" class="pano-btn" id="btnOpenFile" title="打开或更换本地全景图">本地打开</button>
+        <button type="button" class="pano-btn ai-trigger-btn" id="btnAiStudio" disabled title="一键 AI 拆 6 面高清渲染并自动无缝拼回 4K/8K 全景，或局部修补">✨ AI 高清全景</button>
+        <button type="button" class="pano-btn primary" id="btnOutputPanoBar" hidden title="将当前 AI 高清全景图输出到画布">输出全景 ↗</button>
         <select class="pano-select" id="selectAspect" aria-label="截取视角画幅比例" title="截取视角输出画幅比例"></select>
         <button type="button" class="pano-btn primary" id="btnCapture" disabled title="将当前透视视角高分辨率截取并发送到画布">截取视角 ↗</button>
       </div>

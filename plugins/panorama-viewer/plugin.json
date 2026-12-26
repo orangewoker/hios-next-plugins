@@ -2,37 +2,47 @@
   "schemaVersion": 1,
   "id": "panorama-viewer",
   "name": "全景查看器",
-  "version": "0.1.0",
-  "description": "离线实时 WebGL 全景图查看节点，自动识别 360° 球面（2:1）与手机柱面全景，支持节点内沉浸环视、全屏展开、180° 接缝检查、参考线与截取当前透视视角输出到画布。",
+  "version": "0.2.0",
+  "description": "离线实时 WebGL 全景图查看与 AI 4K/8K 高清全景渲染节点：自动识别 360° 球面（2:1）与柱面全景，内置一键「AI 高清全景」（自动全局定调、带重叠拆 6 面高清渲染、自动匀色与多频段无缝拼回 4K/8K）、单面重跑、360° 原图对比、转到哪修哪局部修补与透视视角截取。",
   "author": "HIOS Next",
   "homepage": "https://github.com/orangewoker/hios-next-plugins/tree/main/plugins/panorama-viewer",
   "permissions": [
     "canvas",
-    "filesystem"
+    "filesystem",
+    "agent"
   ],
   "capabilities": [
     {
       "id": "panorama.viewer",
-      "title": "全景图交互查看与视角截取",
-      "description": "支持连接上游全景图节点或加载本地全景图，提供 360° 球面、柱面全景、小星球、平面展开查看、全屏预览与截取透视视角到画布，完全离线本地运行。",
-      "icon": "assets/icon.svg",
-      "settings": false
+      "title": "全景图交互查看、AI 4K/8K 无缝渲染与视角截取",
+      "description": "支持连接上游全景图与提示词（如效果控制器），提供 360° 球面/柱面/小星球/平面展开查看、一键 AI 6 面拆拼 4K/8K 无缝高清全景渲染、单面重跑、任意视角局部修补回贴与透视截图输出。"
     }
   ],
   "nodes": [
     {
       "id": "panorama.viewer",
       "title": "全景查看器",
-      "description": "实时查看 360° 球面与手机柱面全景图，支持全屏环视、接缝检查与截取当前视角输出到画布。",
+      "description": "实时查看 360° 球面与柱面全景图，一键 AI 拆 6 面高清渲染并自动匀色无缝拼回 4K/8K 全景，支持单面重跑、转到哪修哪局部修补与视角截取。",
       "rendererEntry": "runtime/index.html",
+      "timeoutMs": 1800000,
       "inputs": [
         {
           "id": "image",
           "title": "全景图",
           "type": "image"
+        },
+        {
+          "id": "prompt",
+          "title": "渲染提示词",
+          "type": "text"
         }
       ],
       "outputs": [
+        {
+          "id": "panorama",
+          "title": "高清全景图",
+          "type": "image"
+        },
         {
           "id": "view",
           "title": "视角截图",
@@ -40,8 +50,8 @@
         }
       ],
       "defaultSize": {
-        "width": 680,
-        "height": 460
+        "width": 700,
+        "height": 500
       },
       "defaultData": {}
     }
