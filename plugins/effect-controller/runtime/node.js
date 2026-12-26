@@ -5,8 +5,8 @@ import { syncSelects, closeSelect } from "./select.js";
 const $ = (id) => document.getElementById(id);
 const protocol = "hios-plugin-node/v1", pluginId = "effect-controller";
 const VALID_MODES = new Set(modes.map((m) => m.id));
-const SIMPLE_SIZE = { width: 440, height: 480 };
-const ADVANCED_SIZE = { width: 460, height: 700 };
+const SIMPLE_SIZE = { width: 440, height: 430 };
+const ADVANCED_SIZE = { width: 460, height: 720 };
 
 let nodeId = new URLSearchParams(location.search).get("nodeId") || "", origin, bound = false, restored = false;
 let state = createDefaultState(), uiMode = "simple", presetSource = "builtin", previewOpen = false, searchOpen = false;
@@ -81,6 +81,7 @@ function markDirty() {
 }
 
 function remember() {
+  if (state.categoryId === "auto") return;
   const v = { categoryId: state.categoryId, typeId: state.typeId };
   recent = [v, ...recent.filter((x) => x.categoryId !== v.categoryId || x.typeId !== v.typeId)].slice(0, 8);
 }
@@ -119,8 +120,6 @@ function refreshPreview() {
   $("preview").value = r.text;
   $("count").textContent = `已启用 ${r.enabledCount} 项`;
   $("advBadge").textContent = String(r.enabledCount);
-  const firstLine = r.text.replace(/\s+/g, " ").trim();
-  $("promptSummary").textContent = firstLine;
   $("conflicts").hidden = !r.conflicts?.length;
   $("conflicts").textContent = (r.conflicts || []).map((x) => x.message).join("；");
 }
@@ -234,15 +233,15 @@ function render() {
   $("app").dataset.uiMode = uiMode;
   $("viewSimple").setAttribute("aria-selected", String(!isAdvanced));
   $("viewAdvanced").setAttribute("aria-selected", String(isAdvanced));
+  $("sceneSection").hidden = !isAdvanced;
   $("advancedSection").hidden = !isAdvanced;
   $("presetGrid").hidden = isAdvanced;
   $("presetSelectWrap").hidden = !isAdvanced;
   $("fidelityBar").hidden = isAdvanced;
-  $("sceneFinder").hidden = !searchOpen;
-  $("toggleSearch").setAttribute("aria-expanded", String(searchOpen));
+  $("sceneFinder").hidden = !isAdvanced || !searchOpen;
+  $("toggleSearch").setAttribute("aria-expanded", String(isAdvanced && searchOpen));
   $("previewDrawer").hidden = !previewOpen;
   $("togglePreview").setAttribute("aria-expanded", String(previewOpen));
-  $("promptBar").setAttribute("aria-expanded", String(previewOpen));
 
   $("modes").replaceChildren();
   for (const m of modes) {
@@ -257,9 +256,22 @@ function render() {
   categories.forEach((c) => option($("category"), c.id, c.label));
   $("category").value = state.categoryId;
 
+  const isAutoScene = state.categoryId === "auto";
   $("type").replaceChildren();
   currentCategory().types.forEach((t) => option($("type"), t.id, t.label));
   $("type").value = state.typeId;
+  $("type").hidden = isAutoScene;
+  $("sceneSelects").classList.toggle("is-auto", isAutoScene);
+
+  const activeSceneChip = $("activeSceneChip");
+  if (!isAdvanced && !isAutoScene) {
+    const typeObj = currentCategory().types.find((t) => t.id === state.typeId) || currentCategory().types[0];
+    const sceneName = state.categoryId === "custom" ? (state.customScene || "自定义") : typeObj.label;
+    activeSceneChip.textContent = `${sceneName} ×`;
+    activeSceneChip.hidden = false;
+  } else {
+    activeSceneChip.hidden = true;
+  }
 
   const presets = getPresets(state.mode, state.categoryId, state.typeId);
   $("preset").replaceChildren();
@@ -290,10 +302,11 @@ function render() {
   $("customSceneLabel").hidden = state.categoryId !== "custom";
   $("customScene").value = state.customScene || "";
 
-  const isFav = favorites.some((x) => x.categoryId === state.categoryId && x.typeId === state.typeId);
+  const isFav = !isAutoScene && favorites.some((x) => x.categoryId === state.categoryId && x.typeId === state.typeId);
+  $("favorite").disabled = isAutoScene;
   $("favorite").setAttribute("aria-pressed", String(isFav));
-  $("favorite").setAttribute("aria-label", isFav ? "取消收藏当前场景" : "收藏当前场景");
-  $("favorite").title = isFav ? "取消收藏当前场景" : "收藏当前场景";
+  $("favorite").setAttribute("aria-label", isAutoScene ? "通用模式无需收藏" : isFav ? "取消收藏当前场景" : "收藏当前场景");
+  $("favorite").title = isAutoScene ? "选择具体场景后可收藏" : isFav ? "取消收藏当前场景" : "收藏当前场景";
 
   for (const [id, items, heading] of [["favorites", favorites, "收藏"], ["recent", recent, "最近"]]) {
     const el = $(id);
@@ -485,9 +498,9 @@ async function copyPrompt(btn) {
 $("viewSimple").addEventListener("click", () => setUiMode("simple"));
 $("viewAdvanced").addEventListener("click", () => setUiMode("advanced"));
 $("togglePreview").addEventListener("click", () => { previewOpen = !previewOpen; render(); });
-$("promptBar").addEventListener("click", () => { previewOpen = !previewOpen; render(); });
 $("quickCopy").addEventListener("click", () => copyPrompt($("quickCopy")));
 $("copy").addEventListener("click", () => copyPrompt($("copy")));
+$("activeSceneChip").addEventListener("click", () => changeContext(state.mode, "auto"));
 
 $("toggleSearch").addEventListener("click", () => {
   searchOpen = !searchOpen;
@@ -553,6 +566,7 @@ $("search").addEventListener("input", (e) => {
   option(sel, "", "选择搜索结果");
   const found = [];
   categories.forEach((c) => {
+    if (c.id === "auto") return;
     c.types.filter((t) => `${c.label} ${t.label}`.toLowerCase().includes(q)).forEach((t) => {
       option(sel, `${c.id}|${t.id}`, `${c.label} / ${t.label}`);
       found.push({ c, t });
@@ -698,6 +712,7 @@ $("supplement").addEventListener("input", (e) => {
 });
 
 $("favorite").onclick = () => {
+  if (state.categoryId === "auto") return;
   const found = favorites.some((x) => x.categoryId === state.categoryId && x.typeId === state.typeId);
   favorites = favorites.filter((x) => x.categoryId !== state.categoryId || x.typeId !== state.typeId);
   if (!found && favorites.length < 20) favorites.push({ categoryId: state.categoryId, typeId: state.typeId });

@@ -20,7 +20,7 @@ body {
   overflow-y: auto;
   overflow-x: hidden;
   border-radius: 0;
-  padding: 8px 10px;
+  padding: 8px 10px 26px;
   gap: 6px;
 }
 #app[data-ui-mode="simple"] > * {
@@ -36,6 +36,9 @@ body {
   flex: 1 1 auto;
   min-height: 126px;
   max-height: none;
+}
+#app[data-ui-mode="simple"] .supplement-wrap textarea {
+  resize: none;
 }
 [hidden] {
   display: none !important;
@@ -112,9 +115,9 @@ input[type=checkbox] {
 .preset-card:focus-visible,
 .fidelity-btn:focus-visible,
 .tab-chip:focus-visible,
+.scene-chip:focus-visible,
 .chip-btn:focus-visible,
-.add-pill:focus-visible,
-.prompt-bar:focus-visible {
+.add-pill:focus-visible {
   outline: 2px solid var(--hios-accent);
   outline-offset: 1px;
 }
@@ -180,7 +183,12 @@ input[type=checkbox] {
   text-overflow: ellipsis;
 }
 
-/* 3. Compact Scene Row */
+/* 3. Scene Section (Advanced Mode only) */
+.scene-section {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
 .scene-bar {
   display: flex;
   align-items: center;
@@ -193,6 +201,9 @@ input[type=checkbox] {
   gap: 5px;
   flex: 1;
   min-width: 0;
+}
+.scene-selects.is-auto {
+  grid-template-columns: minmax(0, 1fr);
 }
 .scene-bar .effect-select-trigger {
   min-height: 31px;
@@ -325,6 +336,29 @@ input[type=checkbox] {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.preset-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.scene-chip {
+  border: 1px solid color-mix(in srgb, var(--hios-accent) 45%, var(--hios-border));
+  border-radius: 999px;
+  padding: 1px 7px;
+  min-height: 21px;
+  background: color-mix(in srgb, var(--hios-accent) 12%, var(--hios-control));
+  color: var(--hios-accent);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 116px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.scene-chip:hover {
+  border-color: var(--hios-accent);
 }
 .preset-tabs {
   display: inline-flex;

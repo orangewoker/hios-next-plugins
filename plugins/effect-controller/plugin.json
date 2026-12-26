@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "effect-controller",
   "name": "效果控制器",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "icon": "assets/icon.svg",
   "description": "面向图生图的一键效果控制节点：支持模型出图、改氛围色调、改设计风格与质感精修，提供简易预设墙与高级参数双模式。",
   "author": "HIOS Next",
@@ -34,7 +34,7 @@
       "hidePortLabels": false,
       "defaultSize": {
         "width": 440,
-        "height": 480
+        "height": 430
       },
       "defaultData": {}
     }

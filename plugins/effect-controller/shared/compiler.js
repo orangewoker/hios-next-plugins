@@ -3,6 +3,7 @@ import { categories, controls, getControls, getPresets } from "./catalog.js";
 const sections = ["保持要求", "风格", "光照与环境", "材质表现", "色彩与氛围", "场景细节", "画面点缀", "表现质量", "限制要求"];
 
 const structuralDetails = {
+  auto: "保持原图中的主体结构、空间比例、构图关系与主要元素布局",
   residential: "保持墙体、门窗、空间比例及主要家具布局",
   dining: "保持墙体、门窗、吧台和桌椅布局",
   retail: "保持墙体、门窗、货架、展示台与陈列布局",
@@ -30,7 +31,7 @@ const validMode = (mode) => validModes.has(mode) ? mode : "render";
 const validCategory = (id) => categories.find((c) => c.id === id) || categories[0];
 const ending = (text) => /[。！？.!?]$/.test(text) ? text : `${text}。`;
 
-function createDefaultState(mode = "render", categoryId = "residential") {
+function createDefaultState(mode = "render", categoryId = "auto") {
   const category = validCategory(categoryId), actualMode = validMode(mode);
   const base = { version: 1, mode: actualMode, categoryId: category.id, typeId: category.types[0].id, presetId: "", controls: {}, supplement: "", customScene: "" };
   for (const c of getControls(category.id)) base.controls[c.id] = { enabled: false, value: c.defaultValue, custom: "" };
@@ -90,6 +91,12 @@ function applyPreset(state, presetId) {
 }
 
 function taskGoalFor(mode, scene) {
+  if (!scene) {
+    if (mode === "enhance") return "在原有效果图基础上优化表现质量，保持原图主体内容与原设计，避免重新设计。";
+    if (mode === "mood") return "在保持原有效果图主体结构、空间内容、布局与设计元素不变的前提下，重塑画面的光照时间、环境氛围与整体色调。";
+    if (mode === "style") return "保持原图空间的结构框架、门窗比例、镜头视角与主要布局不变，将整体装饰风格、表面材质与软装氛围重塑为目标设计风格。";
+    return "将输入的模型截图转化为自然真实的效果图，准确延续原图中的空间类型、构图与主体内容。";
+  }
   if (mode === "enhance") return `在原有${scene}效果图基础上优化表现质量，避免重新设计。`;
   if (mode === "mood") return `在保持原有${scene}效果图主体结构、布局与设计元素不变的前提下，重塑画面的光照时间、环境氛围与整体色调。`;
   if (mode === "style") return `保持原有${scene}空间的结构框架、门窗比例、镜头视角与主要布局不变，将整体装饰风格、表面材质与软装氛围重塑为目标设计风格。`;
@@ -99,7 +106,9 @@ function taskGoalFor(mode, scene) {
 function compilePrompt(input) {
   const state = normalizeState(input), category = validCategory(state.categoryId);
   const type = category.types.find((t) => t.id === state.typeId) || category.types[0];
-  const scene = type.label === "自定义场景" ? state.customScene || category.label : type.label;
+  const scene = category.id === "auto"
+    ? ""
+    : type.label === "自定义场景" ? state.customScene || category.label : type.label;
   const groups = new Map(sections.map((s) => [s, []]));
   const active = new Map();
   let enabledCount = 0;

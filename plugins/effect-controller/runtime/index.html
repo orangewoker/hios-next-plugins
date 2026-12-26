@@ -22,30 +22,36 @@
 
     <div class="modes" id="modes" role="group" aria-label="图生图模式"></div>
 
-    <div class="scene-bar">
-      <div class="scene-selects">
-        <select id="category" class="hios-control" aria-label="场景分类"></select>
-        <select id="type" class="hios-control" aria-label="具体业态"></select>
+    <section id="sceneSection" class="scene-section" hidden>
+      <div class="section-head">
+        <strong>空间场景</strong>
+        <span class="muted-meta">默认按原图自动识别，可按需限定业态</span>
       </div>
-      <button type="button" class="icon-btn" id="toggleSearch" aria-expanded="false" aria-label="搜索与收藏场景" title="搜索 / 收藏 / 最近使用">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.6 10.6 14 14"></path></svg>
-      </button>
-      <button type="button" class="icon-btn" id="favorite" aria-pressed="false" aria-label="收藏当前场景" title="收藏当前场景">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2 9.8 5.9 13.8 6.4 10.9 9.2 11.6 13.2 8 11.3 4.4 13.2 5.1 9.2 2.2 6.4 6.2 5.9Z"></path></svg>
-      </button>
-    </div>
+      <div class="scene-bar">
+        <div class="scene-selects" id="sceneSelects">
+          <select id="category" class="hios-control" aria-label="场景分类"></select>
+          <select id="type" class="hios-control" aria-label="具体业态"></select>
+        </div>
+        <button type="button" class="icon-btn" id="toggleSearch" aria-expanded="false" aria-label="搜索与收藏场景" title="搜索 / 收藏 / 最近使用">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.6 10.6 14 14"></path></svg>
+        </button>
+        <button type="button" class="icon-btn" id="favorite" aria-pressed="false" aria-label="收藏当前场景" title="收藏当前场景">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2 9.8 5.9 13.8 6.4 10.9 9.2 11.6 13.2 8 11.3 4.4 13.2 5.1 9.2 2.2 6.4 6.2 5.9Z"></path></svg>
+        </button>
+      </div>
 
-    <div id="customSceneLabel" class="custom-scene-wrap" hidden>
-      <input id="customScene" class="hios-control" maxlength="200" placeholder="输入自定义空间名称，如：游艇休息舱、买手集合店" aria-label="自定义场景名称">
-    </div>
+      <div id="customSceneLabel" class="custom-scene-wrap" hidden>
+        <input id="customScene" class="hios-control" maxlength="200" placeholder="输入自定义空间名称，如：游艇休息舱、买手集合店" aria-label="自定义场景名称">
+      </div>
 
-    <div id="sceneFinder" class="finder-drawer" hidden>
-      <input id="search" class="hios-control" placeholder="搜索空间，如：咖啡、门头、口腔、庭院…" autocomplete="off" aria-label="搜索场景">
-      <select id="searchResults" class="hios-control" hidden aria-label="搜索结果"></select>
-      <div id="searchMatches" class="chip-list" hidden></div>
-      <div id="favorites" class="shortcut-group"></div>
-      <div id="recent" class="shortcut-group"></div>
-    </div>
+      <div id="sceneFinder" class="finder-drawer" hidden>
+        <input id="search" class="hios-control" placeholder="搜索空间，如：咖啡、门头、口腔、庭院…" autocomplete="off" aria-label="搜索场景">
+        <select id="searchResults" class="hios-control" hidden aria-label="搜索结果"></select>
+        <div id="searchMatches" class="chip-list" hidden></div>
+        <div id="favorites" class="shortcut-group"></div>
+        <div id="recent" class="shortcut-group"></div>
+      </div>
+    </section>
 
     <section class="preset-section" id="presetSection">
       <div class="section-head">
@@ -53,9 +59,12 @@
           <strong>效果预设</strong>
           <span id="presetCount" class="muted-meta"></span>
         </div>
-        <div class="preset-tabs" id="presetSourceTabs" hidden>
-          <button type="button" class="tab-chip is-active" data-preset-source="builtin">内置</button>
-          <button type="button" class="tab-chip" data-preset-source="custom">我的 <span id="myPresetBadge">0</span></button>
+        <div class="preset-head-right">
+          <button type="button" id="activeSceneChip" class="scene-chip" hidden title="当前已限定场景，点击恢复通用按原图模式"></button>
+          <div class="preset-tabs" id="presetSourceTabs" hidden>
+            <button type="button" class="tab-chip is-active" data-preset-source="builtin">内置</button>
+            <button type="button" class="tab-chip" data-preset-source="custom">我的 <span id="myPresetBadge">0</span></button>
+          </div>
         </div>
       </div>
 
@@ -90,6 +99,15 @@
       <textarea id="supplement" class="hios-control" rows="2" maxlength="2000" aria-label="补充要求" placeholder="补充要求（可选）…"></textarea>
     </div>
 
+    <section id="previewDrawer" class="preview-drawer" hidden>
+      <div class="section-head">
+        <span class="muted-meta">本地生成的提示词（实时输出）</span>
+        <button type="button" id="copy" class="mini-btn">复制全文</button>
+      </div>
+      <textarea id="preview" class="hios-control preview" readonly aria-label="提示词预览"></textarea>
+      <p id="status" aria-live="polite">修改后实时更新输出</p>
+    </section>
+
     <div id="advancedSection" class="advanced-section" hidden>
       <section class="adv-card">
         <div class="section-head">
@@ -122,21 +140,6 @@
         </div>
       </details>
     </div>
-
-    <button type="button" id="promptBar" class="prompt-bar" aria-expanded="false" title="点击展开或收起完整提示词预览">
-      <span class="prompt-bar-tag">输出</span>
-      <span id="promptSummary" class="prompt-bar-text"></span>
-      <span class="prompt-bar-chevron" aria-hidden="true">▾</span>
-    </button>
-
-    <section id="previewDrawer" class="preview-drawer" hidden>
-      <div class="section-head">
-        <span class="muted-meta">本地生成的提示词（实时输出）</span>
-        <button type="button" id="copy" class="mini-btn">复制全文</button>
-      </div>
-      <textarea id="preview" class="hios-control preview" readonly aria-label="提示词预览"></textarea>
-      <p id="status" aria-live="polite">修改后实时更新输出</p>
-    </section>
   </main>
   <script type="module" src="node.js"></script>
 </body>

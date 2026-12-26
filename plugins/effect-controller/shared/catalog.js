@@ -32,6 +32,7 @@ const modes = [
 ];
 
 const categories = [
+  { id: "auto", label: "通用（按原图）", types: [{ id: "auto-0", label: "自动按原图识别" }] },
   category("residential", "住宅室内", "客厅、餐厅、卧室、厨房、卫浴、书房、玄关、衣帽间、影音室"),
   category("dining", "餐饮空间", "咖啡店、茶饮店、烘焙店、甜品店、中餐厅、西餐厅、火锅店、烧烤店、日料店、快餐店、食堂、酒吧、餐酒吧、餐饮包间"),
   category("retail", "零售商业", "服装店、鞋包店、珠宝店、眼镜店、化妆品店、便利店、生鲜店、超市、书店、花店、数码店、家具店、家居店、汽车展厅、品牌旗舰店、快闪店"),
@@ -303,6 +304,7 @@ const controlExclusions = {
 };
 
 const targetOptions = {
+  auto: ["wall-paint", "floor-wood", "wall-stone", "counter-stone", "sofa-fabric", "facade-metal", "facade-stone", "paving-stone"],
   product: ["product-wood", "product-metal"],
   landscape: ["paving-stone"],
   architecture: ["facade-metal", "facade-stone"],
@@ -350,7 +352,9 @@ const renderPresets = [
   ["cinema-soft", "低饱和电影质感", { daylight: "side", color: "film-warm", exposure: "soft", shadow: "layered" }, "胶片暖调 · 柔光层次", "#c084fc"],
   ["dramatic-light", "斜阳雕塑光影", { time: "afternoon", daylight: "angled", shadow: "layered", exposure: "contrast" }, "斜射阳光 · 立体明暗", "#f59e0b"],
   ["cozy-night", "温馨居家夜景", { time: "night", lighting: "indirect", shadow: "soft", color: "warm" }, "夜间柔灯 · 温暖放松", "#fb923c"],
-  ["luxury-photo", "商业级实拍写实", { lighting: "accent", materialQuality: "luxury-tactile", photography: "interior", detail: "natural" }, "摄影构图 · 精致触感", "#60a5fa"]
+  ["luxury-photo", "商业级实拍写实", { lighting: "accent", materialQuality: "luxury-tactile", photography: "interior", detail: "natural" }, "摄影构图 · 精致触感", "#60a5fa"],
+  ["sunny-clear", "晴空明亮写实", { weather: "sunny", time: "day", shadow: "natural", photography: "architecture" }, "晴朗明快 · 清晰立体", "#38bdf8"],
+  ["soft-modern", "柔和暖白现代光", { daylight: "diffuse", lighting: "indirect", color: "creamy", shadow: "soft" }, "温柔奶白 · 柔和干净", "#fef3c7"]
 ];
 
 const moodPresets = [
@@ -550,7 +554,7 @@ const typeEnhance = {
 };
 
 function getPresets(mode, categoryId, typeId) {
-  const categoryIdSafe = categories.some((c) => c.id === categoryId) ? categoryId : "residential";
+  const categoryIdSafe = categories.some((c) => c.id === categoryId) ? categoryId : "auto";
   const availableControls = getControls(categoryIdSafe);
   const available = new Set(availableControls.map((c) => c.id));
   const type = categories.find((c) => c.id === categoryIdSafe).types.find((t) => t.id === typeId);
