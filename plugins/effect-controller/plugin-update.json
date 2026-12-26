@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "pluginId": "effect-controller",
-  "version": "1.0.6",
+  "version": "1.1.0",
   "files": [
     {
       "path": "README.md",
-      "size": 3953,
-      "sha256": "668dc0d8dbf4014461f908934d2c8f39f7c54bf1bcbea7596ede76632b8a836e"
+      "size": 1709,
+      "sha256": "ef1ffa282d7045fc4b46bc96d72f04b46f736f7739c94085f39342fd401e47dd"
     },
     {
       "path": "assets/icon.svg",
@@ -15,18 +15,18 @@
     },
     {
       "path": "plugin.json",
-      "size": 1177,
-      "sha256": "aba9f6226429f348a997e30ced64b8940b812da85c71d2a80e49713897374f82"
+      "size": 1317,
+      "sha256": "8b03042dd7b233f6e03faf5f168a1f51702a23398d6e0a69294f8c57d0c69ac6"
     },
     {
       "path": "runtime/index.html",
-      "size": 3695,
-      "sha256": "809769b94ab2c1f51a2e630becb1ed986baaf619cc4875a04b8bc4910f309ec2"
+      "size": 7766,
+      "sha256": "5a4369aaab42405dc85aa49657f1c15b96b8e21b83ad5654c990373bda256e0e"
     },
     {
       "path": "runtime/node.js",
-      "size": 18097,
-      "sha256": "5df4b5cb9944116c03ab167daea2bbb0fa5ef055611513c93f56d0b997b45b11"
+      "size": 30483,
+      "sha256": "b8947b8780e83db27db205b61d033575c888d680db5d4188404cfc7a53c392a6"
     },
     {
       "path": "runtime/select.js",
@@ -35,18 +35,18 @@
     },
     {
       "path": "runtime/style.css",
-      "size": 5005,
-      "sha256": "54b774d8c7a17746ea66ddb94d93b2915f8ed4920774b36f0956182379b81bf3"
+      "size": 16762,
+      "sha256": "7cd606c4d6b3b23292c377332e3a4d7e52a8f34eb0980cb91d5f0420c2d5fe9e"
     },
     {
       "path": "shared/catalog.js",
-      "size": 39078,
-      "sha256": "4a2842945646109991571873bb22b25696b09825134f6fcf16e4cc86445c384e"
+      "size": 43819,
+      "sha256": "183d03107541a732ff07810276464e0e661ba8be44aefebd38f146dee01162ce"
     },
     {
       "path": "shared/compiler.js",
-      "size": 9123,
-      "sha256": "5a4d99e3cb36f6a5e13e39393aca5d263eddab14998ae3b7a9a9203bcd8d153c"
+      "size": 8364,
+      "sha256": "db6b085f185db5b9e72e94ebc4d8763f0e26b1a028b0f6c882ff34b8a15fe1ac"
     },
     {
       "path": "shared/hios-adapter.css",
@@ -75,8 +75,8 @@
     },
     {
       "path": "versions.json",
-      "size": 2423,
-      "sha256": "160f8a22f912fae872399c1890b4b4394096ae2ed4b9d88b5bc5d30a707c19a9"
+      "size": 3225,
+      "sha256": "46d6ca5db53a7d94f9327ef789d24149c7244493463aa0431b26013934cc8ecf"
     }
   ]
 }

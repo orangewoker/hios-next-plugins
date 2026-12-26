@@ -8,41 +8,135 @@
   <!-- hios-ui:start --><link rel="stylesheet" href="../shared/hios-ui.css"><link rel="stylesheet" href="../shared/hios-adapter.css"><link rel="stylesheet" href="../shared/hios-glass.css"><script src="../shared/hios-ui.js" data-plugin-id="effect-controller"></script><script src="../shared/hios-glass.js" data-ranges="#controls input[type=range]"></script><!-- hios-ui:end -->
 </head>
 <body>
-  <main id="app" class="hios-panel">
-    <header><div><strong>效果控制器</strong><p>场景化提示词 · 本地生成</p></div><span class="badge">不调用生图</span></header>
-    <div class="modes" id="modes"></div>
-    <div class="grid">
-      <label>场景分类<select id="category" class="hios-control"></select></label>
-      <label>具体业态<select id="type" class="hios-control"></select></label>
-    </div>
-    <label id="customSceneLabel" hidden>自定义场景名称<input id="customScene" class="hios-control" maxlength="200" placeholder="输入空间或场景名称"></label>
-    <label>搜索场景<input id="search" class="hios-control" placeholder="例如：咖啡、门头、口腔" autocomplete="off"><select id="searchResults" class="hios-control" hidden aria-label="搜索结果"></select></label>
-    <details><summary>收藏与最近使用</summary><div class="actions"><button id="favorite" class="hios-control">收藏当前场景</button></div><div id="favorites"></div><div id="recent"></div></details>
-    <label>效果预设<select id="preset" class="hios-control"></select></label>
-    <div id="confirm" class="notice" hidden><span>应用预设将替换当前控制项，是否继续？</span><div><button class="hios-control" id="confirmApply">应用</button> <button class="hios-control" id="cancelApply">取消</button></div></div>
-    <section>
-      <div class="section-head"><strong>效果控制</strong><span id="count"></span></div>
-      <div id="controls"></div>
-      <details><summary>添加更多控制项</summary><div id="available"></div></details>
-    </section>
-    <div id="conflicts" class="notice" hidden role="status"></div>
-    <label>补充要求<textarea id="supplement" class="hios-control" rows="2" maxlength="2000" placeholder="输入其他需要保留或表现的内容"></textarea></label>
-    <details>
-      <summary>我的预设</summary>
-      <div class="preset-tools">
-        <input id="presetName" class="hios-control" maxlength="50" placeholder="预设名称">
-        <button id="savePreset" class="hios-control">保存当前</button>
-        <select id="customPreset" class="hios-control" aria-label="我的预设"></select>
-        <div class="actions"><button id="applyCustom" class="hios-control">应用</button><button id="deleteCustom" class="hios-control">删除</button><button id="exportCustom" class="hios-control">导出</button><button id="importCustom" class="hios-control">导入</button><input type="file" id="file" accept="application/json,.json" hidden></div>
-        <p id="presetStatus" aria-live="polite"></p>
+  <main id="app" class="hios-panel" data-ui-mode="simple">
+    <div class="topbar">
+      <div class="view-switch" role="tablist" aria-label="视图模式">
+        <button type="button" class="view-btn" id="viewSimple" data-ui="simple" role="tab" aria-selected="true">简易</button>
+        <button type="button" class="view-btn" id="viewAdvanced" data-ui="advanced" role="tab" aria-selected="false">高级 <span id="advBadge" class="count-pill"></span></button>
       </div>
-    </details>
-    <details>
-      <summary>提示词预览</summary>
-      <div class="section-head"><span>本地生成的文本</span><button id="copy" class="hios-control">复制</button></div>
+      <div class="top-tools">
+        <button type="button" class="mini-btn" id="togglePreview" aria-expanded="false">预览</button>
+        <button type="button" class="mini-btn" id="quickCopy">复制</button>
+      </div>
+    </div>
+
+    <div class="modes" id="modes" role="group" aria-label="图生图模式"></div>
+
+    <div class="scene-bar">
+      <div class="scene-selects">
+        <select id="category" class="hios-control" aria-label="场景分类"></select>
+        <select id="type" class="hios-control" aria-label="具体业态"></select>
+      </div>
+      <button type="button" class="icon-btn" id="toggleSearch" aria-expanded="false" aria-label="搜索与收藏场景" title="搜索 / 收藏 / 最近使用">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.6 10.6 14 14"></path></svg>
+      </button>
+      <button type="button" class="icon-btn" id="favorite" aria-pressed="false" aria-label="收藏当前场景" title="收藏当前场景">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2 9.8 5.9 13.8 6.4 10.9 9.2 11.6 13.2 8 11.3 4.4 13.2 5.1 9.2 2.2 6.4 6.2 5.9Z"></path></svg>
+      </button>
+    </div>
+
+    <div id="customSceneLabel" class="custom-scene-wrap" hidden>
+      <input id="customScene" class="hios-control" maxlength="200" placeholder="输入自定义空间名称，如：游艇休息舱、买手集合店" aria-label="自定义场景名称">
+    </div>
+
+    <div id="sceneFinder" class="finder-drawer" hidden>
+      <input id="search" class="hios-control" placeholder="搜索空间，如：咖啡、门头、口腔、庭院…" autocomplete="off" aria-label="搜索场景">
+      <select id="searchResults" class="hios-control" hidden aria-label="搜索结果"></select>
+      <div id="searchMatches" class="chip-list" hidden></div>
+      <div id="favorites" class="shortcut-group"></div>
+      <div id="recent" class="shortcut-group"></div>
+    </div>
+
+    <section class="preset-section" id="presetSection">
+      <div class="section-head">
+        <div class="section-title-group">
+          <strong>效果预设</strong>
+          <span id="presetCount" class="muted-meta"></span>
+        </div>
+        <div class="preset-tabs" id="presetSourceTabs" hidden>
+          <button type="button" class="tab-chip is-active" data-preset-source="builtin">内置</button>
+          <button type="button" class="tab-chip" data-preset-source="custom">我的 <span id="myPresetBadge">0</span></button>
+        </div>
+      </div>
+
+      <div id="presetGrid" class="preset-grid" role="listbox" aria-label="一键效果预设"></div>
+
+      <div id="presetSelectWrap" class="preset-select-row" hidden>
+        <select id="preset" class="hios-control" aria-label="效果预设"></select>
+        <button type="button" class="mini-btn" id="resetPreset" title="重置为当前模式默认预设">重置</button>
+      </div>
+
+      <div id="confirm" class="notice" hidden>
+        <span>应用预设将替换当前手动调整的控制项，是否继续？</span>
+        <div class="actions">
+          <button type="button" class="hios-control hios-primary" id="confirmApply">应用</button>
+          <button type="button" class="hios-control" id="cancelApply">取消</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="fidelity-bar" id="fidelityBar">
+      <span class="field-caption">结构保真</span>
+      <div class="fidelity-group" role="group" aria-label="结构保真强度">
+        <button type="button" class="fidelity-btn" data-fidelity="strict" title="严格锁定原始视角、透视与主体结构">严格</button>
+        <button type="button" class="fidelity-btn" data-fidelity="balanced" title="基本保持空间主体，允许细微优化">适度</button>
+        <button type="button" class="fidelity-btn" data-fidelity="creative" title="允许更多创意变化与细节重塑">自由</button>
+      </div>
+    </div>
+
+    <div id="conflicts" class="notice notice-warn" hidden role="status"></div>
+
+    <div class="supplement-wrap">
+      <textarea id="supplement" class="hios-control" rows="2" maxlength="2000" aria-label="补充要求" placeholder="补充要求（可选）…"></textarea>
+    </div>
+
+    <div id="advancedSection" class="advanced-section" hidden>
+      <section class="adv-card">
+        <div class="section-head">
+          <strong>效果控制</strong>
+          <span id="count" class="muted-meta"></span>
+        </div>
+        <div id="controls"></div>
+        <details id="addControlsDetails" class="sub-details">
+          <summary>添加更多控制项</summary>
+          <div id="available" class="available-groups"></div>
+        </details>
+      </section>
+
+      <details id="customPresetsDetails" class="sub-details">
+        <summary>我的预设管理</summary>
+        <div class="preset-tools">
+          <div class="save-row">
+            <input id="presetName" class="hios-control" maxlength="50" placeholder="输入新预设名称">
+            <button type="button" id="savePreset" class="hios-control hios-primary">保存</button>
+          </div>
+          <select id="customPreset" class="hios-control" aria-label="我的预设"></select>
+          <div class="actions">
+            <button type="button" id="applyCustom" class="hios-control">应用</button>
+            <button type="button" id="deleteCustom" class="hios-control">删除</button>
+            <button type="button" id="exportCustom" class="hios-control">导出</button>
+            <button type="button" id="importCustom" class="hios-control">导入</button>
+            <input type="file" id="file" accept="application/json,.json" hidden>
+          </div>
+          <p id="presetStatus" aria-live="polite"></p>
+        </div>
+      </details>
+    </div>
+
+    <button type="button" id="promptBar" class="prompt-bar" aria-expanded="false" title="点击展开或收起完整提示词预览">
+      <span class="prompt-bar-tag">输出</span>
+      <span id="promptSummary" class="prompt-bar-text"></span>
+      <span class="prompt-bar-chevron" aria-hidden="true">▾</span>
+    </button>
+
+    <section id="previewDrawer" class="preview-drawer" hidden>
+      <div class="section-head">
+        <span class="muted-meta">本地生成的提示词（实时输出）</span>
+        <button type="button" id="copy" class="mini-btn">复制全文</button>
+      </div>
       <textarea id="preview" class="hios-control preview" readonly aria-label="提示词预览"></textarea>
       <p id="status" aria-live="polite">修改后实时更新输出</p>
-    </details>
+    </section>
   </main>
   <script type="module" src="node.js"></script>
 </body>

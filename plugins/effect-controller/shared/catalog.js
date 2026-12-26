@@ -1,66 +1,299 @@
-const category = (id, label, names) => ({ id, label, types: names.split("\u3001").map((label2, i) => ({ id: `${id}-${i}`, label: label2 })) });
+const category = (id, label, names) => ({
+  id,
+  label,
+  types: names.split("、").map((label2, i) => ({ id: `${id}-${i}`, label: label2 }))
+});
+
+const modes = [
+  {
+    id: "render",
+    label: "模型出图",
+    short: "模型截图渲染成写实效果图",
+    placeholder: "补充要求（可选），如：地面换浅色人字拼木地板、保留原有吊灯…"
+  },
+  {
+    id: "mood",
+    label: "改氛围",
+    short: "效果图一键换时间、光影、天气与色调",
+    placeholder: "补充氛围要求（可选），如：窗外透进落日橘光、暗藏灯带柔和点亮…"
+  },
+  {
+    id: "style",
+    label: "改风格",
+    short: "保持空间结构与视角，重绘设计风格",
+    placeholder: "补充风格要求（可选），如：墙面改浅米微水泥、增加胡桃木格栅…"
+  },
+  {
+    id: "enhance",
+    label: "质感精修",
+    short: "保原设计提质降噪、去塑料感与细节精修",
+    placeholder: "补充精修要求（可选），如：增强织物与石材纹理、柔化地面反光…"
+  }
+];
+
 const categories = [
-  category("residential", "\u4F4F\u5B85\u5BA4\u5185", "\u5BA2\u5385\u3001\u9910\u5385\u3001\u5367\u5BA4\u3001\u53A8\u623F\u3001\u536B\u6D74\u3001\u4E66\u623F\u3001\u7384\u5173\u3001\u8863\u5E3D\u95F4\u3001\u5F71\u97F3\u5BA4"),
-  category("dining", "\u9910\u996E\u7A7A\u95F4", "\u5496\u5561\u5E97\u3001\u8336\u996E\u5E97\u3001\u70D8\u7119\u5E97\u3001\u751C\u54C1\u5E97\u3001\u4E2D\u9910\u5385\u3001\u897F\u9910\u5385\u3001\u706B\u9505\u5E97\u3001\u70E7\u70E4\u5E97\u3001\u65E5\u6599\u5E97\u3001\u5FEB\u9910\u5E97\u3001\u98DF\u5802\u3001\u9152\u5427\u3001\u9910\u9152\u5427\u3001\u9910\u996E\u5305\u95F4"),
-  category("retail", "\u96F6\u552E\u5546\u4E1A", "\u670D\u88C5\u5E97\u3001\u978B\u5305\u5E97\u3001\u73E0\u5B9D\u5E97\u3001\u773C\u955C\u5E97\u3001\u5316\u5986\u54C1\u5E97\u3001\u4FBF\u5229\u5E97\u3001\u751F\u9C9C\u5E97\u3001\u8D85\u5E02\u3001\u4E66\u5E97\u3001\u82B1\u5E97\u3001\u6570\u7801\u5E97\u3001\u5BB6\u5177\u5E97\u3001\u5BB6\u5C45\u5E97\u3001\u6C7D\u8F66\u5C55\u5385\u3001\u54C1\u724C\u65D7\u8230\u5E97\u3001\u5FEB\u95EA\u5E97"),
-  category("service", "\u751F\u6D3B\u670D\u52A1", "\u7406\u53D1\u5E97\u3001\u7F8E\u5BB9\u9662\u3001\u7F8E\u7532\u5E97\u3001SPA\u3001\u5065\u8EAB\u623F\u3001\u745C\u4F3D\u9986\u3001\u666E\u62C9\u63D0\u9986\u3001\u5BA0\u7269\u5E97\u3001\u6D17\u62A4\u5E97\u3001\u6444\u5F71\u5DE5\u4F5C\u5BA4\u3001\u6D17\u8863\u5E97\u3001\u6C7D\u8F66\u7F8E\u5BB9\u5E97"),
-  category("hotel", "\u9152\u5E97\u6C11\u5BBF", "\u9152\u5E97\u5927\u5802\u3001\u524D\u53F0\u3001\u5BA2\u623F\u3001\u5957\u623F\u3001\u8D70\u5ECA\u3001\u7535\u68AF\u5385\u3001\u65E9\u9910\u5385\u3001\u5BB4\u4F1A\u5385\u3001\u4F1A\u8BAE\u533A\u3001\u5EA6\u5047\u6C11\u5BBF\u3001\u63A5\u5F85\u5EAD\u9662"),
-  category("office", "\u529E\u516C\u5546\u52A1", "\u4F01\u4E1A\u524D\u5385\u3001\u5F00\u653E\u529E\u516C\u3001\u72EC\u7ACB\u529E\u516C\u5BA4\u3001\u4F1A\u8BAE\u5BA4\u3001\u57F9\u8BAD\u5BA4\u3001\u6D3D\u8C08\u533A\u3001\u8336\u6C34\u533A\u3001\u8054\u5408\u529E\u516C\u3001\u8DEF\u6F14\u7A7A\u95F4\u3001\u4F01\u4E1A\u5C55\u5385"),
-  category("mall", "\u5546\u573A\u516C\u5171\u533A\u57DF", "\u5546\u573A\u4E2D\u5EAD\u3001\u5546\u4E1A\u8D70\u5ECA\u3001\u6276\u68AF\u533A\u3001\u7535\u68AF\u5385\u3001\u670D\u52A1\u53F0\u3001\u4F11\u606F\u533A\u3001\u516C\u5171\u536B\u751F\u95F4\u3001\u6BCD\u5A74\u5BA4\u3001\u7F8E\u98DF\u5E7F\u573A\u3001\u5730\u4E0B\u5546\u4E1A\u8857"),
-  category("culture", "\u6587\u5316\u6559\u80B2", "\u56FE\u4E66\u9986\u3001\u9605\u89C8\u5BA4\u3001\u535A\u7269\u9986\u3001\u7F8E\u672F\u9986\u3001\u6587\u5316\u9986\u3001\u793E\u533A\u6D3B\u52A8\u5BA4\u3001\u5E7C\u513F\u56ED\u3001\u6559\u5BA4\u3001\u57F9\u8BAD\u673A\u6784\u3001\u62A5\u544A\u5385\u3001\u5B66\u6821\u5927\u5385"),
-  category("medical", "\u533B\u7597\u5EB7\u517B", "\u533B\u9662\u5927\u5385\u3001\u6302\u53F7\u670D\u52A1\u533A\u3001\u5019\u8BCA\u533A\u3001\u8BCA\u5BA4\u3001\u53E3\u8154\u8BCA\u6240\u3001\u836F\u5E97\u3001\u5EB7\u590D\u7A7A\u95F4\u3001\u517B\u8001\u516C\u5171\u533A\u3001\u517B\u8001\u5C45\u5BA4"),
-  category("civic", "\u4EA4\u901A\u653F\u52A1", "\u673A\u573A\u5019\u673A\u533A\u3001\u8F66\u7AD9\u5019\u8F66\u533A\u3001\u5730\u94C1\u7AD9\u5385\u3001\u4EA4\u901A\u901A\u9053\u3001\u653F\u52A1\u5927\u5385\u3001\u529E\u4E8B\u7A97\u53E3\u3001\u516C\u5171\u670D\u52A1\u5927\u5385"),
-  category("leisure", "\u4F11\u95F2\u5A31\u4E50", "\u7535\u5F71\u9662\u5927\u5385\u3001\u5F71\u5385\u3001KTV\u3001\u68CB\u724C\u5BA4\u3001\u7535\u7ADE\u7A7A\u95F4\u3001\u513F\u7AE5\u4E50\u56ED\u3001\u6E38\u4E50\u7A7A\u95F4\u3001\u684C\u6E38\u5E97"),
-  category("exhibition", "\u5C55\u89C8\u5C55\u793A", "\u5C55\u4F1A\u5C55\u53F0\u3001\u54C1\u724C\u5C55\u5385\u3001\u4EA7\u54C1\u5C55\u793A\u533A\u3001\u827A\u672F\u5C55\u9648\u3001\u552E\u697C\u5904\u3001\u6C99\u76D8\u533A\u3001\u63A5\u5F85\u6D3D\u8C08\u533A"),
-  category("storefront", "\u5E97\u9762\u95E8\u5934", "\u9910\u996E\u95E8\u5934\u3001\u5496\u5561\u5E97\u95E8\u5934\u3001\u8336\u996E\u5E97\u95E8\u5934\u3001\u70D8\u7119\u5E97\u95E8\u5934\u3001\u96F6\u552E\u95E8\u5934\u3001\u7F8E\u4E1A\u95E8\u5934\u3001\u793E\u533A\u5E97\u9762\u3001\u5546\u573A\u5185\u94FA\u3001\u6CBF\u8857\u5E97\u94FA\u3001\u8F6C\u89D2\u5E97\u94FA\u3001\u72EC\u680B\u5546\u4E1A\u5165\u53E3"),
-  category("architecture", "\u5EFA\u7B51\u5916\u89C2", "\u4F4F\u5B85\u5EFA\u7B51\u3001\u522B\u5885\u3001\u5546\u4E1A\u5EFA\u7B51\u3001\u529E\u516C\u697C\u3001\u9152\u5E97\u3001\u516C\u5171\u5EFA\u7B51\u3001\u5382\u623F\u3001\u5EFA\u7B51\u7FA4"),
-  category("landscape", "\u666F\u89C2\u56ED\u6797", "\u79C1\u5BB6\u5EAD\u9662\u3001\u4F4F\u5B85\u666F\u89C2\u3001\u516C\u56ED\u3001\u5E7F\u573A\u3001\u8857\u9053\u666F\u89C2\u3001\u6EE8\u6C34\u666F\u89C2\u3001\u5C4B\u9876\u82B1\u56ED\u3001\u9732\u53F0\u3001\u5546\u4E1A\u5916\u6446"),
-  category("planning", "\u89C4\u5212\u9E1F\u77B0", "\u4F4F\u5B85\u5C0F\u533A\u3001\u57CE\u5E02\u8857\u533A\u3001\u4EA7\u4E1A\u56ED\u3001\u6821\u56ED\u3001\u6587\u65C5\u56ED\u533A\u3001\u6574\u4F53\u603B\u56FE"),
-  category("product", "\u5BB6\u5177\u4E0E\u4EA7\u54C1", "\u6C99\u53D1\u3001\u684C\u6905\u3001\u67DC\u4F53\u3001\u706F\u5177\u3001\u536B\u6D74\u4EA7\u54C1\u3001\u5C55\u793A\u9053\u5177\u3001\u4EA7\u54C1\u7EC4\u5408"),
-  category("custom", "\u81EA\u5B9A\u4E49\u573A\u666F", "\u81EA\u5B9A\u4E49\u573A\u666F")
+  category("residential", "住宅室内", "客厅、餐厅、卧室、厨房、卫浴、书房、玄关、衣帽间、影音室"),
+  category("dining", "餐饮空间", "咖啡店、茶饮店、烘焙店、甜品店、中餐厅、西餐厅、火锅店、烧烤店、日料店、快餐店、食堂、酒吧、餐酒吧、餐饮包间"),
+  category("retail", "零售商业", "服装店、鞋包店、珠宝店、眼镜店、化妆品店、便利店、生鲜店、超市、书店、花店、数码店、家具店、家居店、汽车展厅、品牌旗舰店、快闪店"),
+  category("service", "生活服务", "理发店、美容院、美甲店、SPA、健身房、瑜伽馆、普拉提馆、宠物店、洗护店、摄影工作室、洗衣店、汽车美容店"),
+  category("hotel", "酒店民宿", "酒店大堂、前台、客房、套房、走廊、电梯厅、早餐厅、宴会厅、会议区、度假民宿、接待庭院"),
+  category("office", "办公商务", "企业前厅、开放办公、独立办公室、会议室、培训室、洽谈区、茶水区、联合办公、路演空间、企业展厅"),
+  category("mall", "商场公共区域", "商场中庭、商业走廊、扶梯区、电梯厅、服务台、休息区、公共卫生间、母婴室、美食广场、地下商业街"),
+  category("culture", "文化教育", "图书馆、阅览室、博物馆、美术馆、文化馆、社区活动室、幼儿园、教室、培训机构、报告厅、学校大厅"),
+  category("medical", "医疗康养", "医院大厅、挂号服务区、候诊区、诊室、口腔诊所、药店、康复空间、养老公共区、养老居室"),
+  category("civic", "交通政务", "机场候机区、车站候车区、地铁站厅、交通通道、政务大厅、办事窗口、公共服务大厅"),
+  category("leisure", "休闲娱乐", "电影院大厅、影厅、KTV、棋牌室、电竞空间、儿童乐园、游乐空间、桌游店"),
+  category("exhibition", "展览展示", "展会展台、品牌展厅、产品展示区、艺术展陈、售楼处、沙盘区、接待洽谈区"),
+  category("storefront", "店面门头", "餐饮门头、咖啡店门头、茶饮店门头、烘焙店门头、零售门头、美业门头、社区店面、商场内铺、沿街店铺、转角店铺、独栋商业入口"),
+  category("architecture", "建筑外观", "住宅建筑、别墅、商业建筑、办公楼、酒店、公共建筑、厂房、建筑群"),
+  category("landscape", "景观园林", "私家庭院、住宅景观、公园、广场、街道景观、滨水景观、屋顶花园、露台、商业外摆"),
+  category("planning", "规划鸟瞰", "住宅小区、城市街区、产业园、校园、文旅园区、整体总图"),
+  category("product", "家具与产品", "沙发、桌椅、柜体、灯具、卫浴产品、展示道具、产品组合"),
+  category("custom", "自定义场景", "自定义场景")
 ];
+
 const indoor = ["residential", "dining", "retail", "service", "hotel", "office", "mall", "culture", "medical", "civic", "leisure", "exhibition"];
-const outdoor = ["storefront", "architecture", "landscape", "planning"];
 const opts = (entries) => entries.map(([id, label, text]) => ({ id, label, text }));
-const control = (id, label, section, entries, categoryIds) => ({ id, label, section, ...categoryIds ? { categories: categoryIds } : {}, options: opts([...entries, ["custom", "\u81EA\u5B9A\u4E49", ""]]), defaultValue: entries[0][0] });
+const control = (id, label, section, entries, categoryIds) => ({
+  id,
+  label,
+  section,
+  ...(categoryIds ? { categories: categoryIds } : {}),
+  options: opts([...entries, ["custom", "自定义", ""]]),
+  defaultValue: entries[0][0]
+});
+
 const controls = [
-  control("camera", "\u955C\u5934\u6784\u56FE", "\u4FDD\u6301\u8981\u6C42", [["strict", "\u4E25\u683C\u4FDD\u6301", "\u4FDD\u6301\u539F\u59CB\u955C\u5934\u89C6\u89D2\u3001\u900F\u89C6\u4E0E\u6784\u56FE"], ["basic", "\u57FA\u672C\u4FDD\u6301", "\u57FA\u672C\u4FDD\u6301\u539F\u59CB\u955C\u5934\u548C\u6784\u56FE"], ["slight", "\u5141\u8BB8\u8F7B\u5FAE\u8C03\u6574", "\u5141\u8BB8\u8F7B\u5FAE\u8C03\u6574\u6784\u56FE\uFF0C\u4F46\u4FDD\u6301\u4E3B\u4F53\u89C6\u89D2"]]),
-  control("structure", "\u7ED3\u6784\u4FDD\u6301", "\u4FDD\u6301\u8981\u6C42", [["strict", "\u4E25\u683C\u4FDD\u6301", "\u4FDD\u6301\u539F\u6709\u8BBE\u8BA1\u7ED3\u6784\u3001\u4E3B\u8981\u6784\u4EF6\u53CA\u5176\u4F4D\u7F6E\u548C\u6BD4\u4F8B"], ["basic", "\u57FA\u672C\u4FDD\u6301", "\u57FA\u672C\u4FDD\u6301\u539F\u6709\u7A7A\u95F4\u548C\u4E3B\u4F53\u7ED3\u6784"], ["free", "\u5141\u8BB8\u63A2\u7D22", "\u5141\u8BB8\u5728\u539F\u65B9\u6848\u57FA\u7840\u4E0A\u63A2\u7D22\u7EC6\u8282"]]),
-  control("furniture", "\u5BB6\u5177\u4E0E\u9648\u8BBE", "\u4FDD\u6301\u8981\u6C42", [["keep", "\u5168\u90E8\u4FDD\u6301", "\u4FDD\u6301\u539F\u6709\u5BB6\u5177\u3001\u9648\u8BBE\u7684\u9020\u578B\u548C\u4F4D\u7F6E"], ["main", "\u4FDD\u6301\u4E3B\u8981\u5BB6\u5177", "\u4FDD\u6301\u4E3B\u8981\u5BB6\u5177\u7684\u4F4D\u7F6E\u4E0E\u5F62\u72B6"], ["add", "\u5141\u8BB8\u5C11\u91CF\u8865\u5145", "\u4FDD\u6301\u4E3B\u8981\u5BB6\u5177\u5E03\u5C40\uFF0C\u5141\u8BB8\u5C11\u91CF\u8865\u5145\u8F6F\u88C5"]], indoor),
-  control("materialsKeep", "\u539F\u6709\u6750\u8D28", "\u4FDD\u6301\u8981\u6C42", [["keep", "\u4FDD\u6301\u7C7B\u522B\u4E0E\u989C\u8272", "\u4FDD\u6301\u539F\u6709\u6750\u8D28\u7C7B\u522B\u548C\u989C\u8272"], ["quality", "\u4FDD\u6301\u7C7B\u522B\u4F18\u5316\u8D28\u611F", "\u4FDD\u6301\u539F\u6709\u6750\u8D28\u7C7B\u522B\u548C\u4E3B\u8272\uFF0C\u4F18\u5316\u8D28\u611F"], ["replace", "\u5141\u8BB8\u6307\u5B9A\u66FF\u6362", "\u5141\u8BB8\u6839\u636E\u6307\u5B9A\u5BF9\u8C61\u66FF\u6362\u6750\u8D28"]]),
-  control("style", "\u8BBE\u8BA1\u98CE\u683C", "\u98CE\u683C", [["modern", "\u73B0\u4EE3\u7B80\u7EA6", "\u73B0\u4EE3\u7B80\u7EA6\u98CE\u683C"], ["minimal", "\u6781\u7B80", "\u6781\u7B80\u98CE\u683C"], ["wabi", "\u4F98\u5BC2", "\u4F98\u5BC2\u98CE\u683C"], ["chinese", "\u65B0\u4E2D\u5F0F", "\u65B0\u4E2D\u5F0F\u98CE\u683C"], ["nordic", "\u5317\u6B27", "\u5317\u6B27\u98CE\u683C"], ["luxury", "\u8F7B\u5962", "\u8F7B\u5962\u98CE\u683C"], ["industrial", "\u5DE5\u4E1A", "\u5DE5\u4E1A\u98CE\u683C"], ["wood", "\u81EA\u7136\u539F\u6728", "\u81EA\u7136\u539F\u6728\u98CE\u683C"]]),
-  control("time", "\u65F6\u95F4", "\u5149\u7167\u4E0E\u73AF\u5883", [["morning", "\u6E05\u6668", "\u6E05\u6668\u5149\u7EBF"], ["day", "\u4E0A\u5348", "\u4E0A\u5348\u81EA\u7136\u5149"], ["noon", "\u6B63\u5348", "\u6B63\u5348\u5149\u7EBF"], ["afternoon", "\u5348\u540E", "\u5348\u540E\u5149\u7EBF"], ["sunset", "\u9EC4\u660F", "\u9EC4\u660F\u5149\u7EBF"], ["blue", "\u84DD\u8C03\u65F6\u523B", "\u84DD\u8C03\u65F6\u523B"], ["night", "\u591C\u665A", "\u591C\u665A\u73AF\u5883"], ["dawn", "\u9ECE\u660E", "\u9ECE\u660E\u5149\u7EBF"]]),
-  control("weather", "\u5929\u6C14", "\u5149\u7167\u4E0E\u73AF\u5883", [["sunny", "\u6674\u5929", "\u6674\u5929"], ["cloudy", "\u591A\u4E91", "\u591A\u4E91\u5929\u6C14"], ["overcast", "\u9634\u5929", "\u9634\u5929"], ["mist", "\u8584\u96FE", "\u8F7B\u5FAE\u8584\u96FE"], ["rain", "\u96E8\u5929", "\u96E8\u5929"], ["afterrain", "\u96E8\u540E", "\u96E8\u540E\u73AF\u5883"], ["snow", "\u96EA\u5929", "\u96EA\u5929"]]),
-  control("daylight", "\u81EA\u7136\u5149", "\u5149\u7167\u4E0E\u73AF\u5883", [["diffuse", "\u67D4\u548C\u6F2B\u5C04", "\u67D4\u548C\u81EA\u7136\u6F2B\u5C04\u5149"], ["side", "\u4FA7\u5411\u65E5\u5149", "\u4FA7\u5411\u81EA\u7136\u65E5\u5149"], ["angled", "\u659C\u5C04\u9633\u5149", "\u67D4\u548C\u659C\u5C04\u9633\u5149"], ["backlit", "\u9006\u5149", "\u81EA\u7136\u9006\u5149"], ["skylight", "\u5929\u7A97\u5149", "\u81EA\u7136\u5929\u7A97\u5149"]]),
-  control("lighting", "\u4EBA\u5DE5\u7167\u660E", "\u5149\u7167\u4E0E\u73AF\u5883", [["keep", "\u4FDD\u6301\u539F\u6837", "\u4FDD\u6301\u539F\u6709\u4EBA\u5DE5\u7167\u660E"], ["off", "\u5173\u95ED", "\u5173\u95ED\u4EBA\u5DE5\u7167\u660E"], ["warm", "\u6696\u5149", "\u4F7F\u7528\u6E29\u6696\u7684\u4EBA\u5DE5\u7167\u660E"], ["neutral", "\u4E2D\u6027\u5149", "\u4F7F\u7528\u81EA\u7136\u4E2D\u6027\u7684\u4EBA\u5DE5\u7167\u660E"], ["accent", "\u91CD\u70B9\u7167\u660E", "\u4F7F\u7528\u9002\u5EA6\u91CD\u70B9\u7167\u660E"], ["indirect", "\u95F4\u63A5\u7167\u660E", "\u4F7F\u7528\u67D4\u548C\u95F4\u63A5\u7167\u660E"]]),
-  control("shadow", "\u9634\u5F71", "\u5149\u7167\u4E0E\u73AF\u5883", [["soft", "\u67D4\u548C", "\u9634\u5F71\u67D4\u548C\u81EA\u7136"], ["natural", "\u81EA\u7136\u6E05\u6670", "\u9634\u5F71\u81EA\u7136\u6E05\u6670"], ["layered", "\u5C42\u6B21\u589E\u5F3A", "\u9002\u5EA6\u589E\u5F3A\u9634\u5F71\u5C42\u6B21"], ["reduce", "\u964D\u4F4E\u751F\u786C\u9634\u5F71", "\u51CF\u5C11\u751F\u786C\u9634\u5F71"]]),
-  control("materialQuality", "\u6750\u8D28\u8D28\u611F", "\u6750\u8D28\u8868\u73B0", [["real", "\u81EA\u7136\u771F\u5B9E", "\u6750\u8D28\u8D28\u611F\u81EA\u7136\u771F\u5B9E"], ["matte", "\u7EC6\u817B\u54D1\u5149", "\u6750\u8D28\u5448\u7EC6\u817B\u54D1\u5149\u8D28\u611F"], ["rough", "\u7C97\u7C9D\u81EA\u7136", "\u6750\u8D28\u5448\u81EA\u7136\u7C97\u7C9D\u8D28\u611F"], ["plastic", "\u51CF\u5C11\u5851\u6599\u611F", "\u51CF\u5C11\u6750\u8D28\u7684\u5851\u6599\u611F"]]),
-  control("materialTarget", "\u6307\u5B9A\u5BF9\u8C61\u6750\u8D28", "\u6750\u8D28\u8868\u73B0", [["wall-paint", "\u5899\u9762\uFF1A\u6696\u767D\u6D82\u6599", "\u5899\u9762\u4F7F\u7528\u6696\u767D\u8272\u54D1\u5149\u6D82\u6599"], ["floor-wood", "\u5730\u9762\uFF1A\u6D45\u8272\u6728\u6750", "\u5730\u9762\u4F7F\u7528\u6D45\u8272\u6728\u6750"], ["wall-stone", "\u5899\u9762\uFF1A\u77F3\u6750", "\u5899\u9762\u4F7F\u7528\u81EA\u7136\u77F3\u6750"], ["counter-stone", "\u53F0\u9762\uFF1A\u77F3\u6750", "\u53F0\u9762\u4F7F\u7528\u81EA\u7136\u77F3\u6750"], ["sofa-fabric", "\u6C99\u53D1\uFF1A\u7EC7\u7269", "\u6C99\u53D1\u4F7F\u7528\u81EA\u7136\u7EC7\u7269"], ["facade-metal", "\u7ACB\u9762\uFF1A\u91D1\u5C5E", "\u7ACB\u9762\u4F7F\u7528\u91D1\u5C5E\u6750\u8D28"], ["facade-stone", "\u7ACB\u9762\uFF1A\u77F3\u6750", "\u7ACB\u9762\u4F7F\u7528\u81EA\u7136\u77F3\u6750"], ["paving-stone", "\u666F\u89C2\u94FA\u88C5\uFF1A\u77F3\u6750", "\u666F\u89C2\u94FA\u88C5\u4F7F\u7528\u81EA\u7136\u77F3\u6750"], ["product-wood", "\u4EA7\u54C1\u4E3B\u4F53\uFF1A\u6728\u6750", "\u4EA7\u54C1\u4E3B\u4F53\u4F7F\u7528\u81EA\u7136\u6728\u6750"], ["product-metal", "\u4EA7\u54C1\u4E3B\u4F53\uFF1A\u91D1\u5C5E", "\u4EA7\u54C1\u4E3B\u4F53\u4F7F\u7528\u91D1\u5C5E\u6750\u8D28"]]),
-  control("color", "\u753B\u9762\u8272\u8C03", "\u8272\u5F69\u4E0E\u6C1B\u56F4", [["neutral", "\u901A\u900F\u4E2D\u6027", "\u6574\u4F53\u8272\u8C03\u901A\u900F\u4E2D\u6027"], ["keep", "\u4FDD\u6301\u539F\u6837", "\u4FDD\u6301\u539F\u6709\u8272\u8C03"], ["warm", "\u6E29\u6696\u67D4\u548C", "\u6574\u4F53\u8272\u8C03\u6E29\u6696\u67D4\u548C"], ["cool", "\u51B7\u8C03\u6E05\u900F", "\u6574\u4F53\u8272\u8C03\u51B7\u9759\u6E05\u900F"], ["muted", "\u4F4E\u9971\u548C", "\u91C7\u7528\u4F4E\u9971\u548C\u8272\u8C03"]]),
-  control("exposure", "\u5BF9\u6BD4\u4E0E\u66DD\u5149", "\u8272\u5F69\u4E0E\u6C1B\u56F4", [["keep", "\u4FDD\u6301", "\u4FDD\u6301\u539F\u6709\u66DD\u5149\u4E0E\u5BF9\u6BD4"], ["soft", "\u67D4\u548C\u5BF9\u6BD4", "\u4F7F\u7528\u67D4\u548C\u5BF9\u6BD4"], ["contrast", "\u9002\u5EA6\u589E\u5F3A", "\u9002\u5EA6\u589E\u5F3A\u753B\u9762\u5BF9\u6BD4"], ["shadows", "\u63D0\u4EAE\u6697\u90E8", "\u9002\u5EA6\u63D0\u4EAE\u6697\u90E8\u5C42\u6B21"], ["highlights", "\u538B\u4F4E\u9AD8\u5149", "\u9002\u5EA6\u63A7\u5236\u9AD8\u5149\u6EA2\u51FA"]]),
-  control("background", "\u7A97\u5916\u4E0E\u80CC\u666F", "\u5149\u7167\u4E0E\u73AF\u5883", [["keep", "\u4FDD\u6301\u539F\u6837", "\u4FDD\u6301\u539F\u6709\u7A97\u5916\u73AF\u5883\u4E0E\u80CC\u666F"], ["city", "\u57CE\u5E02", "\u80CC\u666F\u4E3A\u81EA\u7136\u57CE\u5E02\u73AF\u5883"], ["garden", "\u5EAD\u9662", "\u80CC\u666F\u4E3A\u5EAD\u9662"], ["forest", "\u68EE\u6797", "\u80CC\u666F\u4E3A\u68EE\u6797"], ["mountain", "\u5C71\u666F", "\u80CC\u666F\u4E3A\u5C71\u666F"], ["sea", "\u6D77\u666F", "\u80CC\u666F\u4E3A\u6D77\u666F"], ["plain", "\u7EAF\u8272\u80CC\u666F", "\u4F7F\u7528\u7B80\u6D01\u7EAF\u8272\u80CC\u666F"]]),
-  control("season", "\u5B63\u8282", "\u5149\u7167\u4E0E\u73AF\u5883", [["spring", "\u6625\u5B63", "\u6625\u5B63\u73AF\u5883"], ["summer", "\u590F\u5B63", "\u590F\u5B63\u73AF\u5883"], ["autumn", "\u79CB\u5B63", "\u79CB\u5B63\u73AF\u5883"], ["winter", "\u51AC\u5B63", "\u51AC\u5B63\u73AF\u5883"]]),
-  control("people", "\u4EBA\u7269", "\u753B\u9762\u70B9\u7F00", [["none", "\u4E0D\u6DFB\u52A0", "\u4E0D\u6DFB\u52A0\u4EBA\u7269"], ["keep", "\u4FDD\u6301\u539F\u6709", "\u4FDD\u6301\u539F\u6709\u4EBA\u7269"], ["few", "\u5C11\u91CF\u8FDC\u666F", "\u5141\u8BB8\u6DFB\u52A0\u5C11\u91CF\u8FDC\u666F\u4EBA\u7269"], ["blur", "\u865A\u5316\u4EBA\u7269", "\u5141\u8BB8\u6DFB\u52A0\u5C11\u91CF\u865A\u5316\u4EBA\u7269"]]),
-  control("plants", "\u690D\u7269", "\u753B\u9762\u70B9\u7F00", [["keep", "\u4FDD\u6301\u539F\u6709", "\u4FDD\u6301\u539F\u6709\u690D\u7269\u53CA\u5176\u4F4D\u7F6E"], ["none", "\u4E0D\u6DFB\u52A0", "\u4E0D\u6DFB\u52A0\u690D\u7269"], ["few", "\u5C11\u91CF\u7EFF\u690D", "\u5141\u8BB8\u5C11\u91CF\u7EFF\u690D\u70B9\u7F00"], ["garden", "\u5EAD\u9662\u690D\u7269", "\u9002\u5EA6\u8868\u73B0\u5EAD\u9662\u690D\u7269"]]),
-  control("decoration", "\u8F6F\u88C5\u4E0E\u70B9\u7F00", "\u753B\u9762\u70B9\u7F00", [["keep", "\u4FDD\u6301\u539F\u6709", "\u4FDD\u6301\u539F\u6709\u8F6F\u88C5\u4E0E\u9648\u8BBE"], ["none", "\u4E0D\u6DFB\u52A0", "\u4E0D\u6DFB\u52A0\u8F6F\u88C5"], ["few", "\u5C11\u91CF\u8865\u5145", "\u5141\u8BB8\u5C11\u91CF\u751F\u6D3B\u5316\u8F6F\u88C5\u70B9\u7F00"]]),
-  control("photography", "\u6444\u5F71\u8868\u73B0", "\u8868\u73B0\u8D28\u91CF", [["natural", "\u81EA\u7136\u5199\u5B9E", "\u81EA\u7136\u5199\u5B9E\u7684\u6444\u5F71\u8868\u73B0"], ["interior", "\u5BA4\u5185\u6444\u5F71", "\u5BA4\u5185\u5EFA\u7B51\u6444\u5F71\u8868\u73B0"], ["architecture", "\u5EFA\u7B51\u6444\u5F71", "\u5EFA\u7B51\u6444\u5F71\u8868\u73B0"], ["product", "\u4EA7\u54C1\u6444\u5F71", "\u4EA7\u54C1\u6444\u5F71\u8868\u73B0"]]),
-  control("detail", "\u7EC6\u8282\u4F18\u5316", "\u8868\u73B0\u8D28\u91CF", [["natural", "\u81EA\u7136\u589E\u5F3A", "\u9002\u5EA6\u63D0\u5347\u7EC6\u8282\uFF0C\u907F\u514D\u8FC7\u5EA6\u9510\u5316"], ["denoise", "\u964D\u566A", "\u51CF\u5C11\u566A\u70B9\u4E0E\u952F\u9F7F"], ["reflection", "\u6539\u5584\u53CD\u5C04", "\u4F18\u5316\u53CD\u5C04\uFF0C\u907F\u514D\u5938\u5F20\u955C\u9762\u6548\u679C"], ["texture", "\u6750\u8D28\u7EC6\u8282", "\u9002\u5EA6\u63D0\u5347\u6750\u8D28\u7EB9\u7406\u7EC6\u8282"]]),
-  control("restriction", "\u907F\u514D\u5185\u5BB9", "\u9650\u5236\u8981\u6C42", [["nochange", "\u4E0D\u589E\u7269\u4F53", "\u4E0D\u65B0\u589E\u6216\u5220\u9664\u8BBE\u8BA1\u7269\u4F53"], ["layout", "\u4E0D\u6539\u5E03\u5C40", "\u4E0D\u6539\u53D8\u539F\u6709\u5E03\u5C40"], ["text", "\u4E0D\u52A0\u6587\u5B57\u6C34\u5370", "\u4E0D\u6DFB\u52A0\u6587\u5B57\u6216\u6C34\u5370"], ["distortion", "\u907F\u514D\u53D8\u5F62", "\u907F\u514D\u7269\u4F53\u53D8\u5F62\u53CA\u900F\u89C6\u9519\u8BEF"]]),
-  control("diningMood", "\u7528\u9910\u6C1B\u56F4", "\u573A\u666F\u7EC6\u8282", [["warm", "\u6E29\u6696\u8212\u9002", "\u8425\u9020\u6E29\u6696\u8212\u9002\u7684\u7528\u9910\u6C1B\u56F4"], ["bright", "\u660E\u4EAE\u6E05\u65B0", "\u8425\u9020\u660E\u4EAE\u6E05\u65B0\u7684\u7528\u9910\u6C1B\u56F4"], ["quiet", "\u5B89\u9759\u96C5\u81F4", "\u8425\u9020\u5B89\u9759\u96C5\u81F4\u7684\u7528\u9910\u6C1B\u56F4"]], ["dining"]),
-  control("display", "\u5546\u54C1\u4E0E\u5C55\u54C1\u9648\u5217", "\u573A\u666F\u7EC6\u8282", [["keep", "\u4FDD\u6301\u539F\u6709", "\u4FDD\u6301\u539F\u6709\u9648\u5217\u3001\u8D27\u67B6\u548C\u5C55\u54C1\u4F4D\u7F6E"], ["accent", "\u91CD\u70B9\u5C55\u793A", "\u4FDD\u6301\u9648\u5217\u5E03\u5C40\uFF0C\u9002\u5EA6\u7A81\u51FA\u5C55\u793A\u91CD\u70B9"]], ["retail", "exhibition"]),
-  control("brand", "\u54C1\u724C\u6807\u8BC6", "\u573A\u666F\u7EC6\u8282", [["keep", "\u4FDD\u6301\u539F\u6709", "\u4FDD\u6301\u539F\u6709\u54C1\u724C\u8272\u3001\u6807\u8BC6\u3001\u62DB\u724C\u4F4D\u7F6E\u53CA\u6BD4\u4F8B"], ["accent", "\u7A81\u51FA\u54C1\u724C\u8272", "\u4FDD\u6301\u539F\u6709\u6807\u8BC6\u5E76\u9002\u5EA6\u7A81\u51FA\u54C1\u724C\u8272"]], ["storefront", "retail", "dining", "office", "exhibition"]),
-  control("signLight", "\u62DB\u724C\u7167\u660E", "\u573A\u666F\u7EC6\u8282", [["keep", "\u4FDD\u6301\u539F\u6837", "\u4FDD\u6301\u539F\u6709\u62DB\u724C\u7167\u660E"], ["off", "\u4E0D\u53D1\u5149", "\u62DB\u724C\u4E0D\u53D1\u5149"], ["back", "\u80CC\u53D1\u5149", "\u62DB\u724C\u91C7\u7528\u67D4\u548C\u80CC\u53D1\u5149"], ["front", "\u6B63\u9762\u53D1\u5149", "\u62DB\u724C\u91C7\u7528\u6B63\u9762\u53D1\u5149"], ["box", "\u706F\u7BB1", "\u62DB\u724C\u4F7F\u7528\u706F\u7BB1\u7167\u660E"], ["spot", "\u5916\u6253\u5149", "\u4F7F\u7528\u5916\u6253\u5149\u7167\u4EAE\u62DB\u724C"]], ["storefront"]),
-  control("window", "\u95E8\u7A97\u4E0E\u6A71\u7A97", "\u573A\u666F\u7EC6\u8282", [["keep", "\u4FDD\u6301\u539F\u6709", "\u4FDD\u6301\u539F\u6709\u5165\u53E3\u3001\u95E8\u7A97\u548C\u6A71\u7A97\u5206\u683C"], ["clear", "\u73BB\u7483\u901A\u900F", "\u4FDD\u6301\u95E8\u7A97\u5206\u683C\uFF0C\u9002\u5EA6\u63D0\u5347\u73BB\u7483\u901A\u900F\u611F"]], ["storefront"]),
-  control("publicSpace", "\u516C\u5171\u7A7A\u95F4", "\u573A\u666F\u7EC6\u8282", [["clear", "\u901A\u9053\u6E05\u6670", "\u4FDD\u6301\u516C\u5171\u901A\u9053\u6E05\u6670\uFF0C\u4FDD\u7559\u539F\u6709\u5BFC\u89C6\u548C\u5EA7\u6905"], ["bright", "\u660E\u4EAE\u901A\u900F", "\u4FDD\u6301\u539F\u6709\u8BBE\u65BD\u4E0E\u901A\u9053\uFF0C\u589E\u5F3A\u660E\u4EAE\u901A\u900F\u611F"]], ["mall", "culture", "civic", "medical"]),
-  control("medicalMood", "\u533B\u7597\u6C1B\u56F4", "\u573A\u666F\u7EC6\u8282", [["gentle", "\u6E29\u548C\u6D01\u51C0", "\u4FDD\u6301\u533B\u7597\u8BBE\u5907\u4F4D\u7F6E\uFF0C\u8425\u9020\u6E29\u548C\u6D01\u51C0\u7684\u7A7A\u95F4"], ["soft", "\u67D4\u548C\u8212\u9002", "\u67D4\u548C\u7167\u660E\uFF0C\u51CF\u5C11\u51B0\u51B7\u611F\uFF0C\u4FDD\u7559\u539F\u6709\u8BBE\u65BD"]], ["medical"]),
-  control("landscape", "\u666F\u89C2\u690D\u88AB", "\u573A\u666F\u7EC6\u8282", [["keep", "\u4FDD\u6301\u79CD\u690D", "\u4FDD\u6301\u4E3B\u8981\u690D\u7269\u4F4D\u7F6E\u53CA\u79CD\u690D\u533A\u57DF\uFF0C\u589E\u5F3A\u81EA\u7136\u5C42\u6B21"], ["lush", "\u5C42\u6B21\u4E30\u5BCC", "\u5728\u539F\u6709\u79CD\u690D\u533A\u57DF\u5185\u63D0\u5347\u4E54\u704C\u5730\u88AB\u5C42\u6B21"], ["season", "\u5B63\u76F8\u8868\u73B0", "\u4FDD\u6301\u79CD\u690D\u533A\u57DF\uFF0C\u589E\u5F3A\u690D\u7269\u5B63\u76F8\u8868\u73B0"]], ["landscape"]),
-  control("paving", "\u94FA\u88C5\u4E0E\u6C34\u666F", "\u573A\u666F\u7EC6\u8282", [["keep", "\u4FDD\u6301\u539F\u6837", "\u4FDD\u6301\u9053\u8DEF\u8D70\u5411\u3001\u94FA\u88C5\u5206\u533A\u548C\u6C34\u4F53\u8FB9\u754C"], ["wet", "\u96E8\u540E\u6E7F\u6DA6", "\u4FDD\u6301\u94FA\u88C5\u53CA\u6C34\u4F53\u8FB9\u754C\uFF0C\u5448\u73B0\u81EA\u7136\u8F7B\u5FAE\u6E7F\u6DA6\u8D28\u611F"]], ["landscape"]),
-  control("facade", "\u7ACB\u9762\u4E0E\u73BB\u7483", "\u573A\u666F\u7EC6\u8282", [["keep", "\u4FDD\u6301\u7ACB\u9762", "\u4FDD\u6301\u5EFA\u7B51\u4F53\u91CF\u3001\u5C42\u6570\u3001\u7ACB\u9762\u5206\u683C\u4E0E\u95E8\u7A97\u4F4D\u7F6E"], ["glass", "\u81EA\u7136\u73BB\u7483", "\u4FDD\u6301\u7ACB\u9762\u5206\u683C\uFF0C\u4F18\u5316\u73BB\u7483\u7684\u81EA\u7136\u53CD\u5C04"]], ["architecture", "storefront"]),
-  control("plan", "\u603B\u56FE\u5173\u7CFB", "\u573A\u666F\u7EC6\u8282", [["keep", "\u4FDD\u6301\u603B\u56FE", "\u4FDD\u6301\u9E1F\u77B0\u89C6\u89D2\u3001\u5EFA\u7B51\u5206\u5E03\u3001\u9053\u8DEF\u7F51\u7EDC\u548C\u7528\u5730\u8FB9\u754C"], ["depth", "\u5927\u6C14\u900F\u89C6", "\u4FDD\u6301\u603B\u56FE\u5173\u7CFB\uFF0C\u589E\u52A0\u81EA\u7136\u5927\u6C14\u900F\u89C6"]], ["planning"]),
-  control("productShape", "\u4EA7\u54C1\u5F62\u6001", "\u573A\u666F\u7EC6\u8282", [["keep", "\u4FDD\u6301\u4EA7\u54C1", "\u4FDD\u6301\u4EA7\u54C1\u8F6E\u5ED3\u3001\u6BD4\u4F8B\u3001\u6784\u4EF6\u53CA\u7EC6\u8282"], ["contact", "\u63A5\u89E6\u9634\u5F71", "\u4FDD\u6301\u4EA7\u54C1\u5F62\u6001\uFF0C\u589E\u5F3A\u81EA\u7136\u63A5\u89E6\u9634\u5F71"]], ["product"]),
-  control("workLight", "\u5DE5\u4F5C\u7167\u660E", "\u573A\u666F\u7EC6\u8282", [["neutral", "\u4E2D\u6027\u5747\u5300", "\u4FDD\u6301\u529E\u516C\u5BB6\u5177\u5E03\u5C40\uFF0C\u4F7F\u7528\u5747\u5300\u4E2D\u6027\u7684\u5DE5\u4F5C\u7167\u660E"], ["daylight", "\u81EA\u7136\u91C7\u5149", "\u4FDD\u6301\u529E\u516C\u5E03\u5C40\u5E76\u589E\u5F3A\u81EA\u7136\u91C7\u5149"]], ["office"]),
-  control("serviceMood", "\u670D\u52A1\u7A7A\u95F4\u6C1B\u56F4", "\u573A\u666F\u7EC6\u8282", [["soft", "\u67D4\u548C\u8212\u7F13", "\u4FDD\u7559\u73B0\u6709\u8BBE\u5907\u4E0E\u5E03\u5C40\uFF0C\u8425\u9020\u67D4\u548C\u8212\u7F13\u7684\u6C1B\u56F4"], ["bright", "\u660E\u4EAE\u6D01\u51C0", "\u4FDD\u7559\u73B0\u6709\u8BBE\u5907\u4E0E\u5E03\u5C40\uFF0C\u8425\u9020\u660E\u4EAE\u6D01\u51C0\u7684\u6C1B\u56F4"]], ["service", "hotel"])
+  control("camera", "镜头构图", "保持要求", [
+    ["strict", "严格保持", "保持原始镜头视角、透视与构图"],
+    ["basic", "基本保持", "基本保持原始镜头和构图"],
+    ["slight", "允许轻微调整", "允许轻微调整构图，但保持主体视角"]
+  ]),
+  control("structure", "结构保持", "保持要求", [
+    ["strict", "严格保持", "保持原有设计结构、主要构件及其位置和比例"],
+    ["basic", "基本保持", "基本保持原有空间和主体结构"],
+    ["free", "允许探索", "允许在原方案基础上探索细节"]
+  ]),
+  control("furniture", "家具与陈设", "保持要求", [
+    ["keep", "全部保持", "保持原有家具、陈设的造型和位置"],
+    ["main", "保持主要家具", "保持主要家具的位置与形状"],
+    ["add", "允许少量补充", "保持主要家具布局，允许少量补充软装"]
+  ], indoor),
+  control("materialsKeep", "原有材质", "保持要求", [
+    ["keep", "保持类别与颜色", "保持原有材质类别和颜色"],
+    ["quality", "保持类别优化质感", "保持原有材质类别和主色，优化质感"],
+    ["replace", "允许指定替换", "允许根据目标风格或指定对象替换表面材质与配色"]
+  ]),
+  control("style", "设计风格", "风格", [
+    ["modern", "现代简约", "现代简约风格，线条利落克制，空间明快整洁"],
+    ["minimal", "极简主义", "极简主义风格，强调留白、纯净块面与隐形收口细节"],
+    ["wabi", "侘寂微水泥", "侘寂自然风格，使用微水泥、做旧木石与朴素质朴肌理"],
+    ["cream", "温柔奶油风", "温柔奶油风格，采用低饱和米白奶咖色系、柔弧造型与温润织物"],
+    ["wood", "自然原木", "自然原木风格，以温润天然木材与棉麻质感为主导"],
+    ["japandi", "日式原木 Japandi", "日式原木与北欧极简融合的 Japandi 风格，浅木色、微水泥与禅意留白"],
+    ["luxury", "意式轻奢", "意式轻奢风格，融合天然大理石、精致拉丝金属与高级皮质布艺"],
+    ["dark-luxury", "暗调高定奢华", "暗调高定奢华风格，采用深色木饰面、深灰石材与克制重点光影"],
+    ["chinese", "新中式", "新中式风格，结合东方木构比例、雅致山水留白与温润器物"],
+    ["song", "宋氏美学", "宋氏极简美学风格，低饱和雅致配色、细腻木格栅与清雅禅意"],
+    ["french", "法式复古", "法式轻复古风格，融入精致石膏线脚、人字拼木地板与柔和复古配色"],
+    ["nordic", "北欧清新", "北欧清新风格，明亮浅色调、自然白橡木与轻盈舒适的日常感"],
+    ["bauhaus", "中古包豪斯", "中古包豪斯风格，焦糖胡桃木、经典几何金属家具与克制复古撞色"],
+    ["industrial", "工业洛夫特", "工业洛夫特风格，清水混凝土、黑色钢构与做旧红砖或复古皮革质感"],
+    ["resort", "现代南洋度假", "现代南洋度假风格，天然藤编、深色热带实木、石材与松弛绿意氛围"],
+    ["cyber-commercial", "未来科技商业", "未来科技商业风格，流线型金属玻璃材质、干净冷白灯带与现代先锋展陈感"]
+  ]),
+  control("time", "时间", "光照与环境", [
+    ["morning", "清晨", "清晨光线"],
+    ["day", "上午", "上午自然光"],
+    ["noon", "正午", "正午光线"],
+    ["afternoon", "午后", "午后光线"],
+    ["sunset", "黄昏", "黄昏光线"],
+    ["blue", "蓝调时刻", "蓝调时刻"],
+    ["night", "夜晚", "夜晚环境"],
+    ["dawn", "黎明", "黎明光线"]
+  ]),
+  control("weather", "天气", "光照与环境", [
+    ["sunny", "晴天", "晴天"],
+    ["cloudy", "多云", "多云天气"],
+    ["overcast", "阴天", "阴天"],
+    ["mist", "薄雾", "轻微薄雾"],
+    ["rain", "雨天", "雨天"],
+    ["afterrain", "雨后", "雨后环境"],
+    ["snow", "雪天", "雪天"]
+  ]),
+  control("daylight", "自然光", "光照与环境", [
+    ["diffuse", "柔和漫射", "柔和自然漫射光"],
+    ["side", "侧向日光", "侧向自然日光"],
+    ["angled", "斜射阳光", "柔和斜射阳光"],
+    ["backlit", "逆光", "自然逆光"],
+    ["skylight", "天窗光", "自然天窗光"]
+  ]),
+  control("lighting", "人工照明", "光照与环境", [
+    ["keep", "保持原样", "保持原有人工照明"],
+    ["off", "关闭", "关闭人工照明"],
+    ["warm", "暖光", "使用温暖的人工照明"],
+    ["neutral", "中性光", "使用自然中性的人工照明"],
+    ["accent", "重点照明", "使用适度重点照明"],
+    ["indirect", "间接照明", "使用柔和间接照明"],
+    ["no-main", "无主灯氛围光", "采用线性隐藏灯带、防眩射灯与局部洗墙构成柔和无主灯层次照明"]
+  ]),
+  control("shadow", "阴影", "光照与环境", [
+    ["soft", "柔和", "阴影柔和自然"],
+    ["natural", "自然清晰", "阴影自然清晰"],
+    ["layered", "层次增强", "适度增强阴影层次"],
+    ["reduce", "降低生硬阴影", "减少生硬阴影"]
+  ]),
+  control("materialQuality", "材质质感", "材质表现", [
+    ["real", "自然真实", "材质质感自然真实"],
+    ["matte", "细腻哑光", "材质呈细腻哑光质感"],
+    ["rough", "粗粝自然", "材质呈自然粗粝质感"],
+    ["plastic", "减少塑料感", "减少材质的塑料感与 CG 生硬感"],
+    ["luxury-tactile", "高级精致肌理", "石材、木纹、织物与金属表面质感细腻丰富，高光过渡克制高级"]
+  ]),
+  control("materialTarget", "指定对象材质", "材质表现", [
+    ["wall-paint", "墙面：暖白涂料", "墙面使用暖白色哑光涂料"],
+    ["floor-wood", "地面：浅色木材", "地面使用浅色木材"],
+    ["wall-stone", "墙面：石材", "墙面使用自然石材"],
+    ["counter-stone", "台面：石材", "台面使用自然石材"],
+    ["sofa-fabric", "沙发：织物", "沙发使用自然织物"],
+    ["facade-metal", "立面：金属", "立面使用金属材质"],
+    ["facade-stone", "立面：石材", "立面使用自然石材"],
+    ["paving-stone", "景观铺装：石材", "景观铺装使用自然石材"],
+    ["product-wood", "产品主体：木材", "产品主体使用自然木材"],
+    ["product-metal", "产品主体：金属", "产品主体使用金属材质"]
+  ]),
+  control("color", "画面色调", "色彩与氛围", [
+    ["neutral", "通透中性", "整体色调通透中性"],
+    ["keep", "保持原样", "保持原有色调"],
+    ["warm", "温暖柔和", "整体色调温暖柔和"],
+    ["cool", "冷调清透", "整体色调冷静清透"],
+    ["muted", "低饱和高级灰", "采用低饱和克制色调"],
+    ["film-warm", "电影暖胶片", "呈现温暖克制的电影胶片色调，高光柔和微暖，暗部沉稳自然"],
+    ["creamy", "温润奶油浅调", "整体呈温润柔和的奶油米白浅色调，明度轻盈温和"],
+    ["high-key", "明亮通透高调", "整体画面明亮干净，高调通透，消除灰暗沉闷感"],
+    ["moody-dark", "深邃高级暗调", "整体呈现深邃沉稳的暗调氛围，明暗反差精致有层次"]
+  ]),
+  control("exposure", "对比与曝光", "色彩与氛围", [
+    ["keep", "保持", "保持原有曝光与对比"],
+    ["soft", "柔和对比", "使用柔和对比"],
+    ["contrast", "适度增强", "适度增强画面对比"],
+    ["shadows", "提亮暗部", "适度提亮暗部层次"],
+    ["highlights", "压低高光", "适度控制高光溢出"]
+  ]),
+  control("background", "窗外与背景", "光照与环境", [
+    ["keep", "保持原样", "保持原有窗外环境与背景"],
+    ["city", "城市", "背景为自然城市环境"],
+    ["garden", "庭院", "背景为庭院"],
+    ["forest", "森林", "背景为森林"],
+    ["mountain", "山景", "背景为山景"],
+    ["sea", "海景", "背景为海景"],
+    ["plain", "纯色背景", "使用简洁纯色背景"]
+  ]),
+  control("season", "季节", "光照与环境", [
+    ["spring", "春季", "春季环境"],
+    ["summer", "夏季", "夏季环境"],
+    ["autumn", "秋季", "秋季环境"],
+    ["winter", "冬季", "冬季环境"]
+  ]),
+  control("people", "人物", "画面点缀", [
+    ["none", "不添加", "不添加人物"],
+    ["keep", "保持原有", "保持原有人物"],
+    ["few", "少量远景", "允许添加少量远景人物"],
+    ["blur", "虚化人物", "允许添加少量虚化人物"]
+  ]),
+  control("plants", "植物", "画面点缀", [
+    ["keep", "保持原有", "保持原有植物及其位置"],
+    ["none", "不添加", "不添加植物"],
+    ["few", "少量绿植", "允许少量绿植点缀"],
+    ["garden", "庭院植物", "适度表现庭院植物"]
+  ]),
+  control("decoration", "软装与点缀", "画面点缀", [
+    ["keep", "保持原有", "保持原有软装与陈设"],
+    ["none", "不添加", "不添加软装"],
+    ["few", "少量补充", "允许少量生活化软装点缀"]
+  ]),
+  control("photography", "摄影表现", "表现质量", [
+    ["natural", "自然写实", "自然写实的摄影表现"],
+    ["interior", "室内摄影", "室内建筑摄影表现"],
+    ["architecture", "建筑摄影", "建筑摄影表现"],
+    ["product", "产品摄影", "产品摄影表现"]
+  ]),
+  control("detail", "细节优化", "表现质量", [
+    ["natural", "自然增强", "适度提升细节，避免过度锐化"],
+    ["denoise", "降噪", "减少噪点与锯齿"],
+    ["reflection", "改善反射", "优化反射，避免夸张镜面效果"],
+    ["texture", "材质细节", "适度提升材质纹理细节"]
+  ]),
+  control("restriction", "避免内容", "限制要求", [
+    ["nochange", "不增物体", "不新增或删除设计物体"],
+    ["layout", "不改布局", "不改变原有布局"],
+    ["text", "不加文字水印", "不添加文字或水印"],
+    ["distortion", "避免变形", "避免物体变形及透视错误"]
+  ]),
+  control("diningMood", "用餐氛围", "场景细节", [
+    ["warm", "温暖舒适", "营造温暖舒适的用餐氛围"],
+    ["bright", "明亮清新", "营造明亮清新的用餐氛围"],
+    ["quiet", "安静雅致", "营造安静雅致的用餐氛围"]
+  ], ["dining"]),
+  control("display", "商品与展品陈列", "场景细节", [
+    ["keep", "保持原有", "保持原有陈列、货架和展品位置"],
+    ["accent", "重点展示", "保持陈列布局，适度突出展示重点"]
+  ], ["retail", "exhibition"]),
+  control("brand", "品牌标识", "场景细节", [
+    ["keep", "保持原有", "保持原有品牌色、标识、招牌位置及比例"],
+    ["accent", "突出品牌色", "保持原有标识并适度突出品牌色"]
+  ], ["storefront", "retail", "dining", "office", "exhibition"]),
+  control("signLight", "招牌照明", "场景细节", [
+    ["keep", "保持原样", "保持原有招牌照明"],
+    ["off", "不发光", "招牌不发光"],
+    ["back", "背发光", "招牌采用柔和背发光"],
+    ["front", "正面发光", "招牌采用正面发光"],
+    ["box", "灯箱", "招牌使用灯箱照明"],
+    ["spot", "外打光", "使用外打光照亮招牌"]
+  ], ["storefront"]),
+  control("window", "门窗与橱窗", "场景细节", [
+    ["keep", "保持原有", "保持原有入口、门窗和橱窗分格"],
+    ["clear", "玻璃通透", "保持门窗分格，适度提升玻璃通透感"]
+  ], ["storefront"]),
+  control("publicSpace", "公共空间", "场景细节", [
+    ["clear", "通道清晰", "保持公共通道清晰，保留原有导视和座椅"],
+    ["bright", "明亮通透", "保持原有设施与通道，增强明亮通透感"]
+  ], ["mall", "culture", "civic", "medical"]),
+  control("medicalMood", "医疗氛围", "场景细节", [
+    ["gentle", "温和洁净", "保持医疗设备位置，营造温和洁净的空间"],
+    ["soft", "柔和舒适", "柔和照明，减少冰冷感，保留原有设施"]
+  ], ["medical"]),
+  control("landscape", "景观植被", "场景细节", [
+    ["keep", "保持种植", "保持主要植物位置及种植区域，增强自然层次"],
+    ["lush", "层次丰富", "在原有种植区域内提升乔灌地被层次"],
+    ["season", "季相表现", "保持种植区域，增强植物季相表现"]
+  ], ["landscape"]),
+  control("paving", "铺装与水景", "场景细节", [
+    ["keep", "保持原样", "保持道路走向、铺装分区和水体边界"],
+    ["wet", "雨后湿润", "保持铺装及水体边界，呈现自然轻微湿润质感"]
+  ], ["landscape"]),
+  control("facade", "立面与玻璃", "场景细节", [
+    ["keep", "保持立面", "保持建筑体量、层数、立面分格与门窗位置"],
+    ["glass", "自然玻璃", "保持立面分格，优化玻璃的自然反射"]
+  ], ["architecture", "storefront"]),
+  control("plan", "总图关系", "场景细节", [
+    ["keep", "保持总图", "保持鸟瞰视角、建筑分布、道路网络和用地边界"],
+    ["depth", "大气透视", "保持总图关系，增加自然大气透视"]
+  ], ["planning"]),
+  control("productShape", "产品形态", "场景细节", [
+    ["keep", "保持产品", "保持产品轮廓、比例、构件及细节"],
+    ["contact", "接触阴影", "保持产品形态，增强自然接触阴影"]
+  ], ["product"]),
+  control("workLight", "工作照明", "场景细节", [
+    ["neutral", "中性均匀", "保持办公家具布局，使用均匀中性的工作照明"],
+    ["daylight", "自然采光", "保持办公布局并增强自然采光"]
+  ], ["office"]),
+  control("serviceMood", "服务空间氛围", "场景细节", [
+    ["soft", "柔和舒缓", "保留现有设备与布局，营造柔和舒缓的氛围"],
+    ["bright", "明亮洁净", "保留现有设备与布局，营造明亮洁净的氛围"]
+  ], ["service", "hotel"])
 ];
+
 const controlExclusions = {
   product: ["weather", "season", "plants", "decoration", "facade", "furniture"],
   landscape: ["furniture", "decoration", "diningMood", "window"],
@@ -68,122 +301,326 @@ const controlExclusions = {
   architecture: ["furniture", "decoration"],
   storefront: ["furniture", "decoration"]
 };
+
 const targetOptions = {
   product: ["product-wood", "product-metal"],
   landscape: ["paving-stone"],
   architecture: ["facade-metal", "facade-stone"],
   storefront: ["facade-metal", "facade-stone"]
 };
-const getControls = (categoryId) => controls.filter((item) => (!item.categories || item.categories.includes(categoryId)) && !(controlExclusions[categoryId] || []).includes(item.id)).map((item) => {
-  if (item.id !== "materialTarget") return item;
-  const allowed = targetOptions[categoryId] || ["wall-paint", "floor-wood", "wall-stone", "counter-stone", "sofa-fabric"];
-  const options = item.options.filter((o) => o.id === "custom" || allowed.includes(o.id));
-  return { ...item, options, defaultValue: options[0].id };
-});
-const specialty = { dining: "diningMood", retail: "display", service: "serviceMood", hotel: "serviceMood", office: "workLight", mall: "publicSpace", culture: "publicSpace", medical: "medicalMood", civic: "publicSpace", exhibition: "display", storefront: "window", architecture: "facade", landscape: "landscape", planning: "plan", product: "productShape" };
-const renderPresets = [
-  ["natural", "\u81EA\u7136\u65E5\u5149\u5199\u5B9E", { camera: "strict", structure: "strict", time: "day", daylight: "diffuse", materialQuality: "real", color: "neutral" }],
-  ["warm", "\u6E29\u6696\u67D4\u5149", { camera: "strict", structure: "strict", time: "afternoon", daylight: "side", lighting: "warm", materialQuality: "real", color: "warm" }],
-  ["overcast", "\u9634\u5929\u67D4\u5149", { camera: "strict", structure: "strict", weather: "overcast", daylight: "diffuse", shadow: "soft", color: "neutral" }],
-  ["sunset", "\u9EC4\u660F\u4EAE\u706F", { camera: "strict", structure: "strict", time: "sunset", lighting: "warm", color: "warm", shadow: "soft" }],
-  ["night", "\u84DD\u8C03\u591C\u666F", { camera: "strict", structure: "strict", time: "blue", lighting: "accent", color: "cool" }],
-  ["afterrain", "\u96E8\u540E\u81EA\u7136", { camera: "strict", structure: "strict", weather: "afterrain", daylight: "diffuse", detail: "reflection", color: "neutral" }]
-];
-const enhancePresets = [
-  ["conservative", "\u4FDD\u5B88\u7EFC\u5408\u63D0\u8D28", { camera: "strict", structure: "strict", materialsKeep: "quality", detail: "natural", decoration: "keep" }],
-  ["light", "\u81EA\u7136\u5149\u4F18\u5316", { camera: "strict", structure: "strict", materialsKeep: "keep", daylight: "diffuse", shadow: "soft" }],
-  ["material", "\u6750\u8D28\u7EC6\u8282\u63D0\u5347", { camera: "strict", structure: "strict", materialsKeep: "quality", materialQuality: "plastic", detail: "texture" }],
-  ["neutral", "\u901A\u900F\u4E2D\u6027\u4F18\u5316", { camera: "strict", structure: "strict", materialsKeep: "keep", color: "neutral", exposure: "soft" }],
-  ["shadow", "\u6697\u90E8\u5C42\u6B21\u4F18\u5316", { camera: "strict", structure: "strict", materialsKeep: "keep", exposure: "shadows", detail: "natural" }],
-  ["reflection", "\u9AD8\u5149\u4E0E\u53CD\u5C04\u4F18\u5316", { camera: "strict", structure: "strict", materialsKeep: "keep", exposure: "highlights", detail: "reflection" }]
-];
-const tailored = {
-  residential: [["home", "\u6E29\u6696\u5C45\u5BB6", { lighting: "warm", color: "warm", materialQuality: "real" }], ["minimal-home", "\u6E05\u900F\u5C45\u4F4F\u7A7A\u95F4", { daylight: "diffuse", color: "neutral", shadow: "soft" }]],
-  dining: [["cafe", "\u9910\u996E\u6E29\u6696\u81EA\u7136\u65E5\u5149", { daylight: "side", diningMood: "warm", color: "warm" }], ["restaurant-night", "\u9910\u996E\u591C\u95F4\u6C1B\u56F4", { time: "night", lighting: "warm", diningMood: "warm" }]],
-  retail: [["retail-clear", "\u660E\u4EAE\u96F6\u552E\u9648\u5217", { lighting: "neutral", display: "keep", color: "neutral" }], ["retail-accent", "\u7CBE\u54C1\u91CD\u70B9\u5C55\u793A", { lighting: "accent", display: "accent", color: "neutral" }]],
-  service: [["service-gentle", "\u67D4\u548C\u8212\u7F13\u670D\u52A1\u7A7A\u95F4", { serviceMood: "soft", lighting: "indirect", color: "warm" }], ["service-clean", "\u660E\u4EAE\u6D01\u51C0\u670D\u52A1\u7A7A\u95F4", { serviceMood: "bright", lighting: "neutral", color: "neutral" }]],
-  hotel: [["hotel-welcome", "\u6696\u8C03\u8FCE\u5BBE", { serviceMood: "soft", lighting: "warm", materialQuality: "real" }], ["hotel-day", "\u9152\u5E97\u901A\u900F\u65E5\u666F", { daylight: "diffuse", serviceMood: "bright", color: "neutral" }]],
-  office: [["office-day", "\u81EA\u7136\u660E\u4EAE\u529E\u516C", { workLight: "daylight", color: "neutral", daylight: "diffuse" }], ["office-neutral", "\u4E2D\u6027\u4E13\u4E1A\u529E\u516C", { workLight: "neutral", lighting: "neutral", color: "neutral" }]],
-  mall: [["mall-day", "\u901A\u900F\u5546\u4E1A\u4E2D\u5EAD", { publicSpace: "bright", daylight: "skylight", color: "neutral" }], ["mall-evening", "\u5546\u573A\u591C\u95F4\u7167\u660E", { publicSpace: "clear", time: "night", lighting: "accent" }]],
-  culture: [["reading", "\u6E29\u6696\u9605\u8BFB\u7A7A\u95F4", { publicSpace: "clear", lighting: "warm", color: "warm" }], ["culture-day", "\u6E05\u6670\u6587\u5316\u7A7A\u95F4", { publicSpace: "bright", daylight: "diffuse", color: "neutral" }]],
-  medical: [["medical-clean", "\u660E\u4EAE\u6D01\u51C0\u533B\u7597", { medicalMood: "gentle", lighting: "neutral", color: "neutral" }], ["medical-gentle", "\u6E29\u548C\u8212\u9002\u533B\u7597", { medicalMood: "soft", shadow: "soft", color: "warm" }]],
-  civic: [["civic-clear", "\u6E05\u6670\u516C\u5171\u670D\u52A1", { publicSpace: "clear", lighting: "neutral", color: "neutral" }], ["civic-bright", "\u660E\u4EAE\u901A\u900F\u5927\u5385", { publicSpace: "bright", daylight: "diffuse", color: "neutral" }]],
-  leisure: [["leisure-warm", "\u6696\u8C03\u5A31\u4E50\u6C1B\u56F4", { lighting: "warm", color: "warm", shadow: "soft" }], ["leisure-bright", "\u660E\u4EAE\u6D3B\u529B\u7A7A\u95F4", { lighting: "neutral", color: "neutral", exposure: "contrast" }]],
-  exhibition: [["exhibit-neutral", "\u4E2D\u6027\u5C55\u9648", { display: "keep", lighting: "neutral", color: "neutral" }], ["exhibit-accent", "\u5C55\u54C1\u91CD\u70B9\u7167\u660E", { display: "accent", lighting: "accent", color: "neutral" }]],
-  storefront: [["shop-day", "\u6674\u5929\u5546\u4E1A\u6444\u5F71", { time: "day", weather: "sunny", brand: "keep", window: "keep" }], ["shop-night", "\u95E8\u5934\u591C\u95F4\u4EAE\u706F", { time: "blue", signLight: "back", brand: "keep", window: "keep" }], ["shop-rain", "\u96E8\u540E\u8857\u666F", { weather: "afterrain", detail: "reflection", brand: "keep", window: "keep" }]],
-  architecture: [["facade-day", "\u6674\u5929\u7ACB\u9762", { weather: "sunny", time: "day", facade: "keep" }], ["facade-night", "\u5EFA\u7B51\u84DD\u8C03\u591C\u666F", { time: "blue", lighting: "accent", facade: "keep" }]],
-  landscape: [["garden-spring", "\u6625\u65E5\u5EAD\u9662", { season: "spring", landscape: "season", daylight: "diffuse" }], ["garden-rain", "\u96E8\u540E\u666F\u89C2", { weather: "afterrain", paving: "wet", landscape: "keep" }]],
-  planning: [["plan-day", "\u6674\u5929\u9E1F\u77B0", { weather: "sunny", time: "day", plan: "keep" }], ["plan-atmosphere", "\u67D4\u5149\u89C4\u5212\u603B\u89C8", { daylight: "diffuse", plan: "depth", color: "neutral" }]],
-  product: [["product-white", "\u767D\u5E95\u4EA7\u54C1\u6444\u5F71", { background: "plain", photography: "product", productShape: "contact" }], ["product-soft", "\u67D4\u5149\u68DA\u62CD", { daylight: "diffuse", photography: "product", productShape: "keep" }]],
-  custom: [["custom-soft", "\u901A\u7528\u67D4\u5149", { daylight: "diffuse", color: "neutral" }]]
+
+const getControls = (categoryId) => controls
+  .filter((item) => (!item.categories || item.categories.includes(categoryId)) && !(controlExclusions[categoryId] || []).includes(item.id))
+  .map((item) => {
+    if (item.id !== "materialTarget") return item;
+    const allowed = targetOptions[categoryId] || ["wall-paint", "floor-wood", "wall-stone", "counter-stone", "sofa-fabric"];
+    const options = item.options.filter((o) => o.id === "custom" || allowed.includes(o.id));
+    return { ...item, options, defaultValue: options[0].id };
+  });
+
+const specialty = {
+  dining: "diningMood",
+  retail: "display",
+  service: "serviceMood",
+  hotel: "serviceMood",
+  office: "workLight",
+  mall: "publicSpace",
+  culture: "publicSpace",
+  medical: "medicalMood",
+  civic: "publicSpace",
+  exhibition: "display",
+  storefront: "window",
+  architecture: "facade",
+  landscape: "landscape",
+  planning: "plan",
+  product: "productShape"
 };
+
+// Preset tuple: [id, label, values, summary, swatch]
+const renderPresets = [
+  ["natural", "自然日光写实", { time: "day", daylight: "diffuse", materialQuality: "real", color: "neutral" }, "柔和漫射 · 通透真实", "#7dd3fc"],
+  ["warm", "午后暖光写实", { time: "afternoon", daylight: "side", lighting: "warm", materialQuality: "real", color: "warm" }, "侧向日光 · 温润自然", "#fbbf24"],
+  ["overcast", "阴天柔光高级灰", { weather: "overcast", daylight: "diffuse", shadow: "soft", color: "neutral" }, "柔影克制 · 干净高级", "#94a3b8"],
+  ["sunset", "黄昏亮灯氛围", { time: "sunset", lighting: "warm", color: "warm", shadow: "soft" }, "暮色金光 · 室内亮灯", "#f97316"],
+  ["night", "蓝调时刻夜景", { time: "blue", lighting: "accent", color: "cool" }, "蓝调天空 · 重点暖灯", "#3b82f6"],
+  ["afterrain", "雨后微湿写实", { weather: "afterrain", daylight: "diffuse", detail: "reflection", color: "neutral" }, "雨后清新 · 细腻反射", "#38bdf8"],
+  ["morning-fresh", "清晨通透阳光", { time: "morning", daylight: "angled", color: "high-key", materialQuality: "real" }, "清晨斜光 · 明亮通透", "#fde047"],
+  ["no-main-light", "无主灯氛围精渲", { lighting: "no-main", shadow: "layered", materialQuality: "matte", color: "warm" }, "隐藏灯带 · 层次照明", "#eab308"],
+  ["clay-to-real", "白模去塑料精渲", { daylight: "diffuse", materialQuality: "plastic", detail: "texture", photography: "natural" }, "去 CG 感 · 纹理写实", "#cbd5e1"],
+  ["cinema-soft", "低饱和电影质感", { daylight: "side", color: "film-warm", exposure: "soft", shadow: "layered" }, "胶片暖调 · 柔光层次", "#c084fc"],
+  ["dramatic-light", "斜阳雕塑光影", { time: "afternoon", daylight: "angled", shadow: "layered", exposure: "contrast" }, "斜射阳光 · 立体明暗", "#f59e0b"],
+  ["cozy-night", "温馨居家夜景", { time: "night", lighting: "indirect", shadow: "soft", color: "warm" }, "夜间柔灯 · 温暖放松", "#fb923c"],
+  ["luxury-photo", "商业级实拍写实", { lighting: "accent", materialQuality: "luxury-tactile", photography: "interior", detail: "natural" }, "摄影构图 · 精致触感", "#60a5fa"]
+];
+
+const moodPresets = [
+  ["mood-sunset-glow", "日景转黄昏亮灯", { time: "sunset", lighting: "warm", color: "warm", shadow: "soft" }, "暖金落日 · 温暖亮灯", "#f97316"],
+  ["mood-blue-hour", "日景转蓝调夜景", { time: "blue", lighting: "accent", color: "cool", shadow: "layered" }, "蓝调暮色 · 重点灯效", "#2563eb"],
+  ["mood-morning-sun", "清晨通透晨光", { time: "morning", daylight: "angled", color: "high-key", shadow: "soft" }, "清晨斜阳 · 清新明亮", "#fde047"],
+  ["mood-afternoon-warm", "午后慵懒斜阳", { time: "afternoon", daylight: "side", color: "warm", shadow: "layered" }, "午后阳光 · 温暖光斑", "#fbbf24"],
+  ["mood-overcast-soft", "阴天高级柔光", { weather: "overcast", daylight: "diffuse", color: "muted", shadow: "soft" }, "阴天漫射 · 低饱和灰", "#94a3b8"],
+  ["mood-cozy-night", "深夜静谧暖灯", { time: "night", lighting: "indirect", color: "warm", exposure: "shadows" }, "夜晚暗藏灯 · 舒缓温馨", "#d97706"],
+  ["mood-afterrain", "雨后湿润清新", { weather: "afterrain", daylight: "diffuse", detail: "reflection", color: "cool" }, "雨后清透 · 湿润反光", "#0ea5e9"],
+  ["mood-misty", "诗意薄雾微光", { weather: "mist", time: "dawn", color: "muted", exposure: "soft" }, "晨雾朦胧 · 柔和对比", "#cbd5e1"],
+  ["mood-autumn-gold", "秋日金黄暖阳", { season: "autumn", time: "afternoon", daylight: "angled", color: "warm" }, "秋季暖阳 · 琥珀金调", "#ea580c"],
+  ["mood-winter-snow", "冬日清冽雪景", { season: "winter", weather: "snow", color: "cool", exposure: "soft" }, "冬雪清光 · 冷静通透", "#7dd3fc"],
+  ["mood-cinema-warm", "电影感暖调胶片", { color: "film-warm", shadow: "layered", exposure: "soft", lighting: "warm" }, "温暖胶片 · 层次电影感", "#c2410c"],
+  ["mood-cool-minimal", "高级冷调清透", { color: "cool", daylight: "diffuse", exposure: "highlights", shadow: "natural" }, "冷灰清透 · 极简克制", "#38bdf8"],
+  ["mood-creamy-soft", "温润奶油柔光", { color: "creamy", shadow: "reduce", exposure: "soft", daylight: "diffuse" }, "奶白浅调 · 柔和去硬影", "#f5d0a9"],
+  ["mood-bright-commercial", "通透明亮商业光", { color: "high-key", lighting: "neutral", exposure: "shadows", shadow: "reduce" }, "中性高亮 · 暗部通透", "#e2e8f0"],
+  ["mood-dramatic-dark", "暗调高反差氛围", { color: "moody-dark", lighting: "no-main", shadow: "layered", exposure: "contrast" }, "深邃暗调 · 重点光影", "#64748b"]
+];
+
+const stylePresets = [
+  ["style-modern", "现代简约", { style: "modern", materialQuality: "real", color: "neutral", lighting: "neutral" }, "利落明快 · 经典白灰", "#cbd5e1"],
+  ["style-minimal", "极简留白", { style: "minimal", materialQuality: "matte", color: "muted", shadow: "soft" }, "纯净块面 · 低饱和极简", "#e2e8f0"],
+  ["style-wabi", "侘寂微水泥", { style: "wabi", materialQuality: "rough", color: "muted", daylight: "diffuse" }, "微水泥原石 · 质朴侘寂", "#a8a29e"],
+  ["style-cream", "温柔奶油风", { style: "cream", materialQuality: "matte", color: "creamy", shadow: "soft" }, "奶咖浅调 · 柔弧温润", "#fde68a"],
+  ["style-wood", "自然原木风", { style: "wood", materialQuality: "real", color: "warm", daylight: "side" }, "天然原木 · 阳光棉麻", "#d97706"],
+  ["style-japandi", "日式原木 Japandi", { style: "japandi", materialQuality: "matte", color: "warm", daylight: "diffuse" }, "禅意浅木 · 静谧松弛", "#c29b61"],
+  ["style-luxury", "意式轻奢", { style: "luxury", materialQuality: "luxury-tactile", lighting: "accent", color: "neutral" }, "大理石金属 · 精致轻奢", "#eab308"],
+  ["style-dark-luxury", "暗调高定奢华", { style: "dark-luxury", materialQuality: "luxury-tactile", lighting: "no-main", color: "moody-dark" }, "深木石材 · 酒店高定", "#475569"],
+  ["style-chinese", "新中式雅致", { style: "chinese", materialQuality: "real", color: "warm", lighting: "indirect" }, "东方木韵 · 雅致温润", "#92400e"],
+  ["style-song", "宋氏美学", { style: "song", materialQuality: "matte", color: "muted", lighting: "indirect" }, "清雅留白 · 宋代禅韵", "#94a3b8"],
+  ["style-french", "法式轻复古", { style: "french", materialQuality: "matte", color: "creamy", daylight: "side" }, "石膏线脚 · 柔光优雅", "#f0abfc"],
+  ["style-nordic", "北欧清新", { style: "nordic", materialQuality: "real", color: "high-key", daylight: "diffuse" }, "明亮浅木 · 轻盈日常", "#bae6fd"],
+  ["style-bauhaus", "中古包豪斯", { style: "bauhaus", materialQuality: "real", color: "film-warm", lighting: "warm" }, "胡桃木几何 · 复古腔调", "#b45309"],
+  ["style-industrial", "工业洛夫特", { style: "industrial", materialQuality: "rough", color: "cool", shadow: "layered" }, "清水混凝土 · 黑钢复古", "#64748b"],
+  ["style-resort", "现代南洋度假", { style: "resort", materialQuality: "real", color: "warm", daylight: "angled" }, "藤编实木 · 热带松弛", "#34d399"],
+  ["style-cyber", "未来科技商业", { style: "cyber-commercial", materialQuality: "luxury-tactile", lighting: "no-main", color: "cool" }, "金属玻璃 · 先锋冷光", "#38bdf8"]
+];
+
+const enhancePresets = [
+  ["conservative", "保守综合提质", { materialsKeep: "quality", detail: "natural", decoration: "keep" }, "全能稳妥 · 不改原设计", "#60a5fa"],
+  ["material", "去除塑料/CG感", { materialsKeep: "quality", materialQuality: "plastic", detail: "texture" }, "材质真实 · 强化纹理", "#34d399"],
+  ["light", "自然光影优化", { materialsKeep: "keep", daylight: "diffuse", shadow: "soft" }, "柔化生硬光 · 自然阴影", "#fbbf24"],
+  ["neutral", "通透中性校色", { materialsKeep: "keep", color: "neutral", exposure: "soft" }, "去灰蒙偏色 · 干净通透", "#93c5fd"],
+  ["shadow", "暗部层次提亮", { materialsKeep: "keep", exposure: "shadows", detail: "natural" }, "还原暗部 · 立体通透", "#a78bfa"],
+  ["reflection", "高光反射精修", { materialsKeep: "keep", exposure: "highlights", detail: "reflection" }, "压制过曝 · 真实镜面", "#38bdf8"],
+  ["enhance-photo", "商业摄影实拍感", { materialsKeep: "quality", photography: "natural", materialQuality: "real", detail: "natural" }, "相机实拍 · 自然光学", "#818cf8"],
+  ["enhance-clean", "降噪与锐度平衡", { materialsKeep: "keep", detail: "denoise", exposure: "keep" }, "去噪去锯齿 · 细腻干净", "#2dd4bf"],
+  ["enhance-warm", "轻微暖润提气色", { materialsKeep: "keep", color: "warm", shadow: "soft", detail: "natural" }, "柔和提暖 · 保留原构图", "#fb923c"],
+  ["enhance-soft-film", "克制低饱和精修", { materialsKeep: "quality", color: "muted", exposure: "soft", materialQuality: "matte" }, "高级哑光 · 柔和耐看", "#cbd5e1"]
+];
+
+const tailored = {
+  residential: [
+    ["home", "温暖居家写实", { lighting: "warm", color: "warm", materialQuality: "real" }, "温馨家装 · 柔和暖光", "#fb923c"],
+    ["minimal-home", "清透居住空间", { daylight: "diffuse", color: "neutral", shadow: "soft" }, "通透自然 · 干净居住", "#93c5fd"]
+  ],
+  dining: [
+    ["cafe", "餐饮温暖自然日光", { daylight: "side", diningMood: "warm", color: "warm" }, "自然侧光 · 舒适就餐", "#f59e0b"],
+    ["restaurant-night", "餐饮夜间氛围", { time: "night", lighting: "warm", diningMood: "warm" }, "夜晚暖灯 · 情绪拉满", "#ea580c"]
+  ],
+  retail: [
+    ["retail-clear", "明亮零售陈列", { lighting: "neutral", display: "keep", color: "neutral" }, "均匀显色 · 清晰货架", "#60a5fa"],
+    ["retail-accent", "精品重点展示", { lighting: "accent", display: "accent", color: "neutral" }, "射灯聚焦 · 突出单品", "#eab308"]
+  ],
+  service: [
+    ["service-gentle", "柔和舒缓服务空间", { serviceMood: "soft", lighting: "indirect", color: "warm" }, "舒缓灯带 · 放松氛围", "#f5d0a9"],
+    ["service-clean", "明亮洁净服务空间", { serviceMood: "bright", lighting: "neutral", color: "neutral" }, "干净专业 · 明亮整洁", "#93c5fd"]
+  ],
+  hotel: [
+    ["hotel-welcome", "暖调迎宾大堂", { serviceMood: "soft", lighting: "warm", materialQuality: "real" }, "温暖迎宾 · 酒店质感", "#d97706"],
+    ["hotel-day", "酒店通透日景", { daylight: "diffuse", serviceMood: "bright", color: "neutral" }, "自然通透 · 大气舒朗", "#7dd3fc"]
+  ],
+  office: [
+    ["office-day", "自然明亮办公", { workLight: "daylight", color: "neutral", daylight: "diffuse" }, "自然采光 · 清爽高效", "#7dd3fc"],
+    ["office-neutral", "中性专业办公", { workLight: "neutral", lighting: "neutral", color: "neutral" }, "均匀中性 · 商务专业", "#94a3b8"]
+  ],
+  mall: [
+    ["mall-day", "通透商业中庭", { publicSpace: "bright", daylight: "skylight", color: "neutral" }, "天窗采光 · 宏大通透", "#7dd3fc"],
+    ["mall-evening", "商场夜间照明", { publicSpace: "clear", time: "night", lighting: "accent" }, "夜间商业 · 重点照明", "#f59e0b"]
+  ],
+  culture: [
+    ["reading", "温暖阅读空间", { publicSpace: "clear", lighting: "warm", color: "warm" }, "温暖柔和 · 静谧阅读", "#fbbf24"],
+    ["culture-day", "清晰文化空间", { publicSpace: "bright", daylight: "diffuse", color: "neutral" }, "自然漫射 · 展陈清晰", "#cbd5e1"]
+  ],
+  medical: [
+    ["medical-clean", "明亮洁净医疗", { medicalMood: "gentle", lighting: "neutral", color: "neutral" }, "温和洁净 · 安心明亮", "#38bdf8"],
+    ["medical-gentle", "温和舒适医疗", { medicalMood: "soft", shadow: "soft", color: "warm" }, "柔和暖白 · 缓解冰冷", "#f5d0a9"]
+  ],
+  civic: [
+    ["civic-clear", "清晰公共服务", { publicSpace: "clear", lighting: "neutral", color: "neutral" }, "导视清晰 · 秩序明亮", "#94a3b8"],
+    ["civic-bright", "明亮通透大厅", { publicSpace: "bright", daylight: "diffuse", color: "neutral" }, "自然大空间 · 干净通透", "#7dd3fc"]
+  ],
+  leisure: [
+    ["leisure-warm", "暖调娱乐氛围", { lighting: "warm", color: "warm", shadow: "soft" }, "暖光氛围 · 轻松社交", "#f97316"],
+    ["leisure-bright", "明亮活力空间", { lighting: "neutral", color: "neutral", exposure: "contrast" }, "通透明快 · 活力清晰", "#38bdf8"]
+  ],
+  exhibition: [
+    ["exhibit-neutral", "中性展陈写实", { display: "keep", lighting: "neutral", color: "neutral" }, "准确显色 · 干净展陈", "#cbd5e1"],
+    ["exhibit-accent", "展品重点照明", { display: "accent", lighting: "accent", color: "neutral" }, "聚光重点 · 展品突出", "#eab308"]
+  ],
+  storefront: [
+    ["shop-day", "晴天商业摄影", { time: "day", weather: "sunny", brand: "keep", window: "keep" }, "晴朗日光 · 招牌清晰", "#7dd3fc"],
+    ["shop-night", "门头夜间亮灯", { time: "blue", signLight: "back", brand: "keep", window: "keep" }, "蓝调暮色 · 招牌背发光", "#3b82f6"],
+    ["shop-rain", "雨后街景门头", { weather: "afterrain", detail: "reflection", brand: "keep", window: "keep" }, "雨后地面微反光 · 氛围感", "#0ea5e9"]
+  ],
+  architecture: [
+    ["facade-day", "晴天建筑立面", { weather: "sunny", time: "day", facade: "keep" }, "晴空日光 · 清晰立面", "#60a5fa"],
+    ["facade-night", "建筑蓝调夜景", { time: "blue", lighting: "accent", facade: "keep" }, "蓝调天空 · 室内透光", "#2563eb"]
+  ],
+  landscape: [
+    ["garden-spring", "春日庭院写实", { season: "spring", landscape: "season", daylight: "diffuse" }, "春日绿意 · 柔和日光", "#4ade80"],
+    ["garden-rain", "雨后湿润景观", { weather: "afterrain", paving: "wet", landscape: "keep" }, "雨后铺装微湿 · 植物鲜活", "#38bdf8"]
+  ],
+  planning: [
+    ["plan-day", "晴天鸟瞰总图", { weather: "sunny", time: "day", plan: "keep" }, "清晰鸟瞰 · 晴朗通透", "#60a5fa"],
+    ["plan-atmosphere", "柔光规划总览", { daylight: "diffuse", plan: "depth", color: "neutral" }, "大气透视 · 层次分明", "#93c5fd"]
+  ],
+  product: [
+    ["product-white", "白底产品摄影", { background: "plain", photography: "product", productShape: "contact" }, "纯色背景 · 接触阴影", "#e2e8f0"],
+    ["product-soft", "柔光棚拍写实", { daylight: "diffuse", photography: "product", productShape: "keep" }, "均匀柔光 · 真实质感", "#cbd5e1"]
+  ],
+  custom: [
+    ["custom-soft", "通用柔光写实", { daylight: "diffuse", color: "neutral" }, "柔和自然 · 通用保真", "#93c5fd"]
+  ]
+};
+
 const typePresets = {
   dining: {
-    "\u8336\u996E\u5E97": [["tea-fresh", "\u8336\u996E \xB7 \u660E\u4EAE\u6E05\u65B0", { lighting: "neutral", color: "neutral", diningMood: "bright", brand: "keep" }]],
-    "\u70D8\u7119\u5E97": [["bakery-warm", "\u70D8\u7119 \xB7 \u6E29\u6696\u9648\u5217", { lighting: "warm", color: "warm", diningMood: "warm" }]],
-    "\u706B\u9505\u5E97": [["hotpot", "\u706B\u9505 \xB7 \u70ED\u95F9\u6696\u8C03", { lighting: "warm", color: "warm", diningMood: "warm", exposure: "contrast" }]],
-    "\u65E5\u6599\u5E97": [["japanese", "\u65E5\u6599 \xB7 \u5B89\u9759\u67D4\u5149", { lighting: "indirect", diningMood: "quiet", color: "neutral" }]],
-    "\u9152\u5427": [["bar", "\u9152\u5427 \xB7 \u591C\u95F4\u6C1B\u56F4", { time: "night", lighting: "accent", color: "warm", diningMood: "quiet" }]],
-    "\u5496\u5561\u5E97": [["coffee", "\u5496\u5561\u5E97 \xB7 \u81EA\u7136\u751F\u6D3B\u611F", { daylight: "side", diningMood: "warm", color: "warm" }]]
+    "茶饮店": [["tea-fresh", "茶饮 · 明亮清新", { lighting: "neutral", color: "neutral", diningMood: "bright", brand: "keep" }, "清新明亮 · 保留品牌", "#4ade80"]],
+    "烘焙店": [["bakery-warm", "烘焙 · 温暖陈列", { lighting: "warm", color: "warm", diningMood: "warm" }, "麦香暖光 · 诱人陈列", "#fbbf24"]],
+    "火锅店": [["hotpot", "火锅 · 热闹暖调", { lighting: "warm", color: "warm", diningMood: "warm", exposure: "contrast" }, "热烈暖光 · 烟火氛围", "#ef4444"]],
+    "日料店": [["japanese", "日料 · 安静柔光", { lighting: "indirect", diningMood: "quiet", color: "neutral" }, "克制柔光 · 禅意雅致", "#c29b61"]],
+    "酒吧": [["bar", "酒吧 · 夜间氛围", { time: "night", lighting: "accent", color: "warm", diningMood: "quiet" }, "暗调夜灯 · 氛围微醺", "#a855f7"]],
+    "咖啡店": [["coffee", "咖啡店 · 自然生活感", { daylight: "side", diningMood: "warm", color: "warm" }, "午后侧光 · 咖啡暖调", "#d97706"]]
   },
   retail: {
-    "\u73E0\u5B9D\u5E97": [["jewelry", "\u73E0\u5B9D \xB7 \u91CD\u70B9\u7167\u660E", { lighting: "accent", display: "accent", materialQuality: "real", color: "neutral" }]],
-    "\u8D85\u5E02": [["supermarket", "\u8D85\u5E02 \xB7 \u5747\u5300\u660E\u4EAE", { lighting: "neutral", display: "keep", exposure: "shadows", color: "neutral" }]],
-    "\u670D\u88C5\u5E97": [["clothing", "\u670D\u88C5 \xB7 \u4E2D\u6027\u663E\u8272", { lighting: "neutral", display: "accent", color: "neutral" }]],
-    "\u4FBF\u5229\u5E97": [["convenience", "\u4FBF\u5229\u5E97 \xB7 \u6E05\u6670\u9648\u5217", { lighting: "neutral", display: "keep", color: "neutral" }]]
+    "珠宝店": [["jewelry", "珠宝 · 重点照明", { lighting: "accent", display: "accent", materialQuality: "real", color: "neutral" }, "高光聚焦 · 精致璀璨", "#facc15"]],
+    "超市": [["supermarket", "超市 · 均匀明亮", { lighting: "neutral", display: "keep", exposure: "shadows", color: "neutral" }, "明亮通透 · 货架清晰", "#60a5fa"]],
+    "服装店": [["clothing", "服装 · 中性显色", { lighting: "neutral", display: "accent", color: "neutral" }, "高显色 · 突出服装质感", "#cbd5e1"]],
+    "便利店": [["convenience", "便利店 · 清晰陈列", { lighting: "neutral", display: "keep", color: "neutral" }, "清晰整洁 · 日常通透", "#38bdf8"]]
   },
   service: {
-    "\u7F8E\u5BB9\u9662": [["beauty", "\u7F8E\u5BB9 \xB7 \u67D4\u548C\u6D01\u51C0", { serviceMood: "soft", lighting: "indirect", shadow: "soft", color: "warm" }]],
-    "\u5065\u8EAB\u623F": [["fitness", "\u5065\u8EAB \xB7 \u660E\u4EAE\u6D3B\u529B", { serviceMood: "bright", lighting: "neutral", exposure: "contrast" }]],
-    "\u745C\u4F3D\u9986": [["yoga", "\u745C\u4F3D \xB7 \u8212\u7F13\u81EA\u7136", { serviceMood: "soft", daylight: "diffuse", color: "warm" }]]
+    "美容院": [["beauty", "美容 · 柔和洁净", { serviceMood: "soft", lighting: "indirect", shadow: "soft", color: "warm" }, "温润柔光 · 舒适放松", "#f5d0fe"]],
+    "健身房": [["fitness", "健身 · 明亮活力", { serviceMood: "bright", lighting: "neutral", exposure: "contrast" }, "立体明快 · 动感通透", "#38bdf8"]],
+    "瑜伽馆": [["yoga", "瑜伽 · 舒缓自然", { serviceMood: "soft", daylight: "diffuse", color: "warm" }, "漫射柔光 · 宁静自然", "#a7f3d0"]]
   },
   culture: {
-    "\u56FE\u4E66\u9986": [["library", "\u56FE\u4E66\u9986 \xB7 \u6E29\u6696\u9605\u8BFB", { publicSpace: "clear", lighting: "warm", color: "warm" }]],
-    "\u535A\u7269\u9986": [["museum", "\u535A\u7269\u9986 \xB7 \u5C55\u9648\u91CD\u70B9\u5149", { publicSpace: "clear", lighting: "accent", color: "neutral" }]]
+    "图书馆": [["library", "图书馆 · 温暖阅读", { publicSpace: "clear", lighting: "warm", color: "warm" }, "温暖静谧 · 柔和照明", "#fbbf24"]],
+    "博物馆": [["museum", "博物馆 · 展陈重点光", { publicSpace: "clear", lighting: "accent", color: "neutral" }, "聚光展品 · 庄重克制", "#94a3b8"]]
   },
   medical: {
-    "\u53E3\u8154\u8BCA\u6240": [["dental", "\u53E3\u8154\u8BCA\u6240 \xB7 \u660E\u4EAE\u6D01\u51C0", { medicalMood: "gentle", lighting: "neutral", color: "neutral" }]],
-    "\u5019\u8BCA\u533A": [["waiting", "\u5019\u8BCA\u533A \xB7 \u6E29\u548C\u8212\u9002", { medicalMood: "soft", lighting: "indirect", color: "warm" }]],
-    "\u533B\u9662\u5927\u5385": [["hospital", "\u533B\u9662\u5927\u5385 \xB7 \u6E05\u6670\u660E\u4EAE", { publicSpace: "bright", medicalMood: "gentle", lighting: "neutral" }]]
+    "口腔诊所": [["dental", "口腔诊所 · 明亮洁净", { medicalMood: "gentle", lighting: "neutral", color: "neutral" }, "洁净安心 · 均匀亮堂", "#38bdf8"]],
+    "候诊区": [["waiting", "候诊区 · 温和舒适", { medicalMood: "soft", lighting: "indirect", color: "warm" }, "柔和舒适 · 减轻焦虑", "#f5d0a9"]],
+    "医院大厅": [["hospital", "医院大厅 · 清晰明亮", { publicSpace: "bright", medicalMood: "gentle", lighting: "neutral" }, "宽敞明亮 · 导视清晰", "#7dd3fc"]]
   },
   storefront: {
-    "\u5496\u5561\u5E97\u95E8\u5934": [["coffee-shop", "\u5496\u5561\u95E8\u5934 \xB7 \u6696\u5149\u8FCE\u5BBE", { time: "sunset", signLight: "back", brand: "keep", window: "clear" }]],
-    "\u8336\u996E\u5E97\u95E8\u5934": [["tea-shop", "\u8336\u996E\u95E8\u5934 \xB7 \u660E\u4EAE\u54C1\u724C", { time: "day", brand: "accent", window: "clear", color: "neutral" }]],
-    "\u70D8\u7119\u5E97\u95E8\u5934": [["bakery-shop", "\u70D8\u7119\u95E8\u5934 \xB7 \u6E29\u6696\u8857\u666F", { time: "sunset", lighting: "warm", brand: "keep", window: "clear" }]]
+    "咖啡店门头": [["coffee-shop", "咖啡门头 · 暖光迎宾", { time: "sunset", signLight: "back", brand: "keep", window: "clear" }, "黄昏暖灯 · 橱窗通透", "#d97706"]],
+    "茶饮店门头": [["tea-shop", "茶饮门头 · 明亮品牌", { time: "day", brand: "accent", window: "clear", color: "neutral" }, "晴朗清爽 · 品牌突出", "#4ade80"]],
+    "烘焙店门头": [["bakery-shop", "烘焙门头 · 温暖街景", { time: "sunset", lighting: "warm", brand: "keep", window: "clear" }, "暖调街景 · 橱窗透暖", "#fbbf24"]]
   }
 };
+
 const typeEnhance = {
-  dining: { "\u5496\u5561\u5E97": ["\u5496\u5561\u5E97 \xB7 \u67D4\u5149\u63D0\u8D28", { daylight: "diffuse", shadow: "soft" }], "\u70D8\u7119\u5E97": ["\u70D8\u7119\u5E97 \xB7 \u6696\u5149\u7EC6\u8282", { lighting: "warm", detail: "texture" }], "\u706B\u9505\u5E97": ["\u706B\u9505\u5E97 \xB7 \u6696\u5149\u5C42\u6B21", { lighting: "warm", exposure: "shadows" }], "\u65E5\u6599\u5E97": ["\u65E5\u6599\u5E97 \xB7 \u67D4\u548C\u8D28\u611F", { shadow: "soft", materialQuality: "matte" }], "\u9152\u5427": ["\u9152\u5427 \xB7 \u706F\u5149\u5C42\u6B21", { lighting: "accent", detail: "reflection" }], "\u8336\u996E\u5E97": ["\u8336\u996E\u5E97 \xB7 \u660E\u4EAE\u63D0\u8D28", { lighting: "neutral", exposure: "shadows" }] },
-  retail: { "\u73E0\u5B9D\u5E97": ["\u73E0\u5B9D\u5E97 \xB7 \u53CD\u5C04\u7EC6\u8282", { detail: "reflection", exposure: "highlights" }], "\u8D85\u5E02": ["\u8D85\u5E02 \xB7 \u9648\u5217\u6E05\u6670", { lighting: "neutral", detail: "natural" }], "\u670D\u88C5\u5E97": ["\u670D\u88C5\u5E97 \xB7 \u4E2D\u6027\u663E\u8272", { lighting: "neutral", color: "neutral" }] },
-  service: { "\u7F8E\u5BB9\u9662": ["\u7F8E\u5BB9\u9662 \xB7 \u67D4\u5149\u63D0\u8D28", { shadow: "soft", materialQuality: "real" }], "\u5065\u8EAB\u623F": ["\u5065\u8EAB\u623F \xB7 \u660E\u4EAE\u63D0\u8D28", { lighting: "neutral", detail: "natural" }], "\u745C\u4F3D\u9986": ["\u745C\u4F3D\u9986 \xB7 \u67D4\u548C\u65E5\u5149", { daylight: "diffuse", shadow: "soft" }] },
-  culture: { "\u56FE\u4E66\u9986": ["\u56FE\u4E66\u9986 \xB7 \u9605\u8BFB\u5149\u5F71", { shadow: "soft", exposure: "shadows" }], "\u535A\u7269\u9986": ["\u535A\u7269\u9986 \xB7 \u5C55\u9648\u7EC6\u8282", { detail: "natural", exposure: "highlights" }] },
-  medical: { "\u53E3\u8154\u8BCA\u6240": ["\u53E3\u8154\u8BCA\u6240 \xB7 \u6D01\u51C0\u63D0\u8D28", { lighting: "neutral", detail: "denoise" }], "\u5019\u8BCA\u533A": ["\u5019\u8BCA\u533A \xB7 \u67D4\u548C\u63D0\u8D28", { shadow: "soft", exposure: "shadows" }], "\u533B\u9662\u5927\u5385": ["\u533B\u9662\u5927\u5385 \xB7 \u6E05\u6670\u63D0\u8D28", { lighting: "neutral", detail: "natural" }] },
-  storefront: { "\u5496\u5561\u5E97\u95E8\u5934": ["\u5496\u5561\u95E8\u5934 \xB7 \u7167\u660E\u63D0\u8D28", { detail: "reflection", shadow: "soft" }], "\u8336\u996E\u5E97\u95E8\u5934": ["\u8336\u996E\u95E8\u5934 \xB7 \u6E05\u6670\u63D0\u8D28", { detail: "natural", exposure: "highlights" }], "\u70D8\u7119\u5E97\u95E8\u5934": ["\u70D8\u7119\u95E8\u5934 \xB7 \u6696\u5149\u7EC6\u8282", { detail: "texture", shadow: "soft" }] }
+  dining: {
+    "咖啡店": ["咖啡店 · 柔光提质", { daylight: "diffuse", shadow: "soft" }],
+    "烘焙店": ["烘焙店 · 暖光细节", { lighting: "warm", detail: "texture" }],
+    "火锅店": ["火锅店 · 暖光层次", { lighting: "warm", exposure: "shadows" }],
+    "日料店": ["日料店 · 柔和质感", { shadow: "soft", materialQuality: "matte" }],
+    "酒吧": ["酒吧 · 灯光层次", { lighting: "accent", detail: "reflection" }],
+    "茶饮店": ["茶饮店 · 明亮提质", { lighting: "neutral", exposure: "shadows" }]
+  },
+  retail: {
+    "珠宝店": ["珠宝店 · 反射细节", { detail: "reflection", exposure: "highlights" }],
+    "超市": ["超市 · 陈列清晰", { lighting: "neutral", detail: "natural" }],
+    "服装店": ["服装店 · 中性显色", { lighting: "neutral", color: "neutral" }]
+  },
+  service: {
+    "美容院": ["美容院 · 柔光提质", { shadow: "soft", materialQuality: "real" }],
+    "健身房": ["健身房 · 明亮提质", { lighting: "neutral", detail: "natural" }],
+    "瑜伽馆": ["瑜伽馆 · 柔和日光", { daylight: "diffuse", shadow: "soft" }]
+  },
+  culture: {
+    "图书馆": ["图书馆 · 阅读光影", { shadow: "soft", exposure: "shadows" }],
+    "博物馆": ["博物馆 · 展陈细节", { detail: "natural", exposure: "highlights" }]
+  },
+  medical: {
+    "口腔诊所": ["口腔诊所 · 洁净提质", { lighting: "neutral", detail: "denoise" }],
+    "候诊区": ["候诊区 · 柔和提质", { shadow: "soft", exposure: "shadows" }],
+    "医院大厅": ["医院大厅 · 清晰提质", { lighting: "neutral", detail: "natural" }]
+  },
+  storefront: {
+    "咖啡店门头": ["咖啡店门头 · 照明提质", { detail: "reflection", shadow: "soft" }],
+    "茶饮店门头": ["茶饮店门头 · 清晰提质", { detail: "natural", exposure: "highlights" }],
+    "烘焙店门头": ["烘焙店门头 · 暖光细节", { detail: "texture", shadow: "soft" }]
+  }
 };
+
 function getPresets(mode, categoryId, typeId) {
   const categoryIdSafe = categories.some((c) => c.id === categoryId) ? categoryId : "residential";
   const availableControls = getControls(categoryIdSafe);
   const available = new Set(availableControls.map((c) => c.id));
   const type = categories.find((c) => c.id === categoryIdSafe).types.find((t) => t.id === typeId);
-  const specific = type ? typePresets[categoryIdSafe]?.[type.label] || [] : [];
+  const specific = type ? (typePresets[categoryIdSafe]?.[type.label] || []).map((p) => [...p, true]) : [];
   const enhancement = type && typeEnhance[categoryIdSafe]?.[type.label];
-  const source = mode === "enhance" ? [...enhancement ? [[`enhance-${typeId}`, enhancement[0], { materialsKeep: "quality", ...enhancement[1] }]] : [], ...enhancePresets] : [...specific, ...renderPresets, ...tailored[categoryIdSafe] || []];
-  return source.filter(([, , values]) => !("weather" in values) || available.has("weather")).map(([id, label, values]) => {
-    const applicable = Object.fromEntries(Object.entries(values).filter(([key, value]) => availableControls.find((c) => c.id === key)?.options.some((o) => o.id === value)));
+  const categoryTailored = (tailored[categoryIdSafe] || []).map((p) => [...p, true]);
+
+  let source;
+  if (mode === "enhance") {
+    source = [
+      ...(enhancement ? [[`enhance-${typeId}`, enhancement[0], { materialsKeep: "quality", ...enhancement[1] }, "业态专属 · 保真精修", "#60a5fa", true]] : []),
+      ...enhancePresets.map((p) => [...p, false])
+    ];
+  } else if (mode === "mood") {
+    source = moodPresets.map((p) => [...p, false]);
+  } else if (mode === "style") {
+    source = stylePresets.map((p) => [...p, false]);
+  } else {
+    source = [
+      ...specific,
+      ...renderPresets.map((p) => [...p, false]),
+      ...categoryTailored
+    ];
+  }
+
+  const keepKeys = ["furniture", "plants", "brand", "display", "window", "facade", "landscape", "plan", "productShape"];
+  const seenValues = new Set();
+  const out = [];
+
+  for (const entry of source) {
+    const [id, label, values, summary = "", swatch = "#60a5fa", recommended = false] = entry;
+    // Drop presets whose core mood/weather/season keys aren't supported in this category (e.g. product has no weather/season).
+    if (("weather" in values && !available.has("weather")) || ("season" in values && !available.has("season"))) continue;
+
+    const applicable = Object.fromEntries(
+      Object.entries(values).filter(([key, value]) => availableControls.find((c) => c.id === key)?.options.some((o) => o.id === value))
+    );
     const selected = { camera: "strict", structure: "strict", ...applicable };
+
     if (mode === "enhance") {
       selected.restriction = "nochange";
-      for (const key of ["furniture", "plants", "brand", "display", "window", "facade", "landscape", "plan", "productShape"]) {
+      for (const key of keepKeys) {
         if (available.has(key) && availableControls.find((c) => c.id === key).options.some((o) => o.id === "keep")) selected[key] = "keep";
       }
+    } else if (mode === "mood") {
+      if (!selected.materialsKeep) selected.materialsKeep = "keep";
+      selected.restriction = "nochange";
+      for (const key of keepKeys) {
+        if (available.has(key) && availableControls.find((c) => c.id === key).options.some((o) => o.id === "keep")) selected[key] = "keep";
+      }
+      if (categoryIdSafe === "landscape" && id === "mood-afterrain") selected.paving = "wet";
+    } else if (mode === "style") {
+      selected.materialsKeep = "replace";
+      selected.restriction = "layout";
+    } else {
+      const special = specialty[categoryIdSafe];
+      if (special && !selected[special]) selected[special] = controls.find((c) => c.id === special).defaultValue;
+      if (categoryIdSafe === "landscape" && id === "afterrain") selected.paving = "wet";
     }
-    const special = specialty[categoryIdSafe];
-    if (mode !== "enhance" && special && !selected[special]) selected[special] = controls.find((c) => c.id === special).defaultValue;
-    if (categoryIdSafe === "landscape" && id === "afterrain") selected.paving = "wet";
-    return { id, label, values: selected };
-  });
+
+    const sig = JSON.stringify(selected);
+    if (seenValues.has(sig)) continue;
+    seenValues.add(sig);
+    out.push({ id, label, summary, swatch, recommended: Boolean(recommended), values: selected });
+  }
+  return out;
 }
+
 export {
+  modes,
   categories,
   controls,
   getControls,
